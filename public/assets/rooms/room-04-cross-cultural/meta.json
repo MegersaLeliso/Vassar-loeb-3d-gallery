@@ -1,0 +1,274 @@
+{
+  "id": "room-04-cross-cultural",
+  "order": 4,
+  "title": "Cross cultural",
+  "description": "",
+  "doorImage": "assets/lobby/door-04-cross-cultural.jpg",
+  "todo": [
+    "Write a description of the room.",
+    "Check the filled-in facts against the museum record: they come from the exhibition page captions.",
+    "Write a description for every image."
+  ],
+  "items": [
+    {
+      "id": "01-irises",
+      "order": 1,
+      "file": "01-irises.jpg",
+      "width": 2000,
+      "height": 1473,
+      "bytes": 388465,
+      "format": "jpeg",
+      "title": "Irises",
+      "artist": "Waichi Hayashi",
+      "artistInfo": "Japanese, b. 1951",
+      "date": "1980",
+      "medium": "Woodblock print; ink and color on paper",
+      "dimensions": null,
+      "accessionNumber": "1991.12.20",
+      "exhibition": null,
+      "description": "",
+      "altText": "Print of irises in blue, purple, white and orange among upright green leaves, filling the lower half of a mottled yellow ground. Pencil marks in the lower margin include a signature at right.",
+      "altTextStatus": "reviewed",
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2025-03/1991_12_20_irises.jpg",
+      "sourcePageUrl": "https://www.vassar.edu/news/events/2025/gallery-talk-unfamiliar-place-modern-landscape-east-asian-and-asian-american-works",
+      "captionCredit": "Gift of Robert S. and Barbara B. Black (Barbara T. Bell, class of 1924,)",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole print",
+          "notes": [
+            "Irises stand in the lower half of the sheet. The space above them is plain yellow."
+          ]
+        },
+        {
+          "title": "Left group",
+          "notes": [
+            "Visible here: a purple iris, a striped one with orange upright petals, and a pale blue one below."
+          ],
+          "region": {
+            "x": 40,
+            "y": 480,
+            "width": 960,
+            "height": 960
+          }
+        },
+        {
+          "title": "Right group",
+          "notes": [
+            "Visible here: a dark blue iris with purple upright petals, and a paler one at the edge above an orange bloom."
+          ],
+          "region": {
+            "x": 950,
+            "y": 560,
+            "width": 1010,
+            "height": 880
+          }
+        },
+        {
+          "title": "Signature",
+          "notes": [
+            "Pencil marks at lower right: a signature, with the number 80 after it."
+          ],
+          "region": {
+            "x": 1500,
+            "y": 1190,
+            "width": 480,
+            "height": 283
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
+      "todo": [
+        "Look up in the museum record (not confirmed by the source page): dimensions.",
+        "Confirm whether this print hung in An Unfamiliar Place: Modern Landscape in East Asian and Asian American Works on Paper. The gallery talk page shows it but does not say so."
+      ]
+    },
+    {
+      "id": "02-bunmei-kaika",
+      "order": 2,
+      "file": "02-bunmei-kaika.jpg",
+      "width": 2000,
+      "height": 986,
+      "bytes": 252452,
+      "format": "jpeg",
+      "title": "Rice Inflation Satire: Picture of Tug of War with a Personified Bale of Rice",
+      "artist": "Utagawa Hiroshige III",
+      "date": "1880",
+      "medium": "Woodblock print (ôban triptych), ink and color on paper",
+      "dimensions": null,
+      "accessionNumber": "2025.22.4",
+      "exhibition": "Bunmei Kaika: Political Landscape in Early Modern and Modern Japan",
+      "description": "",
+      "altText": "Colorful three-part print of a tug of war on a green hillside. Two crowds pull ropes tied to a giant figure with a straw rice bale for a head, while winged figures blow horns in the clouds and onlookers watch from across the water.",
+      "altTextStatus": "reviewed",
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2025-10/riceinflationsatire_2025-22-4_001_1.jpg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/bunmei-kaika",
+      "captionCredit": "Purchase, Betsy Mudge Wilson, class of 1956, Memorial Fund",
+      "todo": [
+        "Look up in the museum record (not confirmed by the source page): dimensions."
+      ]
+    },
+    {
+      "id": "03-tibetan-work",
+      "order": 3,
+      "file": "03-tibetan-work.jpg",
+      "width": 240,
+      "height": 293,
+      "bytes": 16168,
+      "format": "jpeg",
+      "title": "Mandala of the Luminous One, Nampar Nagdzé",
+      "artist": null,
+      "date": "ca. 18th century",
+      "medium": "Distemper on cloth",
+      "dimensions": null,
+      "accessionNumber": null,
+      "exhibition": "Mastery and Merit: Tibetan Art from the Jack Shear Collection",
+      "description": "",
+      "altText": "Painted mandala: a patterned square with a gate on each side, set within bands of color inside a large circle. A seated figure appears in each corner, on a blue and green ground.",
+      "altTextStatus": "reviewed",
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/styles/editor_s_scale_240px/public/2022-03/Tibetan_47_PR_MA01%20copy.jpg?itok=uzpcnK3Z",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/mastery-and-merit-tibetan-art-jack-shear-collection",
+      "captionCredit": "The Jack Shear Collection of Tibetan Art",
+      "todo": [
+        "Get a larger original: this copy is 240x293.",
+        "Confirm the exact title and place of origin: the caption runs them together as \"Mandala of the Luminous One, Nampar Nagdzé, Central Tibet\".",
+        "Confirm the lender: the caption credits The Jack Shear Collection of Tibetan Art.",
+        "Look up in the museum record (not confirmed by the source page): artist, dimensions, accession number."
+      ]
+    },
+    {
+      "id": "04-east-asian-paper",
+      "order": 4,
+      "file": "04-east-asian-paper.jpg",
+      "width": 779,
+      "height": 975,
+      "bytes": 337529,
+      "format": "jpeg",
+      "title": "Untitled, from “pH” series",
+      "artist": "Mie Morimoto",
+      "date": "2013",
+      "medium": "Chromogenic print",
+      "dimensions": null,
+      "accessionNumber": "2017.30",
+      "exhibition": "An Unfamiliar Place: Modern Landscape in East Asian and Asian American Works on Paper",
+      "description": "",
+      "altText": "Color photograph split across the middle. The upper half fades from deep blue to a pale glowing band and back to blue, like a hazy horizon. The lower half is blank, pale gray.",
+      "altTextStatus": "reviewed",
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2024-12/2017_30_1-cropped.jpg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/unfamiliar-place-modern-landscape-east-asian-and-asian-american-works-paper",
+      "captionCredit": "Gift of Alison de Lima Greene, class of 1978, in honor of Susan Donahue Kuretsky",
+      "todo": [
+        "Look up in the museum record (not confirmed by the source page): dimensions."
+      ]
+    },
+    {
+      "id": "05-chronostasia-global",
+      "order": 5,
+      "file": "05-chronostasia-global.jpg",
+      "width": 1254,
+      "height": 960,
+      "bytes": 78361,
+      "format": "jpeg",
+      "title": "Time – (B)",
+      "artist": "Kenji Nakahashi",
+      "date": "1980, printed 1985",
+      "medium": "Gelatin silver print",
+      "dimensions": null,
+      "accessionNumber": "2022.42.15",
+      "exhibition": "Chronostasia: Select Acquisitions 2020–2025",
+      "description": "",
+      "altText": "Black-and-white photograph of two identical round clocks on the pans of a balance scale. The left clock, set to about five past twelve, sits higher than the right one, set to a quarter past. Six small weights stand on the base.",
+      "altTextStatus": "reviewed",
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2025-07/Chronostasia_Nakahashi.jpg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/fllac-exhibitions-chronostasia-select-acquisitions-2020-2025",
+      "captionCredit": "Anonymous gift in memory of Kenji Nakahashi",
+      "captionCopyright": "© Center for Creative Photography, Arizona Board of Regents",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole photograph",
+          "notes": [
+            "Two clocks sit on the pans of a balance scale."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date"
+          ]
+        },
+        {
+          "title": "Left clock",
+          "notes": [
+            "The higher pan. The hands show about five past twelve."
+          ],
+          "region": {
+            "x": 120,
+            "y": 80,
+            "width": 440,
+            "height": 430
+          }
+        },
+        {
+          "title": "Right clock",
+          "notes": [
+            "The lower pan. The hands show about a quarter past twelve."
+          ],
+          "region": {
+            "x": 700,
+            "y": 140,
+            "width": 440,
+            "height": 430
+          }
+        },
+        {
+          "title": "The scale",
+          "notes": [
+            "Six weights stand on the base, and the beam is marked in grains and grammes."
+          ],
+          "region": {
+            "x": 240,
+            "y": 450,
+            "width": 770,
+            "height": 440
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "These facts come from the exhibition page and still need checking against the museum record.",
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
+      "todo": [
+        "Look up in the museum record (not confirmed by the source page): dimensions.",
+        "Ask the museum for conservation or archival notes. None are on file.",
+        "Confirm the accession number 2022.42.15 with the registrar. It comes from the exhibition page caption.",
+        "Do not use the Whitney Museum’s accession number 2025.106. That is another museum’s copy."
+      ]
+    }
+  ]
+}

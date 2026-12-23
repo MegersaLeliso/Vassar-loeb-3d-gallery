@@ -1,0 +1,655 @@
+{
+  "rightsStatus": "pending-verification",
+  "lastUpdated": "2026-12-23",
+  "evidence": "sourceUrl and sourcePageUrl come from the macOS download record on each file. embeddedMetadata is copied from the image file. Neither confirms rights or reuse permission. unverifiedLead is wording from the image caption on sourcePageUrl, read 2026-12-23. It is not confirmed and grants no permission. needsRecord marks works whose museum record has not been found. 01-snow-tunnel.jpg (also used as door-01-landscape.jpg) and 01-irises.jpg were instead downloaded straight from their sourceUrl on 2026-12-23. 01-irises.jpg was scaled down from 6196x4565.",
+  "todo": [
+    "Confirm the rights holder, license and credit line for every image.",
+    "Confirm whether each work and each photograph of it needs separate permission.",
+    "Record who gave permission and when.",
+    "This is a personal project that is not published. Clear every image before sharing it with anyone."
+  ],
+  "assets": [
+    {
+      "file": "assets/lobby/door-01-landscape.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2022-01/Fig-14-Klett-Snow-Tunnel.jpg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/cryosphere",
+      "embeddedMetadata": {
+        "copyright": "© Frances Lehman Loeb Art Center"
+      },
+      "todo": [
+        "Verify the caption credit with the museum. This is a lead, not permission."
+      ],
+      "unverifiedLead": {
+        "captionCredit": "Museum purchase",
+        "captionCopyright": null,
+        "from": "https://www.vassar.edu/theloeb/exhibitions/cryosphere"
+      },
+      "note": "Same image as assets/rooms/room-01-landscape/01-snow-tunnel.jpg. It replaced a copy of 01-voyage-of-life-youth.jpg on 2026-12-23. The old file and its record are in docs/archive/replaced-works/."
+    },
+    {
+      "file": "assets/lobby/door-02-light-lens.jpeg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/styles/hero_slideshow_xl/public/2021-10/20191118_VasFLLAC_184b.JPG?itok=Z3HRB7qg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb",
+      "embeddedMetadata": null,
+      "todo": []
+    },
+    {
+      "file": "assets/lobby/door-03-bodies-memory.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://emuseum.vassar.edu/internal/media/dispatcher/50575/preview",
+      "sourcePageUrl": null,
+      "embeddedMetadata": null,
+      "todo": [
+        "Find the public page for this image: only the file address was recorded."
+      ]
+    },
+    {
+      "file": "assets/lobby/door-04-cross-cultural.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://emuseum.vassar.edu/internal/media/dispatcher/42293/preview",
+      "sourcePageUrl": null,
+      "embeddedMetadata": null,
+      "todo": [
+        "Find the public page for this image: only the file address was recorded."
+      ]
+    },
+    {
+      "file": "assets/lobby/door-05-monumental.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://emuseum.vassar.edu/internal/media/dispatcher//57337",
+      "sourcePageUrl": null,
+      "embeddedMetadata": null,
+      "todo": [
+        "Find the public page for this image: only the file address was recorded."
+      ]
+    },
+    {
+      "file": "assets/lobby/hero-pavilion.webp",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://digital.vassar.edu/assets/2023/12/loeb-feature.webp",
+      "sourcePageUrl": null,
+      "embeddedMetadata": null,
+      "todo": [
+        "Find the public page for this image: only the file address was recorded."
+      ]
+    },
+    {
+      "file": "assets/rooms/room-01-landscape/01-snow-tunnel.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2022-01/Fig-14-Klett-Snow-Tunnel.jpg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/cryosphere",
+      "embeddedMetadata": {
+        "copyright": "© Frances Lehman Loeb Art Center"
+      },
+      "unverifiedLead": {
+        "captionCredit": "Museum purchase",
+        "captionCopyright": null,
+        "from": "https://www.vassar.edu/theloeb/exhibitions/cryosphere"
+      },
+      "note": "Replaced 01-voyage-of-life-youth.jpg on 2026-12-23 because its museum record was not confirmed. The old file and its records are in docs/archive/replaced-works/.",
+      "todo": [
+        "Verify the caption credit with the museum. This is a lead, not permission."
+      ]
+    },
+    {
+      "file": "assets/rooms/room-01-landscape/02-church-horizon.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2026-01/1864_1_18.jpg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/splitting-horizon-frederic-church-between-border-and-bridge",
+      "embeddedMetadata": null,
+      "todo": [
+        "Verify the caption credit with the museum. This is a lead, not permission.",
+        "Look up in the museum record (not confirmed by the source page): dimensions."
+      ],
+      "unverifiedLead": {
+        "captionCredit": "Gift of Matthew Vassar",
+        "captionCopyright": null,
+        "from": "sourcePageUrl caption"
+      }
+    },
+    {
+      "file": "assets/rooms/room-01-landscape/03-poughkeepsie-infra.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2026-07/View-of-Poughkeepsie-Thomas-Weeks-Barrett-Jr.jpg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/common-ground-art-and-infrastructure-poughkeepsie",
+      "embeddedMetadata": null,
+      "todo": [
+        "Verify the caption credit with the museum. This is a lead, not permission.",
+        "Look up in the museum record (not confirmed by the source page): dimensions."
+      ],
+      "unverifiedLead": {
+        "captionCredit": "Purchase, Dexter M. Ferry Collection Fund",
+        "captionCopyright": null,
+        "from": "sourcePageUrl caption"
+      }
+    },
+    {
+      "file": "assets/rooms/room-01-landscape/04-urban-terrain.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/styles/editor_s_scale_240px/public/2022-01/Kenna-Chapel-Cross-Power-Station.jpg?itok=X1ruYtWM",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/urban-sublime",
+      "embeddedMetadata": null,
+      "todo": [
+        "Get a larger original: this copy is 240x162.",
+        "Verify the caption credit with the museum. This is a lead, not permission.",
+        "Look up in the museum record (not confirmed by the source page): dimensions."
+      ],
+      "unverifiedLead": {
+        "captionCredit": "Anonymous gift",
+        "captionCopyright": null,
+        "from": "sourcePageUrl caption"
+      }
+    },
+    {
+      "file": "assets/rooms/room-01-landscape/05-climate-study.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2024-10/2023-17_01-resized.jpg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/great-green-hope-urban-blues",
+      "embeddedMetadata": null,
+      "todo": [
+        "Verify the caption credit and copyright notice with the museum. This is a lead, not permission."
+      ],
+      "unverifiedLead": {
+        "captionCredit": "Purchase, gift of Mrs. Frederick Ferris Thompson, by exchange",
+        "captionCopyright": "© Lisa Sanditz",
+        "from": "sourcePageUrl caption"
+      }
+    },
+    {
+      "file": "assets/rooms/room-02-light-lens/01-photo-design.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2026-05/catala.jpeg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/photo-design-persuasion-critique-fantasy",
+      "embeddedMetadata": null,
+      "todo": [
+        "Verify the caption credit with the museum. This is a lead, not permission.",
+        "Look up in the museum record (not confirmed by the source page): dimensions."
+      ],
+      "unverifiedLead": {
+        "captionCredit": "Purchase, Advisory Council for Photography and James Kloppenburg, class of 1977",
+        "captionCopyright": null,
+        "from": "sourcePageUrl caption"
+      }
+    },
+    {
+      "file": "assets/rooms/room-02-light-lens/02-end-of-photo.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/styles/editor_l/public/2026-07/Ooops-1-Roe-Ethridge.jpg?itok=LGj8qeXb",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/end-photography",
+      "embeddedMetadata": null,
+      "todo": [
+        "Verify the caption credit with the museum. This is a lead, not permission.",
+        "Look up in the museum record (not confirmed by the source page): dimensions."
+      ],
+      "unverifiedLead": {
+        "captionCredit": "Gift of John Tevis, class of 1991",
+        "captionCopyright": null,
+        "from": "sourcePageUrl caption"
+      }
+    },
+    {
+      "file": "assets/rooms/room-02-light-lens/03-atelier-print.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2026-04/katz-pegasus.jpg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/atelier-17-myths-motion",
+      "embeddedMetadata": null,
+      "todo": [
+        "Verify the caption credit with the museum. This is a lead, not permission.",
+        "Look up in the museum record (not confirmed by the source page): dimensions, accession number."
+      ],
+      "unverifiedLead": {
+        "captionCredit": "Arthur Jones Collection",
+        "captionCopyright": null,
+        "from": "sourcePageUrl caption"
+      }
+    },
+    {
+      "file": "assets/rooms/room-02-light-lens/04-grid-illusion.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/styles/editor_s_scale_240px/public/2022-06/Athena-Tacha-exhibit.jpg?itok=jMYbef_Z",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/grid-ways-seeing-print",
+      "embeddedMetadata": null,
+      "todo": [
+        "Get a larger original: this copy is 240x224.",
+        "Verify the caption credit with the museum. This is a lead, not permission.",
+        "Look up in the museum record (not confirmed by the source page): dimensions."
+      ],
+      "unverifiedLead": {
+        "captionCredit": "Purchase, Louise Woodruff Johnston, class of 1922, Fund",
+        "captionCopyright": null,
+        "from": "sourcePageUrl caption"
+      }
+    },
+    {
+      "file": "assets/rooms/room-02-light-lens/05-data-lens.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2024-03/2022_42_12.jpg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/photography-data-augmentation-extraction-objectification",
+      "embeddedMetadata": null,
+      "todo": [
+        "Verify the caption credit with the museum. This is a lead, not permission.",
+        "Look up in the museum record (not confirmed by the source page): dimensions."
+      ],
+      "unverifiedLead": {
+        "captionCredit": "Anonymous gift in memory of Kenji Nakahashi",
+        "captionCopyright": null,
+        "from": "sourcePageUrl caption"
+      }
+    },
+    {
+      "file": "assets/rooms/room-03-bodies-memory/01-dine-weaving.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2026-12/out-of-the-darkness.jpeg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/threads-transformation-dine-weaving-across-genders",
+      "embeddedMetadata": null,
+      "todo": [
+        "Verify the caption credit and copyright notice with the museum. This is a lead, not permission.",
+        "Look up in the museum record (not confirmed by the source page): dimensions."
+      ],
+      "unverifiedLead": {
+        "captionCredit": "Collection of the Frances Lehman Loeb Art Center, Vassar College, Purchase, gift of Mrs. Frederick Ferris Thompson, by exchange",
+        "captionCopyright": "© Ephraim Anderson",
+        "from": "sourcePageUrl caption"
+      }
+    },
+    {
+      "file": "assets/rooms/room-03-bodies-memory/02-gees-bend.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2023-08/2019_24_4_resized.jpg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/interwoven-histories-prints-gees-bend-quilting-collective",
+      "embeddedMetadata": null,
+      "todo": [
+        "Verify the caption credit with the museum. This is a lead, not permission.",
+        "Look up in the museum record (not confirmed by the source page): dimensions."
+      ],
+      "unverifiedLead": {
+        "captionCredit": "Purchase, Betsy Mudge Wilson, class of 1956, Memorial Fund in honor of the 50th anniversary of the Africana Studies Program",
+        "captionCopyright": null,
+        "from": "sourcePageUrl caption"
+      }
+    },
+    {
+      "file": "assets/rooms/room-03-bodies-memory/03-pueblo-vessel.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2025-07/loeb-img_6467.jpeg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/maria-rose-b-simpson-and-pueblo-pottery",
+      "embeddedMetadata": null,
+      "todo": [
+        "Verify the caption credit and copyright notice with the museum. This is a lead, not permission.",
+        "Confirm this is the intended work: the file name says vessel, but the image is a two-part lithograph of a car.",
+        "Look up in the museum record (not confirmed by the source page): dimensions."
+      ],
+      "unverifiedLead": {
+        "captionCredit": "Purchase, Suzette Morton Davidson, class of 1934, Fund",
+        "captionCopyright": "© Rose B. Simpson",
+        "from": "sourcePageUrl caption"
+      }
+    },
+    {
+      "file": "assets/rooms/room-03-bodies-memory/04-sewing-sampler.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/styles/editor_l_scale_480px/public/2023-02/1997_7_164.jpg?itok=IirronjX",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/between-lines-innovation-and-expression-womens-sewing-samplers",
+      "embeddedMetadata": null,
+      "todo": [
+        "Get a larger original: this copy is 480x481.",
+        "Verify the caption credit with the museum. This is a lead, not permission.",
+        "Look up in the museum record (not confirmed by the source page): dimensions."
+      ],
+      "unverifiedLead": {
+        "captionCredit": "Transfer from Vassar College Libraries, Special Collections, Martha Clawson Reed Collection",
+        "captionCopyright": null,
+        "from": "sourcePageUrl caption"
+      }
+    },
+    {
+      "file": "assets/rooms/room-03-bodies-memory/05-portrait-study.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/styles/editor_s_scale_240px/public/2021-06/women-1932_1_5-a.jpg?itok=wzZHXSB1",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/women-picturing-women",
+      "embeddedMetadata": null,
+      "todo": [
+        "Get a larger original: this copy is 240x335.",
+        "Verify the caption credit with the museum. This is a lead, not permission.",
+        "Look up in the museum record (not confirmed by the source page): dimensions."
+      ],
+      "unverifiedLead": {
+        "captionCredit": "Bequest of Mary S. Bedell, class of 1873",
+        "captionCopyright": null,
+        "from": "sourcePageUrl caption"
+      }
+    },
+    {
+      "file": "assets/rooms/room-04-cross-cultural/01-irises.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2025-03/1991_12_20_irises.jpg",
+      "sourcePageUrl": "https://www.vassar.edu/news/events/2025/gallery-talk-unfamiliar-place-modern-landscape-east-asian-and-asian-american-works",
+      "embeddedMetadata": null,
+      "unverifiedLead": {
+        "captionCredit": "Gift of Robert S. and Barbara B. Black (Barbara T. Bell, class of 1924,)",
+        "captionCopyright": null,
+        "from": "https://www.vassar.edu/news/events/2025/gallery-talk-unfamiliar-place-modern-landscape-east-asian-and-asian-american-works"
+      },
+      "note": "Replaced 01-toeki-screen.jpg on 2026-12-23 because its museum record was not confirmed. The old file and its records are in docs/archive/replaced-works/.",
+      "todo": [
+        "Verify the caption credit with the museum. This is a lead, not permission."
+      ]
+    },
+    {
+      "file": "assets/rooms/room-04-cross-cultural/02-bunmei-kaika.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2025-10/riceinflationsatire_2025-22-4_001_1.jpg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/bunmei-kaika",
+      "embeddedMetadata": null,
+      "todo": [
+        "Verify the caption credit with the museum. This is a lead, not permission.",
+        "Look up in the museum record (not confirmed by the source page): dimensions."
+      ],
+      "unverifiedLead": {
+        "captionCredit": "Purchase, Betsy Mudge Wilson, class of 1956, Memorial Fund",
+        "captionCopyright": null,
+        "from": "sourcePageUrl caption"
+      }
+    },
+    {
+      "file": "assets/rooms/room-04-cross-cultural/03-tibetan-work.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/styles/editor_s_scale_240px/public/2022-03/Tibetan_47_PR_MA01%20copy.jpg?itok=uzpcnK3Z",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/mastery-and-merit-tibetan-art-jack-shear-collection",
+      "embeddedMetadata": null,
+      "todo": [
+        "Get a larger original: this copy is 240x293.",
+        "Verify the caption credit with the museum. This is a lead, not permission.",
+        "Confirm the exact title and place of origin: the caption runs them together as \"Mandala of the Luminous One, Nampar Nagdzé, Central Tibet\".",
+        "Confirm the lender: the caption credits The Jack Shear Collection of Tibetan Art.",
+        "Look up in the museum record (not confirmed by the source page): artist, dimensions, accession number."
+      ],
+      "unverifiedLead": {
+        "captionCredit": "The Jack Shear Collection of Tibetan Art",
+        "captionCopyright": null,
+        "from": "sourcePageUrl caption"
+      }
+    },
+    {
+      "file": "assets/rooms/room-04-cross-cultural/04-east-asian-paper.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2024-12/2017_30_1-cropped.jpg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/unfamiliar-place-modern-landscape-east-asian-and-asian-american-works-paper",
+      "embeddedMetadata": null,
+      "todo": [
+        "Verify the caption credit with the museum. This is a lead, not permission.",
+        "Look up in the museum record (not confirmed by the source page): dimensions."
+      ],
+      "unverifiedLead": {
+        "captionCredit": "Gift of Alison de Lima Greene, class of 1978, in honor of Susan Donahue Kuretsky",
+        "captionCopyright": null,
+        "from": "sourcePageUrl caption"
+      }
+    },
+    {
+      "file": "assets/rooms/room-04-cross-cultural/05-chronostasia-global.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2025-07/Chronostasia_Nakahashi.jpg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/fllac-exhibitions-chronostasia-select-acquisitions-2020-2025",
+      "embeddedMetadata": null,
+      "todo": [
+        "Verify the caption credit and copyright notice with the museum. This is a lead, not permission.",
+        "Look up in the museum record (not confirmed by the source page): dimensions.",
+        "Ask the museum for conservation or archival notes. None are on file.",
+        "Confirm the accession number 2022.42.15 with the registrar. It comes from the exhibition page caption.",
+        "Do not use the Whitney Museum’s accession number 2025.106. That is another museum’s copy."
+      ],
+      "unverifiedLead": {
+        "captionCredit": "Anonymous gift in memory of Kenji Nakahashi",
+        "captionCopyright": "© Center for Creative Photography, Arizona Board of Regents",
+        "from": "sourcePageUrl caption"
+      }
+    },
+    {
+      "file": "assets/rooms/room-05-scale-space/01-institutional-critique.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2025-11/2024-48-e_001DEATIL2.jpg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/vito-acconci-scenes-side-camp",
+      "embeddedMetadata": null,
+      "todo": [
+        "Verify the caption credit with the museum. This is a lead, not permission.",
+        "Confirm the accession number: the caption says 2024.48.a, but the source file name says 2024-48-e.",
+        "Lead for the accession number: search results for the museum’s online collection give 2024.48.a–c. That page could not be opened to check.",
+        "Note when displaying: the caption says this image is a detail.",
+        "Look up in the museum record (not confirmed by the source page): dimensions, accession number."
+      ],
+      "unverifiedLead": {
+        "captionCredit": "Gift of Peggy and David Ross, parents of Lindsay, class of 2000, and Emily, class of 2005, in honor of Molly Nesbit",
+        "captionCopyright": null,
+        "from": "sourcePageUrl caption"
+      }
+    },
+    {
+      "file": "assets/rooms/room-05-scale-space/02-civic-space.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2025-01/watering-hole.jpg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/between-rock-and-hard-place",
+      "embeddedMetadata": null,
+      "todo": [
+        "Verify the caption credit and copyright notice with the museum. This is a lead, not permission.",
+        "Look up in the museum record (not confirmed by the source page): dimensions."
+      ],
+      "unverifiedLead": {
+        "captionCredit": "Gift of the artist, class of 2017, in memory of Andrew Tallon and the class of 2017",
+        "captionCopyright": "© Caleb Stein",
+        "from": "sourcePageUrl caption"
+      }
+    },
+    {
+      "file": "assets/rooms/room-05-scale-space/03-multi-part-form.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2025-07/Chronostasia_Nakahashi.jpg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/fllac-exhibitions-chronostasia-select-acquisitions-2020-2025",
+      "embeddedMetadata": null,
+      "todo": [
+        "Verify the caption credit and copyright notice with the museum. This is a lead, not permission.",
+        "Look up in the museum record (not confirmed by the source page): dimensions.",
+        "Ask the museum for conservation or archival notes. None are on file.",
+        "Confirm the accession number 2022.42.15 with the registrar. It comes from the exhibition page caption.",
+        "Do not use the Whitney Museum’s accession number 2025.106. That is another museum’s copy."
+      ],
+      "unverifiedLead": {
+        "captionCredit": "Anonymous gift in memory of Kenji Nakahashi",
+        "captionCopyright": "© Center for Creative Photography, Arizona Board of Regents",
+        "from": "sourcePageUrl caption"
+      },
+      "reuseOf": "room-04-cross-cultural/05-chronostasia-global.jpg",
+      "note": "Room 5 slot 03 intentionally shares Kenji Nakahashi, Time – (B) (2022.42.15) with room 4. Any rights decision applies to both entries."
+    },
+    {
+      "file": "assets/rooms/room-05-scale-space/04-environmental-water.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2024-12/Rehman_Hemorrhage.jpg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/waterbodies",
+      "embeddedMetadata": null,
+      "todo": [
+        "Verify the caption copyright notice with the museum. This is a lead, not permission.",
+        "Confirm who took this photo: the caption gives only \"© Sa’dia Rehman\". It shows the artist's desk, not a finished artwork.",
+        "Look up in the museum record (not confirmed by the source page): artist, medium, dimensions, accession number."
+      ],
+      "unverifiedLead": {
+        "captionCredit": null,
+        "captionCopyright": "© Sa’dia Rehman",
+        "from": "sourcePageUrl caption"
+      }
+    },
+    {
+      "file": "assets/rooms/room-05-scale-space/05-collective-horizon.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2026-12/screenshot.jpeg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/towards-abolitionist-future",
+      "embeddedMetadata": null,
+      "todo": [
+        "Verify the caption credit with the museum. This is a lead, not permission.",
+        "Look up in the museum record (not confirmed by the source page): dimensions."
+      ],
+      "unverifiedLead": {
+        "captionCredit": "Purchase, Advisory Council for Photography",
+        "captionCopyright": null,
+        "from": "sourcePageUrl caption"
+      }
+    }
+  ]
+}

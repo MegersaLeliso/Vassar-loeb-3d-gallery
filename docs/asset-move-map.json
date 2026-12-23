@@ -1,0 +1,188 @@
+[
+  {
+    "from": "door-01-landscape.png",
+    "to": "public/assets/lobby/door-01-landscape.jpg",
+    "renamed": true,
+    "sha256": "a5d2592b183dc2a521cede562a288aaff0c0367f7e6f0b6bcf2c2201635f5de8"
+  },
+  {
+    "from": "door-02-light-lens.jpeg",
+    "to": "public/assets/lobby/door-02-light-lens.jpeg",
+    "renamed": false,
+    "sha256": "12debbaea585b293cf87ab1603bad6b1a1bcbc7d4653fa646d0212b524dc12b1"
+  },
+  {
+    "from": "door-03-bodies-memory.jpg .jpeg",
+    "to": "public/assets/lobby/door-03-bodies-memory.jpg",
+    "renamed": true,
+    "sha256": "872128791b8419b3014e73561b336f5be1814d01045b1caabda5bce3f9fb9778"
+  },
+  {
+    "from": "door-04-cross-cultural.jpg",
+    "to": "public/assets/lobby/door-04-cross-cultural.jpg",
+    "renamed": false,
+    "sha256": "ed4f17216fd1c26e966ca269f16db3b0cddd5c956abad12ebf77b984c1939518"
+  },
+  {
+    "from": "door-05-monumental.jpg",
+    "to": "public/assets/lobby/door-05-monumental.jpg",
+    "renamed": false,
+    "sha256": "43c423cfe75457118e60d76c2611a905d30829eed8b3eb5f0bd0b289f8b7baca"
+  },
+  {
+    "from": "hero-pavilion.webp",
+    "to": "public/assets/lobby/hero-pavilion.webp",
+    "renamed": false,
+    "sha256": "f8aef57d82726fe0d47e9adde572ae56fb77436456077fc256cb619258a3c991"
+  },
+  {
+    "from": "room1/01-voyage-of-life-youth.png",
+    "to": "public/assets/rooms/room-01-landscape/01-voyage-of-life-youth.jpg",
+    "renamed": true,
+    "sha256": "a5d2592b183dc2a521cede562a288aaff0c0367f7e6f0b6bcf2c2201635f5de8"
+  },
+  {
+    "from": "room1/02-church-horizon.jpg",
+    "to": "public/assets/rooms/room-01-landscape/02-church-horizon.jpg",
+    "renamed": false,
+    "sha256": "305f9890bc3a897d123133727ac2dad7fa6783566c8095ff77f26fd538bf04c3"
+  },
+  {
+    "from": "room1/03-poughkeepsie-infra.jpg",
+    "to": "public/assets/rooms/room-01-landscape/03-poughkeepsie-infra.jpg",
+    "renamed": false,
+    "sha256": "6c7d7dd2d09508a685c00b6dcd2f383f1172a64f4394f4b08cc2afc58adac5e3"
+  },
+  {
+    "from": "room1/04-urban-terrain.jpg",
+    "to": "public/assets/rooms/room-01-landscape/04-urban-terrain.jpg",
+    "renamed": false,
+    "sha256": "89bf70fa49dff6809ef211ec0037745a7ab768be4fefb14c7468e024dd2d197c"
+  },
+  {
+    "from": "room1/05-climate-study.jpg",
+    "to": "public/assets/rooms/room-01-landscape/05-climate-study.jpg",
+    "renamed": false,
+    "sha256": "fbb64efefff305c356dd6764ef855864063cf93494b63478a10f72efe829c8be"
+  },
+  {
+    "from": "room2/01-photo-design.jpg",
+    "to": "public/assets/rooms/room-02-light-lens/01-photo-design.jpg",
+    "renamed": false,
+    "sha256": "15a9f10fd4b6022b55fb7a4dcd2525965c7fb1f935262f2e72064e58d25b93c2"
+  },
+  {
+    "from": "room2/02-end-of-photo.jpg .jpg",
+    "to": "public/assets/rooms/room-02-light-lens/02-end-of-photo.jpg",
+    "renamed": true,
+    "sha256": "c78c72e7da35a3fe90bda18c41e060a8f737bf193190c7ba43d56d1d7e3e1026"
+  },
+  {
+    "from": "room2/03-atelier-print.jpg",
+    "to": "public/assets/rooms/room-02-light-lens/03-atelier-print.jpg",
+    "renamed": false,
+    "sha256": "9b87bd7ac1dfc0b27b800019ee74b2f8d99f3fd85920c79b72aaa26c60b19b2c"
+  },
+  {
+    "from": "room2/04-grid-illusion.jpg",
+    "to": "public/assets/rooms/room-02-light-lens/04-grid-illusion.jpg",
+    "renamed": false,
+    "sha256": "5208063dea6d41fd1c6cc4a2e3ba8a8c8c7feacd7eef55fde2f499830a95eb3d"
+  },
+  {
+    "from": "room2/05-data-lens.jpg",
+    "to": "public/assets/rooms/room-02-light-lens/05-data-lens.jpg",
+    "renamed": false,
+    "sha256": "72eaec2f531b8b4ee9273b6b3f4de10aa81223983b1d7b5ec4bd693f165b372e"
+  },
+  {
+    "from": "room3/01-dine-weaving.jpg",
+    "to": "public/assets/rooms/room-03-bodies-memory/01-dine-weaving.jpg",
+    "renamed": false,
+    "sha256": "dbc2bac3430a23fc9905e1123f4cd7dc8fdba3d28143fd6bf4a553337329635f"
+  },
+  {
+    "from": "room3/02-gees-bend.jpg",
+    "to": "public/assets/rooms/room-03-bodies-memory/02-gees-bend.jpg",
+    "renamed": false,
+    "sha256": "8e7737133546c99a351d76e0ad99b6414e971d2a5b8d7481709207fe0e1d8dc2"
+  },
+  {
+    "from": "room3/03-pueblo-vessel.jpg",
+    "to": "public/assets/rooms/room-03-bodies-memory/03-pueblo-vessel.jpg",
+    "renamed": false,
+    "sha256": "a3b37d184c0f251ffef8125a59ca90fda3e36247f2ad5d614b05e2b64a980ea7"
+  },
+  {
+    "from": "room3/04-sewing-sampler.jpg",
+    "to": "public/assets/rooms/room-03-bodies-memory/04-sewing-sampler.jpg",
+    "renamed": false,
+    "sha256": "8a23c369fa48f90d66d76d8461481cb776704d36e6a41036a2d1962ce7250d10"
+  },
+  {
+    "from": "room3/05-portrait-study.jpg",
+    "to": "public/assets/rooms/room-03-bodies-memory/05-portrait-study.jpg",
+    "renamed": false,
+    "sha256": "7814d0a5f27a6487b4611d388fc075222f329ffff2a17c63185b6fd32aa64781"
+  },
+  {
+    "from": "room4/01-toeki-screen.jpg",
+    "to": "public/assets/rooms/room-04-cross-cultural/01-toeki-screen.jpg",
+    "renamed": false,
+    "sha256": "c1e15f9addf71afe2d018bd320bf6e2a1f6e70d0e04781279f5b8525dcdd8c54"
+  },
+  {
+    "from": "room4/02-bunmei-kaika.jpg",
+    "to": "public/assets/rooms/room-04-cross-cultural/02-bunmei-kaika.jpg",
+    "renamed": false,
+    "sha256": "88a51e78f4e92f646c8f4801e84b1a3628cba5dbd285bcddd7ca3f9aa8a7e45f"
+  },
+  {
+    "from": "room4/03-tibetan-work.jpg",
+    "to": "public/assets/rooms/room-04-cross-cultural/03-tibetan-work.jpg",
+    "renamed": false,
+    "sha256": "fd04fbfa06b700ab88e9e1c93010def40b390eb5ac30d468cc848be81a9e55d9"
+  },
+  {
+    "from": "room4/04-east-asian-paper.jpg",
+    "to": "public/assets/rooms/room-04-cross-cultural/04-east-asian-paper.jpg",
+    "renamed": false,
+    "sha256": "ad0ca7c155cdb19b5e147d4ed550fc322b20eeceffe7b5d9fbbdbd610a8df157"
+  },
+  {
+    "from": "room4/05-chronostasia-global.jpg",
+    "to": "public/assets/rooms/room-04-cross-cultural/05-chronostasia-global.jpg",
+    "renamed": false,
+    "sha256": "ab2c079e65001d4a0bb73c046389fa2237700a08862a1af55022a96f8f53a236"
+  },
+  {
+    "from": "room5/01-institutional-critique.jpg",
+    "to": "public/assets/rooms/room-05-scale-space/01-institutional-critique.jpg",
+    "renamed": false,
+    "sha256": "05facc925e9c53766557dc252d9949dcc0537f37b6d7bea62eeaaf3716d01fe0"
+  },
+  {
+    "from": "room5/02-civic-space.jpg .jpg",
+    "to": "public/assets/rooms/room-05-scale-space/02-civic-space.jpg",
+    "renamed": true,
+    "sha256": "799892c4584a82ff608b951bbd1bdc775d6891c64f8b7e34d0cd761e772dd8ab"
+  },
+  {
+    "from": "room5/03-multi-part-form.jpg .jpg",
+    "to": "public/assets/rooms/room-05-scale-space/03-multi-part-form.jpg",
+    "renamed": true,
+    "sha256": "ab2c079e65001d4a0bb73c046389fa2237700a08862a1af55022a96f8f53a236"
+  },
+  {
+    "from": "room5/04-environmental-water.jpg",
+    "to": "public/assets/rooms/room-05-scale-space/04-environmental-water.jpg",
+    "renamed": false,
+    "sha256": "4b5d85e7c8d60ce697f72b96fc059813172bfb8b94374bbc19ff4cc432f27cc8"
+  },
+  {
+    "from": "room5/05-collective-horizon.jpg",
+    "to": "public/assets/rooms/room-05-scale-space/05-collective-horizon.jpg",
+    "renamed": false,
+    "sha256": "05e5df03c745e339f98d9fe46c64654c8c05c908542297edc0e9e8288d554a3a"
+  }
+]

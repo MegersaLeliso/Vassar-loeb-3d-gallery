@@ -1,0 +1,14 @@
+# Vercel's command line reads this file in place of .gitignore, so it repeats those rules.
+node_modules
+dist
+.DS_Store
+*.local
+.vercel
+test-results
+playwright-report
+.env
+.env.*
+
+# Not needed to build the site
+/docs
+/.claude

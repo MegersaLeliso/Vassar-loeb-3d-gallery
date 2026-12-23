@@ -1,0 +1,234 @@
+{
+  "about": "Works taken off the walls because their museum record was not confirmed. Each entry keeps the image’s full meta.json and rights.json records as they were, including every open lead. Files here are not served by the gallery.",
+  "works": [
+    {
+      "file": "01-voyage-of-life-youth.jpg",
+      "replacedOn": "2026-12-23",
+      "replacedBy": "assets/rooms/room-01-landscape/01-snow-tunnel.jpg",
+      "reason": "The museum record was not confirmed.",
+      "previousSlot": "room-01-landscape, work 1",
+      "meta": {
+        "id": "01-voyage-of-life-youth",
+        "order": 1,
+        "file": "01-voyage-of-life-youth.jpg",
+        "width": 327,
+        "height": 224,
+        "bytes": 24989,
+        "format": "jpeg",
+        "title": null,
+        "artist": null,
+        "date": null,
+        "medium": null,
+        "dimensions": null,
+        "accessionNumber": null,
+        "exhibition": null,
+        "description": "",
+        "altText": "Painted landscape of a calm river winding past tall trees toward jagged blue mountains. A figure rides in a small boat, and another in white stands on the near bank. A faint, pale building with a dome rises in the sky.",
+        "altTextStatus": "reviewed",
+        "sourceUrl": null,
+        "sourcePageUrl": null,
+        "rightsStatus": "pending-verification",
+        "todo": [
+          "Find the source: the download record points only at browser developer tools.",
+          "Get a larger original: this copy is 327x224.",
+          "Same image as assets/lobby/door-01-landscape.jpg. Confirm the reuse is intentional.",
+          "Find and verify the exact museum record. No facts have been filled in, and the current source references are unchanged.",
+          "Do not use the National Gallery of Art’s accession number 1971.16.2 (Thomas Cole, 1842). That is another museum’s painting.",
+          "Check whether this image shows the Loeb’s own print: search results for the museum’s online collection list a hand-colored engraving, The Voyage of Life: Youth, by James Smillie after Thomas Cole. That page could not be opened to check."
+        ]
+      },
+      "rights": {
+        "file": "assets/rooms/room-01-landscape/01-voyage-of-life-youth.jpg",
+        "rightsStatus": "pending-verification",
+        "rightsHolder": null,
+        "license": null,
+        "creditLine": null,
+        "permissionContact": null,
+        "permissionDate": null,
+        "sourceUrl": null,
+        "sourcePageUrl": null,
+        "embeddedMetadata": {
+          "copyright": "© Frances Lehman Loeb Art Center",
+          "credit": "Charles Porter - photographer / Alex Kalish - assistant",
+          "headline": "Frances Lehman Loeb Art Center, Vassar College"
+        },
+        "todo": [
+          "Find the source: the download record points only at browser developer tools.",
+          "Get a larger original: this copy is 327x224.",
+          "Confirm the image is right: it is byte-for-byte the same as public/assets/lobby/door-01-landscape.jpg.",
+          "NEEDS RECORD: find the exact museum record before filling in a credit line, rights holder or license.",
+          "Still unconfirmed: title, artist, date, medium, dimensions and accession number.",
+          "Do not use the National Gallery of Art’s accession number 1971.16.2 (Thomas Cole, 1842). That is another museum’s painting.",
+          "Check whether this image shows the Loeb’s own print: search results for the museum’s online collection list a hand-colored engraving, The Voyage of Life: Youth, by James Smillie after Thomas Cole. That page could not be opened to check."
+        ],
+        "needsRecord": true
+      }
+    },
+    {
+      "file": "01-toeki-screen.jpg",
+      "replacedOn": "2026-12-23",
+      "replacedBy": "assets/rooms/room-04-cross-cultural/01-irises.jpg",
+      "reason": "The museum record was not confirmed.",
+      "previousSlot": "room-04-cross-cultural, work 1",
+      "meta": {
+        "id": "01-toeki-screen",
+        "order": 1,
+        "file": "01-toeki-screen.jpg",
+        "width": 665,
+        "height": 499,
+        "bytes": 63116,
+        "format": "jpeg",
+        "title": "Tiger",
+        "artist": "Unkoku Toeki",
+        "artistInfo": "Japanese, 1591–1644",
+        "date": "c. early Edo period, early 1600s",
+        "medium": "Brush and ink on paper mounted on silk brocade, six-fold screen",
+        "dimensions": null,
+        "accessionNumber": null,
+        "exhibition": null,
+        "description": "",
+        "altText": "Six-panel folding screen on a white platform, painted in ink on a brown ground. A large seated tiger turns its head beside thick stalks of bamboo, with low hills and dark rocks at right.",
+        "altTextStatus": "reviewed",
+        "sourceUrl": "https://emuseum.vassar.edu/internal/media/dispatcher/61466/preview",
+        "sourcePageUrl": null,
+        "rightsStatus": "pending-verification",
+        "inspectionMode": "booklet",
+        "catalogueSpreads": [
+          {
+            "title": "The whole screen",
+            "notes": [
+              "A folding screen with six panels, photographed on a white plinth.",
+              "Its title, maker, date and materials come from public pages. The museum record has not been confirmed yet."
+            ]
+          },
+          {
+            "title": "Left two panels",
+            "notes": [
+              "Visible here: bamboo, and the back of a tiger."
+            ],
+            "region": {
+              "x": 82,
+              "y": 92,
+              "width": 178,
+              "height": 350
+            }
+          },
+          {
+            "title": "Middle two panels",
+            "notes": [
+              "Visible here: the tiger’s head and front paws, and a bank behind it."
+            ],
+            "region": {
+              "x": 250,
+              "y": 92,
+              "width": 180,
+              "height": 350
+            }
+          },
+          {
+            "title": "Right two panels",
+            "notes": [
+              "Visible here: a low slope, with dark rocks at its foot."
+            ],
+            "region": {
+              "x": 420,
+              "y": 88,
+              "width": 176,
+              "height": 352
+            }
+          },
+          {
+            "title": "Records",
+            "notes": [
+              "No conservation or archival notes are on file in this project.",
+              "Vassar announced a grant from the Sumitomo Foundation toward the screen’s restoration on May 11, 2025."
+            ],
+            "fields": [
+              "title",
+              "artist",
+              "date",
+              "medium",
+              "dimensions",
+              "accessionNumber",
+              "exhibition"
+            ]
+          }
+        ],
+        "todo": [
+          "Get a larger original: this copy is 665x499.",
+          "Verify the facts against the exact museum record. The title, artist, date and medium come from public Vassar and Sumitomo Foundation pages.",
+          "Confirm the title: the Sumitomo Foundation calls it Tiger, and search results for the museum’s online collection call it Six-Fold Screen with Tiger.",
+          "Confirm the dimensions with the registrar. Lead from the Vassar news page: each panel 59 13/16 x 21 5/8 in. (151.9 x 54.9 cm), overall 66 1/8 x 138 9/16 in. (168 x 352 cm).",
+          "Confirm the accession number with the registrar. Lead: search results for the museum’s online collection give 1999.31. That page could not be opened to check.",
+          "Ask the museum for conservation notes: Vassar announced a Sumitomo Foundation grant toward its restoration on May 11, 2025, but no report is on file."
+        ]
+      },
+      "rights": {
+        "file": "assets/rooms/room-04-cross-cultural/01-toeki-screen.jpg",
+        "rightsStatus": "pending-verification",
+        "rightsHolder": null,
+        "license": null,
+        "creditLine": null,
+        "permissionContact": null,
+        "permissionDate": null,
+        "sourceUrl": "https://emuseum.vassar.edu/internal/media/dispatcher/61466/preview",
+        "sourcePageUrl": null,
+        "embeddedMetadata": null,
+        "todo": [
+          "Find the public page for this image: only the file address was recorded.",
+          "Get a larger original: this copy is 665x499.",
+          "NEEDS RECORD: find the exact museum record before filling in a credit line, rights holder or license.",
+          "Verify the caption credit with the museum. This is a lead, not permission.",
+          "Confirm the title: the Sumitomo Foundation calls it Tiger, and search results for the museum’s online collection call it Six-Fold Screen with Tiger.",
+          "Confirm the dimensions with the registrar. Lead from the Vassar news page: each panel 59 13/16 x 21 5/8 in. (151.9 x 54.9 cm), overall 66 1/8 x 138 9/16 in. (168 x 352 cm).",
+          "Confirm the accession number with the registrar. Lead: search results for the museum’s online collection give 1999.31. That page could not be opened to check.",
+          "Ask the museum for conservation notes: Vassar announced a Sumitomo Foundation grant toward its restoration on May 11, 2025, but no report is on file."
+        ],
+        "needsRecord": true,
+        "unverifiedLead": {
+          "captionCredit": "Gift of Joan and Robert Bernhard (Joan E. Mack, class of 1953)",
+          "captionCopyright": null,
+          "from": "https://www.vassar.edu/news/loebs-new-grant-launches-restoration-17th-century-japanese-painted-screen"
+        },
+        "references": [
+          {
+            "label": "Vassar news, May 11, 2025",
+            "url": "https://www.vassar.edu/news/loebs-new-grant-launches-restoration-17th-century-japanese-painted-screen"
+          },
+          {
+            "label": "Sumitomo Foundation grant page",
+            "url": "https://sumitomo.or.jp/e/kaigai/kaigaie2401.htm"
+          }
+        ]
+      }
+    }
+  ],
+  "lobbyDoor": {
+    "file": "assets/lobby/door-01-landscape.jpg",
+    "replacedOn": "2026-12-23",
+    "replacedBy": "assets/rooms/room-01-landscape/01-snow-tunnel.jpg",
+    "archivedAs": "01-voyage-of-life-youth.jpg",
+    "reason": "It repeated a work that was taken off the walls. The two files were identical, so one copy is kept.",
+    "rights": {
+      "file": "assets/lobby/door-01-landscape.jpg",
+      "rightsStatus": "pending-verification",
+      "rightsHolder": null,
+      "license": null,
+      "creditLine": null,
+      "permissionContact": null,
+      "permissionDate": null,
+      "sourceUrl": null,
+      "sourcePageUrl": null,
+      "embeddedMetadata": {
+        "copyright": "© Frances Lehman Loeb Art Center",
+        "credit": "Charles Porter - photographer / Alex Kalish - assistant",
+        "headline": "Frances Lehman Loeb Art Center, Vassar College"
+      },
+      "todo": [
+        "Find the source: the download record points only at browser developer tools.",
+        "Get a larger original: this copy is 327x224.",
+        "Confirm the image is right: it is byte-for-byte the same as docs/archive/replaced-works/01-voyage-of-life-youth.jpg, which is no longer shown in the room because its museum record was not confirmed."
+      ]
+    }
+  }
+}

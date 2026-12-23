@@ -1,0 +1,1115 @@
+/* Arial at the width of Silkscreen, so little moves when the font arrives. */
+@font-face {
+  font-family: 'Silkscreen fallback';
+  src: local('Arial');
+  size-adjust: 145%;
+}
+
+/* White walls and one green-black ink, so only the artworks carry color. */
+:root {
+  --ink: #12312d;
+  --wall: #f3f5f4;
+  --wall-shade: #d5dbd9;
+  --glass: #d3e4dc;
+  --brass: #e8c25a;
+  font-family: Optima, Candara, 'Gill Sans', 'Noto Sans', sans-serif;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --gutter-left: max(var(--gutter), env(safe-area-inset-left));
+  --gutter-right: max(var(--gutter), env(safe-area-inset-right));
+  color: var(--ink);
+  background: var(--wall);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*
+ * The gallery's own voice: its name, its rooms and the way in. Everything about the works stays in the text face.
+ * Silkscreen is drawn on a grid of 8 pixels, so it is only ever set at 1, 1.5 or 2rem, where each dot is whole.
+ */
+.pixel {
+  --dots: 1rem;
+  font-family: Silkscreen, 'Silkscreen fallback', ui-monospace, monospace;
+  font-size: var(--dots);
+  font-weight: 400;
+  font-synthesis: none;
+  /* A set height, whichever font is showing. */
+  line-height: calc(var(--dots) * 1.25);
+  letter-spacing: 0;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+.action {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+}
+
+.site-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: max(0.6rem, env(safe-area-inset-top)) var(--gutter-right) 0.6rem var(--gutter-left);
+  background: var(--wall);
+}
+
+.site-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Lobby */
+.scroller {
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  /* The ring has no ends, so a scrollbar would only mislead. */
+  scrollbar-width: none;
+  outline: none;
+}
+
+.lobby {
+  height: 100dvh;
+}
+
+.scroll-track {
+  height: calc(100% + var(--count) * var(--turns) * 55vh);
+}
+
+.lobby-stage {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* The same hall as the rooms, a little smaller in view so the doors either side show. */
+.rotunda {
+  position: relative;
+  container-type: size;
+  min-height: 0;
+  touch-action: pan-y;
+}
+
+.lobby .scene {
+  --r: min(66cqh, max(40cqw, min(76cqw, 20rem)));
+  --wall-h: min(80cqh, calc(var(--r) * 1.35));
+  --door-h: calc(var(--wall-h) * 0.82);
+}
+
+/* The pavilion, seen in daylight through the glass between the doorways. */
+.vista {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+}
+
+.lobby .wall {
+  width: calc(var(--r) * 0.14 + 1px);
+}
+
+.lobby .lintel {
+  height: calc(var(--wall-h) - var(--door-h));
+  background-size: 600% var(--wall-h);
+  transform: translate(-50%, -50%) rotateY(var(--a)) translate3d(0, calc(var(--door-h) / -2), calc(var(--r) * -1));
+}
+
+.lobby .recess {
+  width: calc(var(--r) * 0.52);
+  border-inline: calc(var(--r) * 0.012) solid #fff;
+  background: linear-gradient(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.15) 60%, rgb(255 255 255 / 0.4));
+}
+
+.lobby .door-jamb {
+  width: calc(var(--r) * 0.12);
+  height: var(--door-h);
+  transform: translate(-50%, -50%) rotateY(var(--a))
+    translate3d(0, calc((var(--wall-h) - var(--door-h)) / 2), calc(var(--r) * -1.06)) rotateY(90deg);
+}
+
+.soffit,
+.door {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--r) * 0.62);
+}
+
+.soffit {
+  height: calc(var(--r) * 0.12);
+  background: #c3ccc9;
+  transform: translate(-50%, -50%)
+    translate3d(0, calc(var(--wall-h) / 2 - var(--door-h)), calc(var(--r) * -1.02)) rotateX(90deg);
+}
+
+.door {
+  height: var(--door-h);
+  padding: 0;
+  border: 0;
+  background: var(--wall-shade);
+  pointer-events: auto;
+  transform: translate(-50%, -50%)
+    translate3d(0, calc((var(--wall-h) - var(--door-h)) / 2), calc(var(--r) * -1.077));
+}
+
+.door img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The door itself, hung on its left edge. The picture behind it is the room it leads to. */
+.door,
+.room-door {
+  --swing: 420ms;
+  transform-style: preserve-3d;
+}
+
+.door-leaf {
+  position: absolute;
+  inset: 0;
+  border: calc(var(--r) * 0.013) solid #26302e;
+  border-bottom-width: calc(var(--r) * 0.035);
+  background: linear-gradient(#c9a24a, #c9a24a) calc(100% - var(--r) * 0.008) 62% / calc(var(--r) * 0.008) 16% no-repeat
+    rgb(255 255 255 / 0.1);
+  transform-origin: left;
+  transition: transform var(--swing) cubic-bezier(0.4, 0, 0.3, 1);
+}
+
+.door-leaf[data-open] {
+  transform: rotateY(-87deg);
+}
+
+.room-door {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--r) * 0.2);
+  height: calc(var(--wall-h) * 0.6);
+  padding: 0;
+  border: 0;
+  background: var(--wall-shade);
+  pointer-events: auto;
+  transform: translate(-50%, -50%) rotateY(var(--a)) translate3d(0, calc(var(--wall-h) * 0.2), calc(var(--r) * -1.15));
+}
+
+.room-door img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The board over the door, above the swing of the leaf. As wide as the opening and flush with the wall, so no name is cut off. */
+.door-sign {
+  --dots: calc(var(--r) * 0.022);
+  position: absolute;
+  bottom: 101%;
+  left: 0;
+  width: 100%;
+  padding: calc(var(--r) * 0.01) calc(var(--r) * 0.018);
+  border: 1px solid #cfd6d3;
+  border-bottom-width: 3px;
+  background: #f4f6f5;
+  color: var(--ink);
+  transform: translateZ(calc(var(--r) * 0.13));
+}
+
+.room-door:hover .door-sign,
+.room-door:focus-visible .door-sign {
+  border-bottom-color: var(--brass);
+}
+
+/* Two rings, one dark and one white, so focus shows on any artwork. Drawn clear of the door frame. */
+.door:focus-visible {
+  --inset: calc(var(--r) * 0.03 + 4px);
+  outline-width: 4px;
+  outline-offset: calc(var(--inset) * -1);
+}
+
+.door:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: var(--inset);
+  border: 3px solid #fff;
+}
+
+/* Stands on the floor in the middle of the room, below the door in front. */
+.welcome {
+  position: absolute;
+  inset: auto 0 clamp(0.75rem, 6cqh, 3.5rem);
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  width: fit-content;
+  max-width: min(36rem, calc(100% - 2rem));
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance;
+  transition: opacity 350ms ease-out, visibility 350ms;
+}
+
+.welcome[inert] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.welcome h2 {
+  margin: 0;
+}
+
+@media (min-width: 40rem) {
+  .welcome h2 {
+    --dots: 1.5rem;
+  }
+}
+
+@media (hover: none) {
+  .welcome-keys {
+    display: none;
+  }
+}
+
+/* Little floor to stand on: one row, so the door behind stays clear. */
+@container (max-height: 30rem) {
+  .welcome {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.4rem 1.25rem;
+    max-width: calc(100% - 2rem);
+  }
+
+  .welcome p {
+    display: none;
+  }
+
+  /* Two lines, so it stands on the floor between the side doors and not over them. */
+  .welcome h2 {
+    --dots: 1rem;
+    max-width: 17rem;
+  }
+}
+
+/* HUD: the room in front, and the way in. */
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+  padding: 0.75rem var(--gutter-right) max(0.75rem, env(safe-area-inset-bottom)) var(--gutter-left);
+  background: var(--wall);
+}
+
+.hud-room {
+  /* Below this width the Enter button drops to its own line, so enlarged text is never covered. */
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+
+.hud-title {
+  /* Every room's name fits one line, so the hall never changes size as the ring turns. */
+  --dots: 1.5rem;
+}
+
+/* Always two lines tall, so the hall keeps its size when the note's length changes. */
+.hud-note {
+  min-height: 2lh;
+  line-height: 1.25;
+}
+
+/* Too narrow for the longest name beside the button, so the button takes its own line for every room. */
+@media (max-width: 30rem) {
+  .hud-room,
+  .hud-enter {
+    flex: 1 0 100%;
+  }
+}
+
+/* Short windows, such as a phone held sideways. */
+@media (max-height: 30rem) and (min-width: 36rem) {
+  .hud {
+    flex-wrap: nowrap;
+    padding-block: 0.35rem;
+  }
+
+  .hud-note {
+    font-size: 0.875rem;
+  }
+
+  .site-bar {
+    padding-block: 0.25rem;
+  }
+}
+
+/* Handoff between views. Phase lengths come from useRoomHandoff. Nothing shows until a door has been reached. */
+.portal {
+  position: fixed;
+  inset: 0;
+  /* The rooms are lit white, so this is the light coming through the doorway. */
+  background: var(--wall);
+}
+
+.portal[data-phase='open'] {
+  background: none;
+}
+
+/* The light is full a little before the phase ends, so the view swap is always covered. */
+.portal[data-phase='cover'] {
+  animation: portal-fade calc(var(--cover) * 0.85) ease-in both;
+}
+
+.portal[data-phase='reveal'] {
+  pointer-events: none;
+  animation: portal-fade var(--reveal) ease-out reverse both;
+}
+
+@keyframes portal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Room: a round white gallery seen from inside. */
+.room {
+  --pan: 1100ms;
+  --ease-camera: cubic-bezier(0.6, 0, 0.15, 1);
+  height: 100dvh;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+}
+
+.quiet {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.8rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+}
+
+.quiet:hover,
+.quiet[aria-expanded='true'] {
+  border-bottom-color: currentColor;
+}
+
+.quiet:disabled,
+.quiet[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.room-body {
+  position: relative;
+  container-type: size;
+  overflow: hidden;
+}
+
+.room-message {
+  padding: 2rem var(--gutter-right) 2rem var(--gutter-left);
+}
+
+.room-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.5rem;
+  padding: 0.5rem var(--gutter-right) max(0.5rem, env(safe-area-inset-bottom)) var(--gutter-left);
+}
+
+.room-name {
+  flex: 1 1 14rem;
+}
+
+.room h1 {
+  --dots: 1.5rem;
+}
+
+.room h1:focus,
+.slide-over h2:focus {
+  outline: none;
+}
+
+@media (max-width: 36rem) {
+  .room .site-name,
+  .room-name {
+    flex-basis: 100%;
+  }
+
+  .room-name ~ .quiet:nth-of-type(1) {
+    margin-left: -0.8rem;
+  }
+
+  /* Four buttons share one line on a phone. */
+  .room .site-bar {
+    column-gap: 0;
+  }
+
+  .room .site-bar > .quiet {
+    padding-inline: 0.35rem;
+    font-size: 0.9375rem;
+  }
+
+  .room .site-name + .quiet {
+    margin-left: -0.35rem;
+  }
+}
+
+/*
+ * Geometry. --r is the radius of the room and --wall-h its height. The facing wall sits at z = 0,
+ * the middle of the room at z = --r, and the visitor stands behind the middle at z = 1.8 * --r.
+ */
+.stage {
+  position: sticky;
+  top: 0;
+  container-type: size;
+  /* The scroller fills .room-body, which is what cqh measures here. */
+  height: 100cqh;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+/* The WebGL hall lies over the CSS one, unseen until it is drawn. */
+.webgl {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.webgl[data-ready] {
+  opacity: 1;
+  transition: opacity 400ms ease-out;
+}
+
+.scene[data-waiting] {
+  opacity: 0;
+}
+
+/* A real button over each door or work in the scene, which keeps it in place. */
+.target {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  pointer-events: auto;
+}
+
+.target:focus-visible {
+  outline-width: 4px;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px #fff;
+}
+
+.webgl .wall-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(22rem, 90%);
+  pointer-events: auto;
+}
+
+.scene {
+  --r: min(78cqh, max(46cqw, min(76cqw, 22rem)));
+  --wall-h: min(76cqh, calc(var(--r) * 1.35));
+  height: 100%;
+  overflow: hidden;
+  background: var(--wall);
+  perspective: calc(var(--r) * 1.8);
+}
+
+.camera,
+.ring,
+.bay {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  /* These layers stand in front of the walls. Only doors and works take clicks. */
+  pointer-events: none;
+}
+
+.camera {
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--pan) var(--ease-camera);
+}
+
+.stage[data-close] .camera {
+  transform: translate3d(0, 0, calc(var(--r) * 0.45));
+}
+
+@container (min-width: 48rem) {
+  .stage[data-close] .camera {
+    transform: translate3d(-9rem, 0, calc(var(--r) * 0.45));
+  }
+}
+
+.ring {
+  transform: translateZ(var(--r)) rotateY(var(--turn));
+}
+
+.bay {
+  transform: rotateY(var(--bay));
+}
+
+.plane,
+.rail,
+.wall,
+.recess,
+.jamb,
+.lamp,
+.hanging {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+
+.plane {
+  width: calc(var(--r) * 5);
+  height: calc(var(--r) * 1.95);
+  pointer-events: none;
+}
+
+.ceiling {
+  background: radial-gradient(ellipse 22% 42% at 50% 64%, #fff 96%, transparent), linear-gradient(#e3e8e6, #eef1f0);
+  transform: translate(-50%, -50%) translate3d(0, calc(var(--wall-h) / -2), calc(var(--r) * 0.725)) rotateX(90deg);
+}
+
+.floor {
+  background: linear-gradient(#dde2e0, #f0f2f1 45%, #e4e8e6);
+  transform: translate(-50%, -50%) translate3d(0, calc(var(--wall-h) / 2), calc(var(--r) * 0.725)) rotateX(90deg);
+}
+
+.rail {
+  width: calc(var(--r) * 1.5);
+  aspect-ratio: 1;
+  border: calc(var(--r) * 0.012) solid #26302e;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) translate3d(0, calc(var(--wall-h) * -0.47), var(--r)) rotateX(90deg);
+  pointer-events: none;
+}
+
+.lamp {
+  width: calc(var(--r) * 0.03);
+  height: calc(var(--r) * 0.075);
+  border-radius: 20%;
+  background: linear-gradient(#26302e 80%, #fff);
+  transform: translate(-50%, -50%) rotateY(var(--a)) translate3d(0, calc(var(--wall-h) * -0.435), calc(var(--r) * -0.75));
+}
+
+/* Six narrow facets make the curve. Each shows its slice of one pool of light. */
+.wall {
+  width: calc(var(--r) * 0.175 + 1px);
+  height: var(--wall-h);
+  background-color: var(--wall-shade);
+  background-image: radial-gradient(ellipse 52% 78% at 50% 56%, #fff 20%, rgb(255 255 255 / 0.55) 60%, transparent);
+  background-size: 600% 100%;
+  background-position: var(--slice) 0;
+  transform: translate(-50%, -50%) rotateY(var(--a)) translateZ(calc(var(--r) * -1));
+}
+
+.recess {
+  width: calc(var(--r) * 0.255);
+  height: var(--wall-h);
+  background: linear-gradient(#fff, #e9edeb 55%, #dfe4e2 94%, #fff 94%);
+  transform: translate(-50%, -50%) rotateY(var(--a)) translateZ(calc(var(--r) * -1.2));
+}
+
+.jamb {
+  width: calc(var(--r) * 0.2);
+  height: var(--wall-h);
+  background: linear-gradient(#e6ebe9, #bcc6c3);
+  transform: translate(-50%, -50%) rotateY(var(--a)) translateZ(calc(var(--r) * -1.1)) rotateY(90deg);
+}
+
+.hanging {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--r) * 0.05);
+  transform: translate(-50%, -50%) translateZ(calc(var(--r) * -0.91));
+  pointer-events: auto;
+}
+
+.work {
+  /* Never larger than the file, so small images stay sharp. */
+  width: min(calc(var(--r) * 0.72), calc(var(--wall-h) * 0.58 * var(--ratio)), var(--natural));
+  aspect-ratio: var(--ratio);
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: 0 0.15rem 0.3rem rgb(18 49 45 / 0.25), 0 1.2rem 2rem -0.6rem rgb(18 49 45 / 0.35);
+}
+
+.work img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wall-label {
+  display: grid;
+  width: max-content;
+  max-width: calc(var(--r) * 0.72);
+  padding: 0.4rem 0.7rem;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(18 49 45 / 0.3);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.wall-label span:first-child {
+  font-size: 1rem;
+}
+
+.wall-label {
+  cursor: pointer;
+}
+
+.wall-label[data-awaiting-record] span:first-child {
+  font-size: inherit;
+}
+
+/* Slide-over panels */
+.slide-over {
+  position: absolute;
+  inset-block: 0;
+  width: min(24rem, 100%);
+  overflow-y: auto;
+  padding: 1rem 1.5rem 2rem;
+  background: #fff;
+  box-shadow: 0 0 2.5rem rgb(18 49 45 / 0.22);
+  visibility: hidden;
+  transition: transform 520ms var(--ease-camera), visibility 0s 520ms;
+}
+
+.slide-over[data-side='left'] {
+  left: 0;
+  transform: translateX(-110%);
+}
+
+.slide-over[data-side='right'] {
+  right: 0;
+  transform: translateX(110%);
+}
+
+.slide-over[data-open] {
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* On a phone the drawer rises from below, so the work stays in view above it. */
+@media (max-width: 47.99rem) {
+  .slide-over[data-side='right'] {
+    inset: auto 0 0;
+    width: 100%;
+    max-height: 55%;
+    transform: translateY(110%);
+  }
+
+  .slide-over[data-side='right'][data-open] {
+    transform: none;
+  }
+
+  .stage[data-close] .camera {
+    transform: translate3d(0, -24cqh, 0);
+  }
+}
+
+.slide-over-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.slide-over h2,
+.slide-over h3 {
+  margin: 0;
+}
+
+.slide-over h3 {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.index-list {
+  margin: 0.5rem -1.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.index-list button {
+  display: grid;
+  gap: 0.1rem;
+  width: 100%;
+  padding: 0.8rem 1.5rem;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.index-list button:hover,
+.index-list [aria-current] {
+  background: var(--glass);
+}
+
+.index-list button:focus-visible {
+  outline-offset: -3px;
+}
+
+.index-title {
+  font-size: 1.2rem;
+}
+
+.provenance > * + * {
+  margin-top: 0.9rem;
+}
+
+.provenance-title {
+  margin-top: 0.5rem;
+  font-size: 1.75rem;
+  line-height: 1.15;
+}
+
+.provenance-flag {
+  padding: 0.6rem 0.8rem;
+  background: var(--brass);
+}
+
+.provenance h3 {
+  margin-top: 1.75rem;
+  font-size: 1.2rem;
+}
+
+.provenance-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.facts {
+  margin-bottom: 0;
+}
+
+.facts > div {
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--wall-shade);
+}
+
+.facts dt {
+  color: #47605b;
+  font-size: 0.9rem;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.facts dd[data-missing] {
+  color: #47605b;
+  font-style: italic;
+}
+
+.provenance a {
+  color: inherit;
+}
+
+/* Catalogue */
+.catalogue {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  color: var(--ink);
+  background: var(--wall-shade);
+}
+
+.catalogue[open] {
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.catalogue::backdrop {
+  background: var(--wall-shade);
+}
+
+.book {
+  --page-w: min(46vw, 34rem, calc((100dvh - 9rem) * 0.76));
+  --page-h: calc(var(--page-w) * 1.2);
+  position: relative;
+  display: grid;
+  grid-template: var(--page-h) / var(--page-w) var(--page-w);
+  place-content: center;
+  perspective: 2400px;
+}
+
+/* Placed by hand, because the turning leaf shares a cell with the second page. */
+.book > .page:first-child {
+  grid-area: 1 / 1;
+}
+
+.book > .page:nth-child(2) {
+  grid-area: 1 / 2;
+}
+
+.page {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: clamp(1rem, 6%, 2.5rem);
+  background: #fff;
+  box-shadow: 0 0.6rem 1.6rem rgb(18 49 45 / 0.18);
+}
+
+.page > * + * {
+  margin-top: 0.5rem;
+}
+
+.page-title {
+  margin-bottom: 1rem;
+  font-size: clamp(1.4rem, 3vw, 2.25rem);
+  line-height: 1.12;
+}
+
+.page ul {
+  padding: 0;
+  list-style: none;
+}
+
+.page li + li {
+  margin-top: 0.75rem;
+}
+
+.page-plate {
+  display: grid;
+  place-items: center;
+}
+
+.page-plate img {
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.plate {
+  width: 100%;
+  height: 100%;
+}
+
+/* The leaf lies on the second page and turns about the spine. Its two sides are the two pages. */
+.leaf {
+  grid-area: 1 / 2;
+  transform-style: preserve-3d;
+  transform-origin: left;
+  animation: leaf-turn 850ms cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+.leaf[data-direction='back'] {
+  animation-direction: reverse;
+}
+
+.leaf .page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.leaf .page:last-child {
+  transform: rotateY(180deg);
+}
+
+@keyframes leaf-turn {
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+
+.catalogue-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+}
+
+/* On an upright phone the spine lies across the page, and leaves turn upward. */
+@media (max-width: 47.99rem) and (orientation: portrait) {
+  .book {
+    --page-w: min(88vw, calc((100dvh - 13rem) / 1.5));
+    --page-h: calc(var(--page-w) * 0.75);
+    grid-template: var(--page-h) var(--page-h) / var(--page-w);
+  }
+
+  .book > .page:nth-child(2) {
+    grid-area: 2 / 1;
+  }
+
+  .leaf {
+    grid-area: 2 / 1;
+    transform-origin: top;
+    animation-name: leaf-turn-up;
+  }
+
+  .leaf .page:last-child {
+    transform: rotateX(180deg);
+  }
+}
+
+@keyframes leaf-turn-up {
+  to {
+    transform: rotateX(180deg);
+  }
+}
+
+/* Loupe */
+.loupe {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: var(--wall-shade);
+  overscroll-behavior: contain;
+}
+
+.loupe[open] {
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+}
+
+.loupe-stage {
+  position: relative;
+  overflow: hidden;
+  /* Every touch belongs to the loupe: no page scroll, browser zoom or room swipe. */
+  touch-action: none;
+  user-select: none;
+}
+
+.loupe-stage:focus-visible {
+  outline-offset: -4px;
+}
+
+.loupe-stage[data-draggable] {
+  cursor: grab;
+}
+
+.loupe-stage[data-draggable]:active {
+  cursor: grabbing;
+}
+
+.loupe-stage img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  transform-origin: 0 0;
+}
+
+.loupe-stage img[data-eased] {
+  transition: transform 220ms ease-out;
+}
+
+.loupe-loading,
+.loupe-stage [role='alert'] {
+  padding: 2rem;
+}
+
+.loupe-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.25rem;
+  padding: 0.5rem var(--gutter-right) max(0.5rem, env(safe-area-inset-bottom)) var(--gutter-left);
+  background: var(--wall);
+}
+
+.loupe-text {
+  flex: 1 1 18rem;
+}
+
+.loupe-text p:first-child {
+  font-size: 1.2rem;
+}
+
+/* A fixed width, so the buttons stay still while the number changes. */
+.loupe-zoom {
+  min-width: 3.5rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room {
+    --pan: 0s;
+  }
+
+  .webgl[data-ready],
+  .welcome,
+  .door-leaf,
+  .slide-over,
+  .loupe-stage img[data-eased] {
+    transition: none;
+  }
+
+  /* No move toward the work. The drawer still opens beside it. */
+  .stage[data-close] .camera {
+    transform: none;
+  }
+}

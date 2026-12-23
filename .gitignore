@@ -1,0 +1,14 @@
+node_modules
+dist
+.DS_Store
+*.local
+test-results
+playwright-report
+.vercel
+
+# Secrets
+.env
+.env.*
+
+# Large reference videos
+/docs/references/

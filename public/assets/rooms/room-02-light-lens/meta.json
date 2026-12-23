@@ -1,0 +1,140 @@
+{
+  "id": "room-02-light-lens",
+  "order": 2,
+  "title": "Light & Lens",
+  "description": "",
+  "doorImage": "assets/lobby/door-02-light-lens.jpeg",
+  "todo": [
+    "Write a description of the room.",
+    "Check the filled-in facts against the museum record: they come from the exhibition page captions.",
+    "Write a description for every image."
+  ],
+  "items": [
+    {
+      "id": "01-photo-design",
+      "order": 1,
+      "file": "01-photo-design.jpg",
+      "width": 900,
+      "height": 666,
+      "bytes": 154762,
+      "format": "jpeg",
+      "title": "Desire for Flight",
+      "artist": "Pere Català i Pic",
+      "date": "1930, printed c. 1985",
+      "medium": "Gelatin silver print",
+      "dimensions": null,
+      "accessionNumber": "2025.35",
+      "exhibition": "Photo-Design: Persuasion, Critique, Fantasy",
+      "description": "",
+      "altText": "Sepia photomontage of a head in profile, eyes closed and hair streaming back, with the wings of a biplane where the shoulders would be. It floats above a village and open fields.",
+      "altTextStatus": "reviewed",
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2026-05/catala.jpeg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/photo-design-persuasion-critique-fantasy",
+      "captionCredit": "Purchase, Advisory Council for Photography and James Kloppenburg, class of 1977",
+      "todo": [
+        "Look up in the museum record (not confirmed by the source page): dimensions."
+      ]
+    },
+    {
+      "id": "02-end-of-photo",
+      "order": 2,
+      "file": "02-end-of-photo.jpg",
+      "width": 2400,
+      "height": 1947,
+      "bytes": 346757,
+      "format": "jpeg",
+      "title": "Ooops #1",
+      "artist": "Roe Ethridge",
+      "date": "1997",
+      "medium": "Chromogenic print, edition 1 of 5",
+      "dimensions": null,
+      "accessionNumber": "2025.8.2",
+      "exhibition": "The End of Photography",
+      "description": "",
+      "altText": "Color photograph of a potted plant with long green leaves and a red flower, tipped over on a cream carpet. Dark soil spills from the clay pot beside a wall with small-flowered wallpaper.",
+      "altTextStatus": "reviewed",
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/styles/editor_l/public/2026-07/Ooops-1-Roe-Ethridge.jpg?itok=LGj8qeXb",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/end-photography",
+      "captionCredit": "Gift of John Tevis, class of 1991",
+      "todo": [
+        "Look up in the museum record (not confirmed by the source page): dimensions."
+      ]
+    },
+    {
+      "id": "03-atelier-print",
+      "order": 3,
+      "file": "03-atelier-print.jpg",
+      "width": 900,
+      "height": 743,
+      "bytes": 243676,
+      "format": "jpeg",
+      "title": "Pegasus",
+      "artist": "Leo Katz",
+      "date": "1945",
+      "medium": "Engraving and soft-ground etching",
+      "dimensions": null,
+      "accessionNumber": null,
+      "exhibition": "Atelier 17: Myths in Motion",
+      "description": "",
+      "altText": "Dark, dense print of a winged horse bent low with its head turned back beneath it. Curving black bands, feathered wings, beams and sharp bursts of light surround it.",
+      "altTextStatus": "reviewed",
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2026-04/katz-pegasus.jpg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/atelier-17-myths-motion",
+      "captionCredit": "Arthur Jones Collection",
+      "todo": [
+        "Look up in the museum record (not confirmed by the source page): dimensions, accession number."
+      ]
+    },
+    {
+      "id": "04-grid-illusion",
+      "order": 4,
+      "file": "04-grid-illusion.jpg",
+      "width": 240,
+      "height": 224,
+      "bytes": 17479,
+      "format": "jpeg",
+      "title": "Ears",
+      "artist": "Athena Tacha",
+      "date": "1970–75",
+      "medium": "40 chromogenic print fragments glued on rag board",
+      "dimensions": null,
+      "accessionNumber": "1975.14",
+      "exhibition": "On the Grid: Ways of Seeing in Print",
+      "description": "",
+      "altText": "Grid of 40 close-up color photographs of ears, in five rows of eight, varying in skin tone, hair and angle.",
+      "altTextStatus": "reviewed",
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/styles/editor_s_scale_240px/public/2022-06/Athena-Tacha-exhibit.jpg?itok=jMYbef_Z",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/grid-ways-seeing-print",
+      "captionCredit": "Purchase, Louise Woodruff Johnston, class of 1922, Fund",
+      "todo": [
+        "Get a larger original: this copy is 240x224.",
+        "Look up in the museum record (not confirmed by the source page): dimensions."
+      ]
+    },
+    {
+      "id": "05-data-lens",
+      "order": 5,
+      "file": "05-data-lens.jpg",
+      "width": 665,
+      "height": 922,
+      "bytes": 106410,
+      "format": "jpeg",
+      "title": "My Left Hand",
+      "artist": "Kenji Nakahashi",
+      "date": "1991, printed 1992",
+      "medium": "Gelatin silver print",
+      "dimensions": null,
+      "accessionNumber": "2022.42.12",
+      "exhibition": "Photography as Data: Augmentation, Extraction, Objectification",
+      "description": "",
+      "altText": "Black-and-white photograph of an open left hand, palm forward, fitted among wooden blocks cut to the height of each finger. Rulers cross the hand, and the thumb appears twice, in two positions.",
+      "altTextStatus": "reviewed",
+      "sourceUrl": "https://www.vassar.edu/sites/default/files/2024-03/2022_42_12.jpg",
+      "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/photography-data-augmentation-extraction-objectification",
+      "captionCredit": "Anonymous gift in memory of Kenji Nakahashi",
+      "todo": [
+        "Look up in the museum record (not confirmed by the source page): dimensions."
+      ]
+    }
+  ]
+}

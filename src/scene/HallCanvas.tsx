@@ -3,7 +3,7 @@ import { useEffect, useRef, type ReactNode, type RefObject } from 'react'
 import { MathUtils, Vector3, type PerspectiveCamera } from 'three'
 import { bayLens, CENTER, centerLens, COLORS, HALL, WELCOME, type HallView } from './hall.ts'
 import { CROSSING, ENTRANCE, stepPassage, stepWalk, type Passage, type PassagePose } from './passage.ts'
-import { atRest, frameTime, nearestTurn, settle, stepCapped, stepSpring, type Spring } from './spring.ts'
+import { atRest, damp, frameTime, nearestTurn, settle, stepCapped, stepSpring, type Spring } from './spring.ts'
 
 /** A flat rectangle in a bay, which a DOM element is laid over. */
 export interface TargetRect {
@@ -17,6 +17,8 @@ export interface TargetRect {
 export interface SceneLink {
   /** Current place round the ring, in bays. Written by the scroller, read every frame. */
   position: RefObject<number>
+  /** Where the camera faces, in bays, and how fast it turns. Written by the scene once it draws. */
+  seen?: RefObject<Spring | undefined>
   /** The scene puts its redraw function here, for the scroller to call. */
   moved: RefObject<(() => void) | undefined>
   /** One element per bay, kept over its target. Null entries are skipped. */
@@ -91,6 +93,10 @@ const TOP_TURN = 1.9
  * speed of the turn and not the bays passed, so a long sweep eases out once and in once.
  */
 const DRAW_BACK = 0.5
+/** How quickly the drawing back follows the speed, per second. Slower than the notches of a mouse wheel. */
+const PACE_LAMBDA = 7
+/** Bays from the middle of a work at which a close view starts to let go of it, and has let go. */
+const LET_GO = [0.08, 0.4] as const
 /** Meters per second at which the camera comes into the first view. */
 const ENTRY_SPEED = 2.2
 /** Bays off the door's axis within which the leaf may start to swing, and the camera to walk. */
@@ -99,6 +105,8 @@ const SQUARE = 0.004
 /** Meters before the doorway over which the old view's bars give way to the new one's. */
 const HANDOVER = 2.5
 const LABEL_MS = 350
+/** Bays from the middle of a work between which its label fades. Short, so few places to stop leave it half faded. */
+const LABEL_FADE = [0.36, 0.44] as const
 /** How far past one image pixel per screen pixel the close view may go. */
 const MAX_ZOOM = 1.6
 
@@ -107,7 +115,7 @@ const NEAR = 0.1
 const corner = new Vector3()
 
 function CameraRig(props: RigProps) {
-  const { position, moved, targets, overlay, reducedMotion, view, rects, focus, label, selected } = props
+  const { position, seen, moved, targets, overlay, reducedMotion, view, rects, focus, label, selected } = props
   const { doors, doorTargets, aim, hold, wide, arrival, labelled, onFacing, onThreshold, onStall } = props
   const invalidate = useThree((state) => state.invalidate)
   /** look is where the camera faces and orbit is where it stands, both in bays. Orbit trails, so it travels an arc. */
@@ -121,13 +129,16 @@ function CameraRig(props: RigProps) {
   const turn = useRef<number>(undefined)
   const faced = useRef<number>(undefined)
   const crossed = useRef(false)
+  /** Speed of the turn, 0 to 1, smoothed. */
+  const drift = useRef(0)
 
   useEffect(() => {
     moved.current = () => invalidate()
     return () => {
       moved.current = undefined
+      if (seen) seen.current = undefined
     }
-  }, [invalidate, moved])
+  }, [invalidate, moved, seen])
 
   // Anything that changes what the camera should do needs a new frame.
   useEffect(() => invalidate(), [invalidate, focus, overlay, reducedMotion, rects, selected, labelled, aim, hold])
@@ -144,18 +155,24 @@ function CameraRig(props: RigProps) {
     const leaving = departure !== undefined
     const carrier = reducedMotion ? undefined : arrival
 
+    const dt = frameTime(delta)
     const goal = { distance: overview, y: HALL.eye as number, lens: tan, shiftX: 0, shiftY: 0 }
     if (focus) {
       const { target, density, insetRight, insetBottom } = focus
       const forHeight = (target.height * 1.6) / (2 * tan * (1 - insetBottom / height))
       const forWidth = (target.width * 1.2) / (2 * tan * aspect * (1 - insetRight / width))
       const forSharpness = height / (2 * tan * MAX_ZOOM * density)
-      goal.distance = Math.min(overview, Math.max(forHeight, forWidth, forSharpness) + HALL.radius - target.distance)
-      goal.y = target.centerY - 0.15
+      const close = Math.min(overview, Math.max(forHeight, forWidth, forSharpness) + HALL.radius - target.distance)
+      // Scrolling on from a close view draws the camera back before it passes the gap to the next work.
+      const off = Math.abs(position.current - Math.round(position.current))
+      const away = aim ? 0 : MathUtils.smoothstep(off, ...LET_GO)
+      goal.distance = MathUtils.lerp(close, overview, away)
+      goal.y = MathUtils.lerp(target.centerY - 0.15, HALL.eye, away)
       goal.shiftX = insetRight / 2
       goal.shiftY = insetBottom / 2
     }
-    const pace = Math.min(1, Math.abs(pose.current?.look.speed ?? 0) / TOP_TURN)
+    const speed = Math.min(1, Math.abs(pose.current?.look.speed ?? 0) / TOP_TURN)
+    const pace = (drift.current = reducedMotion ? 0 : damp(drift.current, speed, PACE_LAMBDA, dt, 0.002))
     if (!aim) goal.distance += DRAW_BACK * pace
 
     const opening = wide ? WELCOME : CENTER
@@ -172,6 +189,7 @@ function CameraRig(props: RigProps) {
       shiftY: atRest(0),
     }
     const current = pose.current
+    if (seen) seen.current = current.look
     const before = turn.current ?? current.look.value
     let heading = nearestTurn(aim ? aim.at : position.current, before, count)
     // Many quick turns leave the camera laps behind. Whole laps look the same, so it need not travel them.
@@ -204,7 +222,6 @@ function CameraRig(props: RigProps) {
     const centered = intro.current !== 'glide' && intro.current !== 'done'
     if (centered) Object.assign(goal, center)
 
-    const dt = frameTime(delta)
     if (leaving) {
       // The camera only turns to face the door, stepping back first from a close view to clear the walls.
       goal.distance = Math.max(current.distance.value, HALL.radius)
@@ -223,7 +240,7 @@ function CameraRig(props: RigProps) {
       ['shiftY', goal.shiftY, EASE.move, 0.25],
     ] as const
     // Nothing is drawn before the view is on screen, or while a hold has no end, unless something moves.
-    let moving = leaving || intro.current === 'carried' || (intro.current === 'center' && hold !== Infinity)
+    let moving = leaving || intro.current === 'carried' || (intro.current === 'center' && hold !== Infinity) || pace > 0
     for (const [key, to, ease, near] of moves) {
       if (reducedMotion) settle(current[key], to)
       // Until it is on screen the view waits at its start, so none of the way in is missed.
@@ -236,6 +253,7 @@ function CameraRig(props: RigProps) {
     if (!moving && intro.current === 'glide') intro.current = 'done'
     // For tests, which must not click on something still in motion.
     state.gl.domElement.dataset.camera = moving ? 'moving' : 'rest'
+    state.gl.domElement.dataset.heading = current.look.value.toFixed(4)
     /** Page pixels of the canvas, since the two views' stages are not the same size. */
     const page = departure || intro.current === 'carried' ? state.gl.domElement.getBoundingClientRect() : undefined
     const middle = page && { x: page.left + width / 2, y: page.top + height / 2 }
@@ -371,7 +389,7 @@ function CameraRig(props: RigProps) {
           // Fades in once the visitor has come to a stop in the room.
           const shown = intro.current === 'center' ? Math.min(1, (performance.now() - heldSince.current) / LABEL_MS) : 1
           plaque.style.opacity = String(
-            leaving || intro.current === 'carried' ? 0 : shown * Math.min(1, Math.max(0, 1.05 - off * 5)) * Math.max(0, 1 - pace * 3),
+            leaving || intro.current === 'carried' ? 0 : shown * (1 - MathUtils.smoothstep(off, ...LABEL_FADE)) * Math.max(0, 1 - pace * 3),
           )
         }
       })

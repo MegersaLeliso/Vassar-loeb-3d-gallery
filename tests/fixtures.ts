@@ -73,6 +73,12 @@ export const cameraAtRest = (page: Page, ms = 150) =>
       }),
     ms,
   )
+/** Waits until the camera has stopped, wherever that is. A room may be left standing between two works. */
+export async function stopped(page: Page) {
+  // The last of a wheel or a flick may still be on its way.
+  await page.waitForTimeout(150)
+  await cameraAtRest(page, 300)
+}
 export const roomStatus = (page: Page) => page.locator('.room-strip [role=status]')
 export const drawer = (page: Page) => page.getByRole('complementary', { name: 'Provenance' })
 

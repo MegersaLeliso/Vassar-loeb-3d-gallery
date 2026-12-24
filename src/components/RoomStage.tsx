@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { getPlaque, type WorkLabel } from '../data/describeWork.ts'
 import type { DoorVariant, RoomDoor } from '../data/doors.ts'
 import { getRoomLabel, type RoomId } from '../data/manifest.ts'
@@ -47,7 +47,7 @@ function getInset({ width, height }: { width: number; height: number }) {
 export function RoomStage(props: Props) {
   const { roomId, items, describe, ring, reducedMotion, close, onOpen } = props
   const { doors, leaving, arrival, departure, onDoor, onThreshold, onStall } = props
-  const { active, targets, restoreFocus } = ring
+  const { active, targets, guided, taken, restoreFocus } = ring
   const { scene, ready, waiting, fresh, onReady, onLost, onFail } = useWebGLScene()
   const stage = useRef<HTMLDivElement>(null)
   const label = useRef<HTMLParagraphElement>(null)
@@ -60,6 +60,13 @@ export function RoomStage(props: Props) {
   const [facing, setFacing] = useState<DoorVariant>()
   const [hovered, setHovered] = useState<DoorVariant>()
 
+  // Scrolling on, or going to a work, ends the look at a door.
+  useEffect(() => {
+    taken.current = () => setFacing(undefined)
+    return () => {
+      taken.current = undefined
+    }
+  }, [taken])
   useLayoutEffect(restoreFocus, [ready, restoreFocus])
   useDoorFallback(leaving !== undefined, ready, onStall)
 
@@ -114,6 +121,7 @@ export function RoomStage(props: Props) {
                   inset={close ? inset : undefined}
                   position={ring.shown}
                   moved={ring.moved}
+                  seen={ring.seen}
                   targets={targets}
                   overlay={ready}
                   {...{ doors, doorTargets, facing, leaving, arrival, departure, onThreshold, onStall }}
@@ -151,7 +159,11 @@ export function RoomStage(props: Props) {
                     className="target"
                     data-door={door.variant}
                     aria-label={doorLabel(door)}
-                    onFocus={(event) => event.currentTarget.matches(':focus-visible') && setFacing(door.variant)}
+                    onFocus={(event) => {
+                      if (!event.currentTarget.matches(':focus-visible')) return
+                      guided.current = true
+                      setFacing(door.variant)
+                    }}
                     onBlur={() => setFacing(undefined)}
                     // A finger leaves no hover behind.
                     onPointerEnter={(event) => event.pointerType === 'mouse' && setHovered(door.variant)}

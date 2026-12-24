@@ -64,7 +64,7 @@ export function RoomView(props: Props) {
   const leaving = departure && (departure.room ? next : home).variant
   const items = room?.items ?? []
   const count = items.length
-  const ring = useRingScroll({ count, reducedMotion })
+  const ring = useRingScroll({ count, reducedMotion, paused: leaving !== undefined, free: true })
   const selected = ring.active
   const item = items[selected]
   const inspection = item ? getInspection(item, getOriginal(item, rooms)) : { loupe: false }
@@ -72,8 +72,10 @@ export function RoomView(props: Props) {
   // Before the works have loaded there is no hall, and so no door to wait for.
   useDoorFallback(leaving !== undefined && !room, false, onStall)
 
-  const open = (next: Panel) => {
+  const open = (next: Panel, work = selected) => {
     if (!panel) opener.current = document.activeElement as HTMLElement
+    // The camera moves in on this work, which the visitor may be standing beside.
+    if (next === 'provenance') ring.jumpTo(work)
     setPanel(next)
   }
 
@@ -141,10 +143,9 @@ export function RoomView(props: Props) {
             onThreshold={onThreshold}
             onStall={onStall}
             onOpen={(index) => {
-              ring.jumpTo(index)
               // A click on the wall or label focuses nothing itself, so closing would have nowhere to return to.
               ring.targets.current[index]?.focus({ preventScroll: true })
-              open('provenance')
+              open('provenance', index)
             }}
           />
         ) : (

@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { atRest, cameraAtRest, expect, openRoom, ROOMS, roomStatus, test, touch, turn, webgl } from './fixtures.ts'
+import { atRest, cameraAtRest, expect, openRoom, ROOMS, roomStatus, stopped, test, touch, turn, webgl } from './fixtures.ts'
 
 const welcome = (page: Page) => page.getByRole('region', { name: 'Welcome to the Frances Lehman Loeb Art Center' })
 
@@ -29,10 +29,10 @@ test('scrolling on past the last work comes round to the first, and back again',
       await page.mouse.move(640, 400)
       await page.mouse.wheel(0, 400 * way)
     }
-    await atRest(page)
+    await stopped(page)
   }
   const seen: string[] = []
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < 9; i++) {
     await scroll(1)
     seen.push((await roomStatus(page).textContent())!)
   }

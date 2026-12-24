@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { atRest, ROOMS, drawer, enterRoom, expect, loseContext, openRoom, roomStatus, test, touch, turn, webgl } from './fixtures.ts'
+import { atRest, ROOMS, drawer, enterRoom, expect, loseContext, openRoom, roomStatus, stopped, test, touch, turn, webgl } from './fixtures.ts'
 
 test('lobby scrolls round and settles on a door', async ({ page, isMobile }) => {
   await page.goto('/')
@@ -14,15 +14,17 @@ test('lobby scrolls round and settles on a door', async ({ page, isMobile }) => 
   await atRest(page)
 })
 
-test('room scrolls between bays, and arrows wrap', async ({ page, isMobile }) => {
+test('room scrolls on to other works, and arrows wrap', async ({ page, isMobile }) => {
   await openRoom(page, 0)
   await expect(roomStatus(page)).toContainText('work 1 of 5')
   if (isMobile) {
     await touch(page, [{ from: { x: 200, y: 560 }, to: { x: 200, y: 160 } }])
     await expect(roomStatus(page)).not.toContainText('work 1 of 5')
-    const before = await atRest(page)
+    await stopped(page)
+    const before = await turn(page)
     await touch(page, [{ from: { x: 320, y: 330 }, to: { x: 90, y: 335 } }], 6)
-    await expect.poll(() => turn(page)).toBe(before + 72)
+    await stopped(page)
+    expect(await turn(page)).toBeGreaterThan(before + 40)
   } else {
     await page.mouse.move(640, 400)
     await page.mouse.wheel(0, 440)

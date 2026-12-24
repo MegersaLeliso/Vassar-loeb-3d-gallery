@@ -27,6 +27,27 @@ export const DOORWAY = { arc: (24 * Math.PI) / 180, height: 3.6 } as const
 /** The doors inside a room. They stand in the recesses either side of the first work. */
 export const ROOM_DOOR = { width: 1.5, height: 2.75, distance: HALL.radius + 0.18, depth: 0.12 } as const
 
+/** The doors in the lobby. The leaf nearly fills the doorway, so its casing covers the cut edge of the curved wall. */
+export const LOBBY_DOOR = {
+  width: 2 * HALL.radius * Math.sin(DOORWAY.arc / 2) - 0.1,
+  height: DOORWAY.height - 0.04,
+  distance: HALL.radius * Math.cos(DOORWAY.arc / 2) - 0.02,
+} as const
+
+/** How far the leaf swings, toward the visitor. Past a right angle, so it leans away from the way through. */
+export const LEAF_OPEN = (94 * Math.PI) / 180
+/** The handles stand this far out from the middle of the leaf. */
+const REACH = 0.1
+/**
+ * The nearest any part of the leaf comes to the middle of the way through, from where it stands at `angle`.
+ * The hinge is on the left edge, half a door from the middle.
+ */
+export function leafClearance(width: number, angle: number) {
+  const hinge = -width / 2
+  const xs = [0, width].flatMap((along) => [-REACH, REACH].map((off) => hinge + Math.cos(angle) * along + Math.sin(angle) * off))
+  return Math.min(...xs) <= 0 && Math.max(...xs) >= 0 ? 0 : Math.min(...xs.map(Math.abs))
+}
+
 /** The white frame round a hinged door. */
 export const CASING = 0.09
 /** The boards over the room doors. `type` is the size of the lettering. */

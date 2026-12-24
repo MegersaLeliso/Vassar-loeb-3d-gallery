@@ -204,7 +204,7 @@ button {
 /* The door itself, hung on its left edge. The picture behind it is the room it leads to. */
 .door,
 .room-door {
-  --swing: 420ms;
+  --swing: 700ms;
   transform-style: preserve-3d;
 }
 
@@ -216,11 +216,11 @@ button {
   background: linear-gradient(#c9a24a, #c9a24a) calc(100% - var(--r) * 0.008) 62% / calc(var(--r) * 0.008) 16% no-repeat
     rgb(255 255 255 / 0.1);
   transform-origin: left;
-  transition: transform var(--swing) cubic-bezier(0.4, 0, 0.3, 1);
+  transition: transform var(--swing) cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
 .door-leaf[data-open] {
-  transform: rotateY(-87deg);
+  transform: rotateY(-94deg);
 }
 
 .room-door {
@@ -386,32 +386,53 @@ button {
   }
 }
 
-/* Handoff between views. Phase lengths come from useRoomHandoff. Nothing shows until a door has been reached. */
+/*
+ * Two views are mounted while the visitor walks from one to the other. The next one lies underneath and shows
+ * through the doorway, which is a hole in the canvas on top. See scene/passage.ts.
+ */
+.view {
+  position: fixed;
+  inset: 0;
+}
+
+.view[data-role='leaving'] {
+  z-index: 1;
+}
+
+/* Over both, so a second click cannot land. Nothing to see. */
 .portal {
   position: fixed;
   inset: 0;
-  /* The rooms are lit white, so this is the light coming through the doorway. */
-  background: var(--wall);
+  z-index: 2;
 }
 
-.portal[data-phase='open'] {
+.view[data-role='leaving']:has(.webgl[data-ready]) .scroller {
   background: none;
 }
 
-/* The light is full a little before the phase ends, so the view swap is always covered. */
-.portal[data-phase='cover'] {
-  animation: portal-fade calc(var(--cover) * 0.85) ease-in both;
+/* The scene sets --gone as the doorway comes to fill the screen. */
+.view[data-role='leaving'] :is(.site-bar, .hud, .room-strip) {
+  opacity: calc(1 - var(--gone, 0));
 }
 
-.portal[data-phase='reveal'] {
-  pointer-events: none;
-  animation: portal-fade var(--reveal) ease-out reverse both;
+/* The new view's names and buttons come in once the old ones have gone, so the two are never read through each other. */
+.view :is(.site-bar, .hud, .room-strip) > * {
+  transition: opacity 350ms ease-out;
 }
 
-@keyframes portal-fade {
-  from {
-    opacity: 0;
-  }
+.view[data-role='arriving'] :is(.site-bar, .hud, .room-strip) > * {
+  opacity: 0;
+}
+
+/* Whole before it is first seen through the door. */
+.view[data-role='arriving'] .webgl {
+  transition: none;
+}
+
+/* Where there is no walk, the old view fades off the new one. Matches FADE_MS in useRoomHandoff. */
+.view[data-role='leaving'][data-fade] {
+  opacity: 0;
+  transition: opacity 450ms ease-in-out;
 }
 
 /* Room: a round white gallery seen from inside. */
@@ -458,6 +479,7 @@ button {
   align-items: center;
   gap: 0 0.5rem;
   padding: 0.5rem var(--gutter-right) max(0.5rem, env(safe-area-inset-bottom)) var(--gutter-left);
+  background: var(--wall);
 }
 
 .room-name {

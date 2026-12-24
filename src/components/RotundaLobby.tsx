@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { getRoomLabel, LOBBY_MANIFEST, type RoomId } from '../data/manifest.ts'
 import type { RoomMeta } from '../data/roomSchema.ts'
+import type { Passage } from '../scene/passage.ts'
 import { useDoorFallback } from '../hooks/useDoorFallback.ts'
 import { RING_TURNS, useRingScroll } from '../hooks/useRingScroll.ts'
 import { useWebGLScene } from '../hooks/useWebGLScene.ts'
@@ -16,17 +17,23 @@ interface Props {
   /** The room just left, so its door faces the visitor and takes focus. */
   returnFrom?: RoomId
   reducedMotion: boolean
+  /** Mounted under the room being left. It takes focus once it is the only view. */
+  arriving: boolean
+  /** The walk that leads here. */
+  arrival?: Passage
   /** The room whose door is opening. The lobby ignores input until it unmounts. */
-  entering?: RoomId
+  departure?: { room?: RoomId; passage: Passage }
   onEnterRoom: (roomId: RoomId) => void
-  /** The open door has been reached. */
+  /** The visitor is through the open door. */
   onThreshold: () => void
+  /** There will be no walk through it. */
+  onStall: () => void
 }
 
 export function RotundaLobby(props: Props) {
-  const { rooms, returnFrom, reducedMotion, onEnterRoom, onThreshold } = props
+  const { rooms, returnFrom, reducedMotion, arriving, arrival, departure, onEnterRoom, onThreshold, onStall } = props
   // Fixed once a door opens, so nothing that turns the ring can change where the visitor is going.
-  const leaving = props.entering && DOORS.findIndex((door) => door.roomId === props.entering)
+  const leaving = departure && DOORS.findIndex((door) => door.roomId === departure.room)
   const entering = leaving !== undefined
   const returned = DOORS.findIndex((door) => door.roomId === returnFrom)
   /** Greets the visitor once, on the first view of the lobby. Any move dismisses it. */
@@ -43,12 +50,13 @@ export function RotundaLobby(props: Props) {
   const { scene, ready, waiting, fresh, onReady, onLost, onFail } = useWebGLScene()
 
   useLayoutEffect(restoreFocus, [ready, restoreFocus])
-  useDoorFallback(entering, ready, onThreshold)
+  useDoorFallback(entering, ready, onStall)
 
   useEffect(() => {
+    if (arriving) return
     if (returned >= 0) targets.current[returned]?.focus({ preventScroll: true })
     else scroller.current!.focus({ preventScroll: true })
-  }, [returned, scroller, targets])
+  }, [arriving, returned, scroller, targets])
 
   /** Set the moment a door is chosen, before React has rendered `entering`. The lobby always unmounts after it. */
   const locked = useRef(false)
@@ -126,8 +134,10 @@ export function RotundaLobby(props: Props) {
                     wide={returned < 0}
                     hold={fresh ? (greeting || returned >= 0 ? Infinity : 0) : undefined}
                     leaving={leaving}
-                    closing={fresh && returned >= 0 ? returned : undefined}
+                    arrival={arrival}
+                    departure={departure?.passage}
                     onThreshold={onThreshold}
+                    onStall={onStall}
                     onReady={onReady}
                     onLost={onLost}
                   />

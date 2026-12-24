@@ -1,13 +1,13 @@
 import { useEffect } from 'react'
 
-/** Long enough for the CSS door to swing. Matches --swing in styles.css. */
-const SWING_MS = 420
+/** The CSS door's swing and the pause after it, as in passage.ts. Matches --swing in styles.css. */
+const SWING_MS = 900
 
-/** Without a drawn 3D hall there is no camera to reach the threshold, so the CSS door's swing stands in for it. */
-export function useDoorFallback(leaving: boolean, ready: boolean, onThreshold: () => void) {
+/** Without a drawn 3D hall there is no camera to walk with, so the CSS door swings and the views then cross-fade. */
+export function useDoorFallback(leaving: boolean, ready: boolean, onStall: () => void) {
   useEffect(() => {
     if (!leaving || ready) return
-    const timer = setTimeout(onThreshold, SWING_MS)
+    const timer = setTimeout(onStall, SWING_MS)
     return () => clearTimeout(timer)
-  }, [leaving, ready, onThreshold])
+  }, [leaving, ready, onStall])
 }

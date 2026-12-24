@@ -1,17 +1,16 @@
 import { useEffect, useState } from 'react'
-import { PortalTransition } from './components/PortalTransition.tsx'
 import { RoomView } from './components/RoomView.tsx'
 import { RotundaLobby } from './components/RotundaLobby.tsx'
 import { loadAllRooms, type RoomId } from './data/manifest.ts'
 import type { RoomMeta } from './data/roomSchema.ts'
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion.ts'
-import { useRoomHandoff } from './hooks/useRoomHandoff.ts'
+import { useRoomHandoff, type View } from './hooks/useRoomHandoff.ts'
 
 export default function App() {
   const [rooms, setRooms] = useState<Partial<Record<RoomId, RoomMeta>>>({})
   const [error, setError] = useState<string>()
   const reducedMotion = usePrefersReducedMotion()
-  const { room, from, fromLobby, handoff, leaving, timing, go, onThreshold } = useRoomHandoff(reducedMotion)
+  const { view, handoff, go, onThreshold, onStall } = useRoomHandoff(reducedMotion)
 
   // The lobby works without this data, so it never waits for it.
   useEffect(() => {
@@ -27,31 +26,34 @@ export default function App() {
     return () => controller.abort()
   }, [])
 
+  const show = ({ room, from, passage }: View, role?: 'leaving' | 'arriving') => {
+    const shared = { rooms, reducedMotion, onThreshold, onStall, arriving: role === 'arriving', arrival: passage }
+    const departure = role === 'leaving' ? handoff!.next : undefined
+    return (
+      <div
+        key={room ?? 'rotunda'}
+        className="view"
+        data-role={role}
+        data-fade={handoff?.phase === 'fade' || undefined}
+        // Not there yet as far as keyboards and screen readers are concerned.
+        inert={role === 'arriving'}
+        aria-hidden={role === 'arriving' || undefined}
+      >
+        {room ? (
+          <RoomView {...shared} roomId={room} error={error} departure={departure} onGo={go} />
+        ) : (
+          <RotundaLobby {...shared} returnFrom={from} departure={departure} onEnterRoom={go} />
+        )}
+      </div>
+    )
+  }
+
   return (
     <>
-      {room ? (
-        <RoomView
-          key={room}
-          roomId={room}
-          rooms={rooms}
-          error={error}
-          reducedMotion={reducedMotion}
-          fromLobby={fromLobby}
-          leavingTo={leaving ? { room: handoff!.to } : undefined}
-          onGo={go}
-          onThreshold={onThreshold}
-        />
-      ) : (
-        <RotundaLobby
-          rooms={rooms}
-          returnFrom={from}
-          reducedMotion={reducedMotion}
-          entering={leaving ? handoff!.to : undefined}
-          onEnterRoom={go}
-          onThreshold={onThreshold}
-        />
-      )}
-      {handoff && <PortalTransition handoff={handoff} timing={timing} />}
+      {show(view, handoff && 'leaving')}
+      {handoff && show(handoff.next, 'arriving')}
+      {/* Catches clicks while a door is open. It is never seen. */}
+      {handoff && <div className="portal" data-phase={handoff.phase} aria-hidden="true" />}
     </>
   )
 }

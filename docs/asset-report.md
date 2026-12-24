@@ -57,7 +57,7 @@ Flags: **too small** is a longest side under 400 px, small is under 800 px, **he
 - [ ] `lobby/hero-pavilion.webp`: Compress or resize for the web (278 KB).
 - [ ] `rooms/room-04-cross-cultural/02-bunmei-kaika.jpg`: Compress or resize for the web (252 KB).
 
-Titles, credits and rights still to confirm are listed in `public/assets/rights.json` and each room's `meta.json`.
+Facts still to confirm are left empty in each room's `meta.json`.
 
 Replaced 2026-12-23: `01-voyage-of-life-youth.jpg` by `01-snow-tunnel.jpg`, and `01-toeki-screen.jpg` by `01-irises.jpg`. The old files and records are in `docs/archive/replaced-works/`.
 

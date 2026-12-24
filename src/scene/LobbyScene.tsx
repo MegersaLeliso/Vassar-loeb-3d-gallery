@@ -4,21 +4,21 @@ import { DoubleSide, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, Rin
 import { getAssetUrl, LOBBY_MANIFEST } from '../data/manifest.ts'
 import { coverPlane } from './coverPlane.ts'
 import { ringDistance, useOwned, useProgressiveTextures, type LoadedTexture } from './disposal.ts'
-import { centerLens, COLORS, DOORWAY, HALL, LOBBY_VIEW, WELCOME } from './hall.ts'
+import { centerLens, COLORS, DOORWAY, HALL, LOBBY_DOOR, LOBBY_VIEW, WELCOME } from './hall.ts'
 import { HallCanvas, ReadySignal, type SceneLink } from './HallCanvas.tsx'
 import { HingedDoor } from './HingedDoor.tsx'
+import type { Passage } from './passage.ts'
 import { WhiteBoxHall } from './WhiteBoxHall.tsx'
 
 const DOORS = LOBBY_MANIFEST.doors
 const URLS = [LOBBY_MANIFEST.hero, ...DOORS.map((door) => door.image)].map(getAssetUrl)
 
 const BACK = HALL.radius + HALL.recess
-/** The leaf nearly fills the doorway, so its casing covers the cut edge of the curved wall. */
-const LEAF = { width: 2 * HALL.radius * Math.sin(DOORWAY.arc / 2) - 0.1, height: DOORWAY.height - 0.04 }
-const LEAF_DISTANCE = HALL.radius * Math.cos(DOORWAY.arc / 2) - 0.02
+/** Where the picture behind each door hangs. */
+const PLANE = BACK * Math.cos(DOORWAY.arc / 2)
 /** The picture reaches the walls of the passage behind the door, so no gap shows round it. */
 const BEYOND = { width: 2 * BACK * Math.sin(DOORWAY.arc / 2), height: DOORWAY.height }
-const DOOR = { ...LEAF, centerY: LEAF.height / 2, distance: LEAF_DISTANCE }
+const DOOR = { ...LOBBY_DOOR, centerY: LOBBY_DOOR.height / 2 }
 const RECTS = DOORS.map(() => DOOR)
 
 const VISTA_DISTANCE = HALL.radius * 1.9
@@ -52,16 +52,12 @@ function Vista({ texture }: { texture: Texture }) {
 }
 
 interface DoorState {
-  /** The door the visitor is leaving by. */
+  /** The door the visitor is leaving by, and the walk through it. */
   leaving?: number
-  /** The door they have just come in through, which closes behind them. */
-  closing?: number
-  /** On screen. The door behind the visitor waits for this before it closes. */
-  shown: boolean
-  reducedMotion: boolean
+  departure?: Passage
 }
 
-function Doors({ textures, leaving, closing, shown, reducedMotion }: DoorState & { textures: readonly LoadedTexture[] }) {
+function Doors({ textures, leaving, departure }: DoorState & { textures: readonly LoadedTexture[] }) {
   const kit = useOwned(
     (own) => ({
       jamb: own(new PlaneGeometry(HALL.recess, DOORWAY.height)),
@@ -76,15 +72,14 @@ function Doors({ textures, leaving, closing, shown, reducedMotion }: DoorState &
     <WhiteBoxHall count={DOORS.length} arc={LOBBY_VIEW.arc} doorways>
       {(index) => (
         <>
-          <group position-z={-LEAF_DISTANCE}>
+          <group position-z={-LOBBY_DOOR.distance}>
             <HingedDoor
-              {...LEAF}
+              width={LOBBY_DOOR.width}
+              height={LOBBY_DOOR.height}
               beyond={BEYOND}
               texture={textures[index]}
-              depth={BACK * Math.cos(DOORWAY.arc / 2) - LEAF_DISTANCE}
-              open={index === leaving || (index === closing && !shown)}
-              closing={index === closing}
-              reducedMotion={reducedMotion}
+              depth={PLANE - LOBBY_DOOR.distance}
+              passage={index === leaving ? departure : undefined}
             />
           </group>
           <mesh geometry={kit.soffit} material={kit.plaster} position-y={DOORWAY.height} rotation-x={-Math.PI / 2} />
@@ -121,23 +116,23 @@ function LobbyContents({ position, onReady, ...doorState }: Pick<SceneLink, 'pos
   )
 }
 
-interface Props extends SceneLink, Omit<DoorState, 'reducedMotion' | 'shown'> {
+interface Props extends SceneLink, DoorState {
   hold?: number
   wide: boolean
+  arrival?: Passage
   onThreshold: () => void
+  onStall: () => void
 }
 
-export function LobbyScene({ leaving, closing, ...link }: Props) {
-  const aim = useMemo(() => (leaving === undefined ? undefined : { at: leaving, leaving: true }), [leaving])
+export function LobbyScene({ leaving, departure, ...link }: Props) {
+  const aim = useMemo(() => (leaving === undefined ? undefined : { at: leaving, plane: PLANE, departure }), [leaving, departure])
   return (
     <HallCanvas {...link} view={LOBBY_VIEW} rects={RECTS} aim={aim}>
       <LobbyContents
         position={link.position}
         onReady={link.onReady}
-        reducedMotion={link.reducedMotion}
         leaving={leaving}
-        closing={closing}
-        shown={link.overlay}
+        departure={departure}
       />
     </HallCanvas>
   )

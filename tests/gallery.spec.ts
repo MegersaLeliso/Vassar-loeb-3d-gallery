@@ -158,6 +158,8 @@ test('the gallery neither loads nor shows any rights status', async ({ page }) =
 })
 
 test('no room asks for a museum record or shows a retired work', async ({ page }) => {
+  // Ten walks through a door.
+  test.setTimeout(120_000)
   await page.goto('/')
   await expect(webgl(page)).toBeAttached()
   for (const [index, name] of ROOMS.entries()) {
@@ -430,7 +432,7 @@ test('every closed view gives its GPU memory back', async ({ page }) => {
     await enterRoom(page, room)
     await page.getByRole('button', { name: 'Return to Rotunda' }).click()
     // The room stays until its door has been walked through.
-    await expect(page.locator('.lobby')).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: 'Loeb 3D Gallery' })).toBeVisible()
   }
   await expect(webgl(page)).toBeAttached()
   type Usage = { lost: boolean; Buffer: number; Program: number; VertexArray: number; Texture: number }

@@ -83,6 +83,8 @@ export async function openRoom(page: Page, room: number, { gl = true } = {}) {
 }
 
 export async function enterRoom(page: Page, room: number, { gl = true } = {}) {
+  // Seen through a door the lobby is visible too, but not yet entered.
+  await expect(page.locator('.portal')).toHaveCount(0)
   await expect(page.locator('.lobby')).toBeVisible()
   await page.keyboard.press(String(room + 1))
   await expect(page.locator('.hud-title')).toHaveText(ROOMS[room]!)
@@ -95,9 +97,9 @@ export async function enterRoom(page: Page, room: number, { gl = true } = {}) {
   await cameraAtRest(page)
 }
 
-/** Loses the WebGL context of the hall on screen, as a crashed or busy GPU would. */
-export const loseContext = (page: Page) =>
-  page.locator('.hall-canvas canvas').evaluate((canvas: HTMLCanvasElement) => {
+/** Loses the WebGL context of the hall on screen, or of the one being walked into, as a crashed or busy GPU would. */
+export const loseContext = (page: Page, which: 'first' | 'last' = 'first') =>
+  page.locator('.hall-canvas canvas')[which]().evaluate((canvas: HTMLCanvasElement) => {
     canvas.getContext('webgl2')!.getExtension('WEBGL_lose_context')!.loseContext()
   })
 

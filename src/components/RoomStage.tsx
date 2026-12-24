@@ -3,6 +3,7 @@ import { getPlaque, type WorkLabel } from '../data/describeWork.ts'
 import type { DoorVariant, RoomDoor } from '../data/doors.ts'
 import { getRoomLabel, type RoomId } from '../data/manifest.ts'
 import type { RoomItem } from '../data/roomSchema.ts'
+import type { Passage } from '../scene/passage.ts'
 import { useDoorFallback } from '../hooks/useDoorFallback.ts'
 import { RING_TURNS, type RingScroll } from '../hooks/useRingScroll.ts'
 import { useWebGLScene } from '../hooks/useWebGLScene.ts'
@@ -21,9 +22,12 @@ interface Props {
   doors: readonly RoomDoor[]
   /** The door being left by. */
   leaving?: DoorVariant
-  fromLobby: boolean
+  /** The walks that lead here and away. */
+  arrival?: Passage
+  departure?: Passage
   onDoor: (door: RoomDoor) => void
   onThreshold: () => void
+  onStall: () => void
 }
 
 /** How long a room is seen from its middle before the camera glides to the first work. */
@@ -42,7 +46,7 @@ function getInset({ width, height }: { width: number; height: number }) {
 /** One room's five bays. Scrolling travels round them, and each work is a real button over the 3D scene. */
 export function RoomStage(props: Props) {
   const { roomId, items, describe, ring, reducedMotion, close, onOpen } = props
-  const { doors, leaving, fromLobby, onDoor, onThreshold } = props
+  const { doors, leaving, arrival, departure, onDoor, onThreshold, onStall } = props
   const { active, targets, restoreFocus } = ring
   const { scene, ready, waiting, fresh, onReady, onLost, onFail } = useWebGLScene()
   const stage = useRef<HTMLDivElement>(null)
@@ -57,7 +61,7 @@ export function RoomStage(props: Props) {
   const [hovered, setHovered] = useState<DoorVariant>()
 
   useLayoutEffect(restoreFocus, [ready, restoreFocus])
-  useDoorFallback(leaving !== undefined, ready, onThreshold)
+  useDoorFallback(leaving !== undefined, ready, onStall)
 
   useLayoutEffect(() => {
     const el = stage.current!
@@ -112,7 +116,7 @@ export function RoomStage(props: Props) {
                   moved={ring.moved}
                   targets={targets}
                   overlay={ready}
-                  {...{ doors, doorTargets, facing, leaving, fromLobby, onThreshold }}
+                  {...{ doors, doorTargets, facing, leaving, arrival, departure, onThreshold, onStall }}
                   stage={size}
                   lit={leaving ?? hovered ?? facing}
                   hold={fresh ? CENTER_HOLD_MS : undefined}

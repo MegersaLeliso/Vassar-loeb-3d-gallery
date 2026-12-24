@@ -1,30 +1,35 @@
 import type { Page } from '@playwright/test'
 import { atRest as still, stepSpring, nearestTurn } from '../src/scene/spring.ts'
+import { LEAF_OPEN, leafClearance, LOBBY_DOOR, ROOM_DOOR } from '../src/scene/hall.ts'
 import { atRest, cameraAtRest, enterRoom, expect, loseContext, openRoom, ROOMS, roomStatus, test, webgl } from './fixtures.ts'
 
 const next = (page: Page) => page.getByRole('button', { name: /^Door to .*, the next room$/ })
 const home = (page: Page) => page.getByRole('button', { name: 'Door to the Rotunda' })
 const heading = (page: Page, room: number) => page.getByRole('heading', { level: 1, name: ROOMS[room]! })
 
-/** Records the box of an element, the phase of the handoff and the heading in every frame. */
-type Sample = { t: number; width: number; phase?: string; title?: string }
-const record = (page: Page, selector: string) =>
-  page.evaluate((query) => {
+/** Records the walk in every frame, from the view being left and, once that has gone, from the new one. */
+type Sample = { t: number; phase?: string; ahead: number; width: number; title?: string; handoff?: string }
+const record = (page: Page) =>
+  page.evaluate(() => {
     const samples: Sample[] = []
     const start = performance.now()
     const frame = () => {
+      const canvas = document.querySelector<HTMLElement>('.view .hall-canvas canvas')
       samples.push({
         t: performance.now() - start,
-        width: document.querySelector(query)?.getBoundingClientRect().width ?? 0,
-        phase: document.querySelector<HTMLElement>('.portal')?.dataset.phase,
+        phase: canvas?.dataset.passage,
+        ahead: Number(canvas?.dataset.ahead),
+        width: document.querySelector('.view .webgl .target:first-child')?.getBoundingClientRect().width ?? 0,
         title: document.querySelector('h1')?.textContent ?? undefined,
+        handoff: document.querySelector<HTMLElement>('.portal')?.dataset.phase,
       })
       requestAnimationFrame(frame)
     }
     frame()
     Object.assign(window, { samples })
-  }, selector)
+  })
 const samples = (page: Page) => page.evaluate(() => (window as unknown as { samples: Sample[] }).samples)
+const phasesOf = (seen: Sample[]) => seen.map(({ phase }) => phase).filter((phase, i, all) => phase && phase !== all[i - 1])
 
 const boxWidth = (page: Page, selector: string) =>
   page.locator(selector).evaluate((el) => el.getBoundingClientRect().width)
@@ -108,12 +113,11 @@ test('the doors stand clear of the work, and the mouse can use them', async ({ p
   await expect(heading(page, 2)).toBeVisible()
 })
 
-test('a door swings before the camera walks, and rapid clicks change nothing', async ({ page }) => {
+test('the door opens, then a pause, then one walk, and rapid clicks change nothing', async ({ page }) => {
   await page.goto('/')
   await expect(webgl(page)).toBeAttached()
-  const rest = await cameraAtRest(page)
-  // The first door by its place, since the clicks below try to make another one current.
-  await record(page, '.lobby .target:first-child')
+  await cameraAtRest(page)
+  await record(page)
   await page.evaluate(() => {
     const enter = document.querySelector<HTMLElement>('.hud-enter')!
     enter.click()
@@ -124,15 +128,31 @@ test('a door swings before the camera walks, and rapid clicks change nothing', a
   })
   await expect(heading(page, 0)).toBeVisible()
   await expect(page.locator('.portal')).toHaveCount(0)
+  await cameraAtRest(page)
   const seen = await samples(page)
-  const phases = seen.map((sample) => sample.phase).filter((phase, i, all) => phase && phase !== all[i - 1])
-  expect(phases).toEqual(['open', 'cover', 'reveal'])
-  const opening = seen.filter((sample) => sample.phase === 'open')
-  expect(opening.every((sample) => sample.title === 'Loeb 3D Gallery')).toBe(true)
-  const swing = opening.filter((sample) => sample.t < opening[0]!.t + 300)
-  expect(Math.max(...swing.map((sample) => sample.width))).toBeLessThan(rest * 1.02)
-  // Then the door comes steadily closer, never in one jump.
-  expect(Math.max(...opening.map((sample) => sample.width))).toBeGreaterThan(rest * 2)
+  expect(phasesOf(seen).filter((phase) => phase !== 'turn')).toEqual(['swing', 'beat', 'walk', 'crossed', 'arrived'])
+  const during = (phase: string) => seen.filter((sample) => sample.phase === phase)
+  const [swing, beat, walk] = ['swing', 'beat', 'walk'].map(during) as [Sample[], Sample[], Sample[]]
+
+  // While the leaf moves, and through the pause, the camera does not.
+  const still = [...swing, ...beat]
+  expect(Math.max(...still.map(({ ahead }) => ahead)) - Math.min(...still.map(({ ahead }) => ahead))).toBeLessThan(0.02)
+  expect(Math.max(...still.map(({ width }) => width)) - Math.min(...still.map(({ width }) => width))).toBeLessThan(1)
+  // At least as long as asked. A busy machine draws fewer frames, which can only make it longer.
+  expect(beat[0]!.t - swing[0]!.t).toBeGreaterThan(550)
+  expect(walk[0]!.t - beat[0]!.t).toBeGreaterThan(150)
+  // The leaf sweeps well short of where the visitor stands.
+  expect(still[0]!.ahead).toBeGreaterThan(LOBBY_DOOR.width + 2)
+})
+
+test('an open leaf leaves the way through clear', ({}, info) => {
+  test.skip(info.project.name !== 'desktop', 'Runs once: it needs no browser')
+  for (const { width } of [LOBBY_DOOR, ROOM_DOOR]) {
+    // Shut, it is across the way. Open, it stands no nearer than its own hinge, less the handle.
+    expect(leafClearance(width, 0)).toBe(0)
+    expect(leafClearance(width, LEAF_OPEN)).toBeGreaterThan(width / 2 - 0.12)
+    expect(leafClearance(width, LEAF_OPEN)).toBeGreaterThan(0.6)
+  }
 })
 
 test('turning between works is damped, and settles square to the work', async ({ page }) => {
@@ -193,13 +213,25 @@ test('losing the 3D view while a door opens does not strand the visitor', async 
   await expect(page.locator('main')).not.toHaveAttribute('inert')
 })
 
+test('losing the next room while walking into it still arrives', async ({ page }) => {
+  await openRoom(page, 0)
+  await page.getByRole('button', { name: /^Next room/ }).click()
+  await expect(page.locator('.hall-canvas canvas').first()).toHaveAttribute('data-passage', 'walk')
+  await loseContext(page, 'last')
+  await expect(heading(page, 1)).toBeVisible()
+  await expect(page.locator('.portal')).toHaveCount(0)
+  await expect(webgl(page)).toBeAttached()
+})
+
 test('reduced motion cuts: no wide opening, no swing, no walk', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   await expect(webgl(page)).toBeAttached()
-  const first = await boxWidth(page, '.target[aria-current]')
+  // Laid over its door in the first drawn frame, and never moved from there.
+  let first = 0
+  await expect.poll(async () => (first = await boxWidth(page, '.target[aria-current]'))).toBeGreaterThan(1)
   expect(await cameraAtRest(page)).toBeCloseTo(first, 0)
-  await record(page, '.target[aria-current]')
+  await record(page)
   await page.getByRole('button', { name: 'Enter room' }).click()
   await expect(heading(page, 0)).toBeVisible()
   await expect(webgl(page)).toBeAttached()
@@ -208,7 +240,7 @@ test('reduced motion cuts: no wide opening, no swing, no walk', async ({ page })
   await expect(heading(page, 1)).toBeVisible()
   await page.getByRole('button', { name: 'Return to Rotunda' }).click()
   await expect(page.getByRole('button', { name: 'Enter Light & Lens, room 2 of 5' })).toBeFocused()
-  expect((await samples(page)).filter((sample) => sample.phase)).toEqual([])
+  expect((await samples(page)).filter((sample) => sample.phase || sample.handoff)).toEqual([])
 })
 
 test('without WebGL the doors still swing and lead on', async ({ page }) => {

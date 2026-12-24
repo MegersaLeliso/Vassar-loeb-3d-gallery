@@ -8,6 +8,7 @@ import { getFrame, type Frame } from './frame.ts'
 import { arcGeometry, boxGeometry, CASING, COLORS, FRIEZE, HALL, plaqueSize, ROOM_DOOR, ROOM_VIEW, softShadowTexture, type PlaqueSize } from './hall.ts'
 import { HallCanvas, ReadySignal, type Aim, type Focus, type SceneLink } from './HallCanvas.tsx'
 import { HingedDoor } from './HingedDoor.tsx'
+import type { Passage } from './passage.ts'
 import { WhiteBoxHall } from './WhiteBoxHall.tsx'
 
 const SHADOW_MARGIN = 0.16
@@ -39,23 +40,23 @@ interface Props extends SceneLink {
   lit?: DoorVariant
   /** The size of the stage in pixels. */
   stage: { width: number; height: number }
-  /** The visitor came from the Rotunda, so its door closes behind them. */
-  fromLobby: boolean
+  /** The walks that lead here and away. */
+  arrival?: Passage
+  departure?: Passage
   hold?: number
   onThreshold: () => void
+  onStall: () => void
 }
 
-interface RoomDoorsProps extends Pick<Props, 'doors' | 'leaving' | 'lit' | 'fromLobby' | 'reducedMotion'> {
+interface RoomDoorsProps extends Pick<Props, 'doors' | 'leaving' | 'lit' | 'departure'> {
   plaque: PlaqueSize
-  /** On screen. The door behind the visitor waits for this before it closes. */
-  shown: boolean
   /** Bays in the room. */
   count: number
   textures: readonly LoadedTexture[]
 }
 
 /** Home and the next room, one in each recess beside the first work. */
-function RoomDoors({ count, doors, leaving, lit, plaque, fromLobby, shown, reducedMotion, textures }: RoomDoorsProps) {
+function RoomDoors({ count, doors, leaving, lit, plaque, departure, textures }: RoomDoorsProps) {
   return doors.map(({ variant, sign }, index) => (
     <group key={variant} rotation-y={(-DOOR_PLACES[index]! * Math.PI * 2) / count}>
       <group position-z={-ROOM_DOOR.distance}>
@@ -65,11 +66,9 @@ function RoomDoors({ count, doors, leaving, lit, plaque, fromLobby, shown, reduc
           depth={ROOM_DOOR.depth}
           beyond={BEYOND}
           texture={textures[index]}
-          open={leaving === variant || (fromLobby && variant === 'home' && !shown)}
-          closing={fromLobby && variant === 'home'}
+          passage={leaving === variant ? departure : undefined}
           sign={{ name: sign, size: plaque }}
           lit={lit === variant}
-          reducedMotion={reducedMotion}
         />
       </group>
     </group>
@@ -167,7 +166,7 @@ function RoomContents({ urls, selected, onReady, frames, onSelect, ...doorProps 
 }
 
 export function RoomScene(props: Props) {
-  const { roomId, items, selected, label, inset, doors, facing, leaving, lit, stage, fromLobby, onSelect, ...link } = props
+  const { roomId, items, selected, label, inset, doors, facing, leaving, lit, stage, departure, onSelect, ...link } = props
   const plaque = plaqueSize(stage.width, stage.height)
   const frames = useMemo(() => items.map(getFrame), [items])
   const urls = useMemo(() => items.map((item) => getWorkImageUrl(roomId, item)), [items, roomId])
@@ -196,8 +195,8 @@ export function RoomScene(props: Props) {
   const toward = leaving ?? facing
   const aim = useMemo<Aim | undefined>(() => {
     const index = doors.findIndex((door) => door.variant === toward)
-    return index < 0 ? undefined : { at: DOOR_PLACES[index]!, leaving: leaving !== undefined }
-  }, [doors, toward, leaving])
+    return index < 0 ? undefined : { at: DOOR_PLACES[index]!, plane: ROOM_DOOR.distance + ROOM_DOOR.depth, departure }
+  }, [doors, toward, departure])
 
   return (
     <HallCanvas
@@ -212,9 +211,7 @@ export function RoomScene(props: Props) {
       aim={aim}
     >
       <RoomContents
-        {...{ urls, selected, frames, onSelect, doors, leaving, lit, plaque, fromLobby }}
-        shown={link.overlay}
-        reducedMotion={link.reducedMotion}
+        {...{ urls, selected, frames, onSelect, doors, leaving, lit, plaque, departure }}
         onReady={link.onReady}
       />
     </HallCanvas>

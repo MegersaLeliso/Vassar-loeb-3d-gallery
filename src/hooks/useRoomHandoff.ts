@@ -1,67 +1,69 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { RoomId } from '../data/manifest.ts'
+import { createPassage, type Passage } from '../scene/passage.ts'
 
-/**
- * open: the old view is still mounted. Its door swings open and the camera walks to the threshold.
- * cover: the light through the doorway fills the view.
- * reveal: the new view is mounted underneath and the light fades off it.
- */
-export interface Handoff {
-  phase: 'open' | 'cover' | 'reveal'
-  /** The room being entered, or undefined for the Rotunda. */
-  to?: RoomId
-}
-
-/** open ends when the view reports the threshold. This is the longest it may take, if the view never does. */
-const TIMING = { open: 4500, cover: 260, reveal: 380 }
-
-interface View {
+export interface View {
   /** Undefined in the Rotunda. */
   room?: RoomId
   /** The room left most recently. */
   from?: RoomId
-  /** The room was entered from the Rotunda and not from the room before it. */
-  fromLobby: boolean
+  /** The walk that leads here. Undefined on the first view, and with reduced motion. */
+  passage?: Passage
 }
 
-const move = (view: View, to?: RoomId): View => ({ room: to, from: view.room ?? view.from, fromLobby: view.room === undefined })
+/**
+ * through: both views are mounted, the next one underneath. The scenes run the walk between them.
+ * fade: they could not, so the old view fades off the new one.
+ */
+export interface Handoff {
+  phase: 'through' | 'fade'
+  next: View & { passage: Passage }
+}
 
-/** Owns which view is mounted. One timer runs per phase, and it is cleared on any change or unmount. */
+/** Matches .view[data-role='leaving'][data-fade] in styles.css. */
+const FADE_MS = 450
+/** The longest a walk may take before the fade steps in. */
+const LIMIT_MS = 9000
+
+/** Owns which views are mounted. One timer runs per phase, and it is cleared on any change or unmount. */
 export function useRoomHandoff(reducedMotion: boolean) {
-  const [view, setView] = useState<View>({ fromLobby: true })
+  const [view, setView] = useState<View>({})
   const [handoff, setHandoff] = useState<Handoff>()
+
+  /** The next view is all there is to see. */
+  const onThreshold = useCallback(() => {
+    if (!handoff) return
+    setView(handoff.next)
+    setHandoff(undefined)
+  }, [handoff])
+
+  /** There is no walk to wait for. */
+  const onStall = useCallback(() => {
+    if (!handoff || handoff.phase === 'fade') return
+    handoff.next.passage.phase = 'fade'
+    setHandoff({ ...handoff, phase: 'fade' })
+  }, [handoff])
 
   useEffect(() => {
     if (!handoff) return
-    const { phase, to } = handoff
-    const next = () => {
-      if (phase === 'open') setHandoff({ phase: 'cover', to })
-      else if (phase === 'cover') {
-        setView((current) => move(current, to))
-        setHandoff({ phase: 'reveal' })
-      } else setHandoff(undefined)
-    }
-    const timer = setTimeout(next, reducedMotion ? 0 : TIMING[phase])
+    const fading = handoff.phase === 'fade'
+    const timer = setTimeout(fading || reducedMotion ? onThreshold : onStall, reducedMotion ? 0 : fading ? FADE_MS : LIMIT_MS)
     return () => clearTimeout(timer)
-  }, [handoff, reducedMotion])
-
-  const leaving = handoff !== undefined && handoff.phase !== 'reveal'
+  }, [handoff, reducedMotion, onThreshold, onStall])
 
   /** Ignored while a door is already open, so rapid clicks cannot change the destination. */
   const go = useCallback(
     (to?: RoomId) => {
-      if (leaving) return
+      const next = { room: to, from: view.room ?? view.from }
       // Reduced motion cuts straight to the other view.
-      if (reducedMotion) setView((current) => move(current, to))
-      else setHandoff({ phase: 'open', to })
+      if (reducedMotion) setView(next)
+      else {
+        const passage = createPassage()
+        setHandoff((current) => current ?? { phase: 'through', next: { ...next, passage } })
+      }
     },
-    [leaving, reducedMotion],
+    [view, reducedMotion],
   )
 
-  const onThreshold = useCallback(
-    () => setHandoff((current) => (current?.phase === 'open' ? { phase: 'cover', to: current.to } : current)),
-    [],
-  )
-
-  return { ...view, handoff, leaving, timing: TIMING, go, onThreshold }
+  return { view, handoff, go, onThreshold, onStall }
 }

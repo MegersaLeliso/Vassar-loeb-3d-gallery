@@ -6,15 +6,13 @@ import { getOriginal, getRoomLabel, getWorkImageUrl, type RoomId } from '../data
 import { useDoorFallback } from '../hooks/useDoorFallback.ts'
 import { useRingScroll } from '../hooks/useRingScroll.ts'
 import type { RoomMeta } from '../data/roomSchema.ts'
+import type { Passage } from '../scene/passage.ts'
 import { ArtworkLoupe } from './ArtworkLoupe.tsx'
 import { Catalogue } from './Catalogue.tsx'
 import { ProvenanceDrawer } from './ProvenanceDrawer.tsx'
 import { RoomStage } from './RoomStage.tsx'
 import { SlideOver } from './SlideOver.tsx'
 import { WorkBooklet } from './WorkBooklet.tsx'
-
-const INDEX_ID = 'room-index'
-const PROVENANCE_ID = 'room-provenance'
 
 /** Slides over the room, which stays usable. */
 type Panel = 'index' | 'provenance'
@@ -27,23 +25,32 @@ interface Props {
   rooms: Partial<Record<RoomId, RoomMeta>>
   error?: string
   reducedMotion: boolean
-  fromLobby: boolean
-  /** Set while the visitor walks out: the room ahead, or none for the Rotunda. Input is ignored until then. */
-  leavingTo?: { room?: RoomId }
+  /** Mounted under the view being left. It takes focus once it is the only one. */
+  arriving: boolean
+  /** The walk that leads here. */
+  arrival?: Passage
+  /** Set while the visitor walks out: the room ahead, or none for the Rotunda. Input is ignored from then on. */
+  departure?: { room?: RoomId; passage: Passage }
   onGo: (to?: RoomId) => void
-  /** The open door has been reached. */
+  /** The visitor is through the open door. */
   onThreshold: () => void
+  /** There will be no walk through it. */
+  onStall: () => void
 }
 
 /** Owns the current work and the open panel. The stage, Index, drawer and catalogue all follow them. */
 export function RoomView(props: Props) {
-  const { roomId, rooms, error, reducedMotion, fromLobby, leavingTo, onGo, onThreshold } = props
+  const { roomId, rooms, error, reducedMotion, arriving, arrival, departure, onGo, onThreshold, onStall } = props
   const room = rooms[roomId]
+  // Two rooms are mounted for as long as a walk between them takes.
+  const [indexId, provenanceId] = [`${roomId}-index`, `${roomId}-provenance`]
   const [panel, setPanel] = useState<Panel>()
   const [overlay, setOverlay] = useState<Overlay>()
   const heading = useRef<HTMLHeadingElement>(null)
   const opener = useRef<HTMLElement>(null)
-  useEffect(() => heading.current?.focus({ preventScroll: true }), [roomId])
+  useEffect(() => {
+    if (!arriving) heading.current?.focus({ preventScroll: true })
+  }, [arriving])
   useEffect(() => {
     if (panel) return
     opener.current?.focus({ preventScroll: true })
@@ -54,7 +61,7 @@ export function RoomView(props: Props) {
   const note = getRoomNote(room)
   const doors = useMemo(() => getRoomDoors(roomId), [roomId])
   const [home, next] = doors
-  const leaving = leavingTo && (leavingTo.room ? next : home).variant
+  const leaving = departure && (departure.room ? next : home).variant
   const items = room?.items ?? []
   const count = items.length
   const ring = useRingScroll({ count, reducedMotion })
@@ -63,7 +70,7 @@ export function RoomView(props: Props) {
   const inspection = item ? getInspection(item, getOriginal(item, rooms)) : { loupe: false }
 
   // Before the works have loaded there is no hall, and so no door to wait for.
-  useDoorFallback(leaving !== undefined && !room, false, onThreshold)
+  useDoorFallback(leaving !== undefined && !room, false, onStall)
 
   const open = (next: Panel) => {
     if (!panel) opener.current = document.activeElement as HTMLElement
@@ -106,7 +113,7 @@ export function RoomView(props: Props) {
           type="button"
           className="quiet"
           aria-expanded={panel === 'index'}
-          aria-controls={INDEX_ID}
+          aria-controls={indexId}
           onClick={() => toggle('index')}
         >
           Index
@@ -128,9 +135,11 @@ export function RoomView(props: Props) {
             close={panel === 'provenance' && !leaving}
             doors={doors}
             leaving={leaving}
-            fromLobby={fromLobby}
+            arrival={arrival}
+            departure={departure?.passage}
             onDoor={(door) => onGo(door.targetRoom)}
             onThreshold={onThreshold}
+            onStall={onStall}
             onOpen={(index) => {
               ring.jumpTo(index)
               // A click on the wall or label focuses nothing itself, so closing would have nowhere to return to.
@@ -143,7 +152,7 @@ export function RoomView(props: Props) {
             {error ? 'The works in this room could not be loaded. Reload the page to try again.' : 'Loading works…'}
           </p>
         )}
-        <SlideOver id={INDEX_ID} title="Index" side="left" open={panel === 'index' && !leaving} onClose={close}>
+        <SlideOver id={indexId} title="Index" side="left" open={panel === 'index' && !leaving} onClose={close}>
           <ol className="index-list">
             {items.map((entry, index) => {
               const work = describeWork(entry)
@@ -159,7 +168,7 @@ export function RoomView(props: Props) {
           </ol>
         </SlideOver>
         <ProvenanceDrawer
-          id={PROVENANCE_ID}
+          id={provenanceId}
           open={panel === 'provenance' && !leaving}
           item={item}
           inspection={inspection}
@@ -191,7 +200,7 @@ export function RoomView(props: Props) {
               type="button"
               className="quiet"
               aria-expanded={panel === 'provenance'}
-              aria-controls={PROVENANCE_ID}
+              aria-controls={provenanceId}
               onClick={() => toggle('provenance')}
             >
               Provenance

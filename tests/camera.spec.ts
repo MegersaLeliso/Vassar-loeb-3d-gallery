@@ -5,8 +5,6 @@ import { atRest, cameraAtRest, enterRoom, expect, openRoom, ROOMS, test, turn, w
 interface Frame {
   t: number
   view: string
-  /** Opacity of the light between views. 0 when there is none. */
-  light: number
   /** The CSS hall can be seen. */
   css: boolean
   gl: boolean
@@ -19,12 +17,10 @@ const film = (page: Page) =>
   page.evaluate(() => {
     const frames: Frame[] = []
     const shoot = () => {
-      const light = document.querySelector('.portal')
       const css = document.querySelector('.scene')
       frames.push({
         t: performance.now(),
         view: document.querySelector('h1')?.textContent ?? '',
-        light: light && (light as HTMLElement).dataset.phase !== 'open' ? Number(getComputedStyle(light).opacity) : 0,
         css: css !== null && getComputedStyle(css).opacity !== '0',
         gl: document.querySelector('.webgl[data-ready]') !== null,
         edges: [...document.querySelectorAll('.webgl .target:not([data-door])')].map((el) => {
@@ -87,7 +83,7 @@ test('a room opens from its middle, then glides to the first work', async ({ pag
   await page.getByRole('button', { name: 'Enter room' }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Landscape' })).toBeVisible()
   await expect(webgl(page)).toBeAttached()
-  await page.waitForTimeout(1300)
+  await page.waitForTimeout(1500)
   const center = (await front(page))!.width
   // Both doors, and the works to either side.
   if (!isMobile) expect(await inView(page, '.webgl [data-door]')).toBe(2)
@@ -97,7 +93,7 @@ test('a room opens from its middle, then glides to the first work', async ({ pag
   const frames = await footage(page)
   expect(frames.some((frame) => frame.view === 'Landscape' && frame.gl)).toBe(true)
   // The other hall is framed differently, so a glimpse of it would read as a jump.
-  expect(frames.filter((frame) => frame.css && frame.light < 1)).toEqual([])
+  expect(frames.filter((frame) => frame.css)).toEqual([])
 })
 
 test('turning, wrapping and changing direction never jump', async ({ page }) => {
@@ -148,16 +144,88 @@ test('input during the opening hold ends it without a jump', async ({ page }) =>
   expect(largestStep(await footage(page), screen)).toBeLessThan(isPhone(screen) ? 0.12 : 0.05)
 })
 
-test('the light covers the only cut, between two views', async ({ page }) => {
-  await openRoom(page, 0)
+/** Follows the front work of the next view, first through the doorway and then past it. */
+const track = (page: Page) =>
+  page.evaluate(() => {
+    const steps: Step[] = []
+    const shoot = () => {
+      const view = [...document.querySelectorAll('.view')].at(-1)!
+      const canvas = view.querySelector<HTMLElement>('canvas')
+      const box = view.querySelector('.webgl .target[aria-current]')?.getBoundingClientRect()
+      const portal = document.querySelector('.portal')
+      steps.push({
+        t: performance.now(),
+        phase: canvas?.dataset.passage,
+        ahead: Number(canvas?.dataset.ahead),
+        views: document.querySelectorAll('.view').length,
+        edges: box && box.width > 1 ? [box.left, box.right, box.top, box.bottom] : undefined,
+        cover: portal ? getComputedStyle(portal).backgroundColor : 'none',
+      })
+      requestAnimationFrame(shoot)
+    }
+    shoot()
+    Object.assign(window, { steps })
+  })
+interface Step {
+  t: number
+  phase?: string
+  ahead: number
+  views: number
+  edges?: number[]
+  cover: string
+}
+
+for (const [name, from, button, to] of [
+  ['the Rotunda to a room', undefined, 'Enter room', ROOMS[0]!],
+  ['a room to the next', 0, /^Next room/, ROOMS[1]!],
+  ['a room to the Rotunda', 2, 'Return to Rotunda', 'Loeb 3D Gallery'],
+] as const) {
+  test(`from ${name} the camera follows one path, with no cut and no cover`, async ({ page }) => {
+    if (from === undefined) {
+      await page.goto('/')
+      await expect(webgl(page)).toBeAttached()
+      await cameraAtRest(page)
+    } else await openRoom(page, from)
+    await track(page)
+    await page.getByRole('button', { name: button }).click()
+    await expect(page.getByRole('heading', { level: 1, name: to })).toBeVisible()
+    await expect.poll(() => page.locator('.hall-canvas canvas').getAttribute('data-passage')).toBe('arrived')
+    const steps = await page.evaluate(() => (window as unknown as { steps: Step[] }).steps)
+    // Nothing is ever drawn over the views.
+    expect([...new Set(steps.map(({ cover }) => cover))].filter((cover) => cover !== 'none')).toEqual(['rgba(0, 0, 0, 0)'])
+
+    const walk = steps.filter(({ phase }) => phase === 'walk' || phase === 'crossed')
+    // The next view is already there while the old one is, and carries on without it.
+    expect(walk[0]!.views).toBe(2)
+    expect(walk.at(-1)!.views).toBe(1)
+    const { width, height } = page.viewportSize()!
+    for (let i = 1; i < walk.length; i++) {
+      const [a, b] = [walk[i - 1]!, walk[i]!]
+      // Always forward, never faster than the walk allows, whatever the machine is doing. One drawn frame is at most 1/30 s.
+      expect(b.ahead).toBeLessThanOrEqual(a.ahead)
+      const frames = Math.max(1, Math.ceil((b.t - a.t) / 16.7))
+      expect(a.ahead - b.ahead).toBeLessThan(0.3 * frames)
+      // The work ahead only ever grows, by a little at a time, also where one view hands over to the other.
+      expect(a.edges && b.edges).toBeTruthy()
+      a.edges!.forEach((edge, side) => {
+        const share = Math.abs(b.edges![side]! - edge) / (side < 2 ? width : height)
+        expect(share).toBeLessThan(0.012 * frames)
+      })
+    }
+  })
+}
+
+test('turning away while still walking in carries on without a jump', async ({ page }) => {
+  await page.goto('/')
+  await expect(webgl(page)).toBeAttached()
+  await enterRoomNow(page)
   await film(page)
-  await page.getByRole('button', { name: /^Next room/ }).click()
-  await expect(page.getByRole('heading', { level: 1, name: ROOMS[1]! })).toBeVisible()
+  await expect(page.locator('.hall-canvas canvas')).toHaveAttribute('data-passage', 'crossed')
+  await page.keyboard.press('ArrowLeft')
+  await expect.poll(() => turn(page)).toBe(288)
   await cameraAtRest(page)
-  const frames = await footage(page)
-  const cut = frames.findIndex((frame) => frame.view === ROOMS[1])
-  expect(frames[cut - 1]!.light).toBeGreaterThan(0.95)
-  expect(frames.slice(cut).filter((frame) => frame.css && frame.light < 1)).toEqual([])
+  const screen = page.viewportSize()!.width
+  expect(largestStep(await footage(page), screen)).toBeLessThan(isPhone(screen) ? 0.12 : 0.05)
 })
 
 test('reduced motion opens rooms on the first work, with no glide', async ({ page }) => {

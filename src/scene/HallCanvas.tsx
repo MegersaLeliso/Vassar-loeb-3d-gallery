@@ -2,6 +2,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useRef, type ReactNode, type RefObject } from 'react'
 import { MathUtils, Vector3, type PerspectiveCamera } from 'three'
 import { bayLens, CENTER, centerLens, COLORS, HALL, WELCOME, type HallView } from './hall.ts'
+import { CROSSING, ENTRANCE, stepPassage, stepWalk, type Passage, type PassagePose } from './passage.ts'
 import { atRest, frameTime, nearestTurn, settle, stepCapped, stepSpring, type Spring } from './spring.ts'
 
 /** A flat rectangle in a bay, which a DOM element is laid over. */
@@ -46,8 +47,10 @@ export interface DoorSpot {
 /** Where the camera should look instead of the current bay. */
 export interface Aim {
   at: number
+  /** How far from the middle of the room the doorway stands. */
+  plane: number
   /** The visitor is leaving by this door, so the camera also walks through it. */
-  leaving: boolean
+  departure?: Passage
 }
 
 interface RigProps extends SceneLink {
@@ -71,12 +74,16 @@ interface RigProps extends SceneLink {
   hold?: number
   /** Opens on the first visit's wider pose. */
   wide?: boolean
-  /** The camera is about to pass the threshold, so the next view can take over. */
+  /** The walk that leads into this view. Its camera follows that until it stands at the establishing pose. */
+  arrival?: Passage
+  /** The doorway fills the screen, so the next view can take over. */
   onThreshold: () => void
+  /** The next view was not drawn in time to walk into it. */
+  onStall: () => void
 }
 
 /** Seconds, roughly, for each kind of move. */
-const EASE = { move: 0.45, look: 0.36, orbit: 0.46, glide: 0.8, walk: 0.7 }
+const EASE = { move: 0.45, look: 0.36, orbit: 0.46, glide: 0.8 }
 /** Bays per second. The camera never turns faster. */
 const TOP_TURN = 1.9
 /**
@@ -84,33 +91,34 @@ const TOP_TURN = 1.9
  * speed of the turn and not the bays passed, so a long sweep eases out once and in once.
  */
 const DRAW_BACK = 0.5
-/** Meters per second at which the camera comes into a view, carrying on the walk through the door. */
+/** Meters per second at which the camera comes into the first view. */
 const ENTRY_SPEED = 2.2
-/** How long a door swings before the camera follows. Counted in drawn frames, like the swing itself. */
-const SWING_SECONDS = 0.42
-/** Bays off the door's axis within which the camera may start walking. */
+/** Bays off the door's axis within which the leaf may start to swing, and the camera to walk. */
 const FACING = 0.08
-/** Meters before the doorway at which the next view starts to take over. */
-const THRESHOLD = 1.5
+const SQUARE = 0.004
+/** Meters before the doorway over which the old view's bars give way to the new one's. */
+const HANDOVER = 2.5
+const LABEL_MS = 350
 /** How far past one image pixel per screen pixel the close view may go. */
 const MAX_ZOOM = 1.6
+
+const NEAR = 0.1
 
 const corner = new Vector3()
 
 function CameraRig(props: RigProps) {
   const { position, moved, targets, overlay, reducedMotion, view, rects, focus, label, selected } = props
-  const { doors, doorTargets, aim, hold, wide, labelled, onFacing, onThreshold } = props
+  const { doors, doorTargets, aim, hold, wide, arrival, labelled, onFacing, onThreshold, onStall } = props
   const invalidate = useThree((state) => state.invalidate)
   /** look is where the camera faces and orbit is where it stands, both in bays. Orbit trails, so it travels an arc. */
   const pose = useRef<Record<'look' | 'orbit' | 'distance' | 'y' | 'lens' | 'shiftX' | 'shiftY', Spring>>(undefined)
-  /** wait: not on screen yet. center: holding the establishing pose. glide: on the way to a bay. */
-  const intro = useRef<'wait' | 'center' | 'glide' | 'done'>(hold === undefined ? 'done' : 'wait')
+  /** wait: not on screen yet. carried: following the walk through the door. center: holding the establishing pose. glide: on the way to a bay. */
+  const intro = useRef<'wait' | 'carried' | 'center' | 'glide' | 'done'>(hold === undefined ? 'done' : 'wait')
   const heldSince = useRef(0)
   /** The heading then. A resize can shift it by a rounding error, which is not the visitor moving. */
   const openedAt = useRef(0)
   /** The last goal for the turn. New ones are unwrapped against it, so the ring's seam never reverses the camera. */
   const turn = useRef<number>(undefined)
-  const swung = useRef(0)
   const faced = useRef<number>(undefined)
   const crossed = useRef(false)
 
@@ -132,7 +140,9 @@ function CameraRig(props: RigProps) {
     const aspect = width / height
     const overview = HALL.radius + HALL.back
     const tan = bayLens(view, aspect)
-    const leaving = aim?.leaving === true && !reducedMotion
+    const departure = reducedMotion ? undefined : aim?.departure
+    const leaving = departure !== undefined
+    const carrier = reducedMotion ? undefined : arrival
 
     const goal = { distance: overview, y: HALL.eye as number, lens: tan, shiftX: 0, shiftY: 0 }
     if (focus) {
@@ -172,29 +182,37 @@ function CameraRig(props: RigProps) {
       intro.current = 'center'
       heldSince.current = performance.now()
       openedAt.current = heading
-      if (!reducedMotion) current.distance.speed = -ENTRY_SPEED
+      if (carrier && carrier.phase !== 'fade') intro.current = 'carried'
+      else if (!reducedMotion && !carrier) current.distance.speed = -ENTRY_SPEED
+    }
+    const acted = focus !== undefined || aim !== undefined || Math.abs(heading - openedAt.current) > 0.02
+    if (intro.current === 'carried') {
+      const { phase } = carrier!
+      // Once through the door the visitor may turn away, and the springs take over from the speed of the walk.
+      if (phase === 'crossed' && acted) {
+        carrier!.phase = 'arrived'
+        intro.current = 'glide'
+      } else if (phase === 'arrived' || phase === 'fade') {
+        intro.current = 'center'
+        heldSince.current = performance.now()
+      }
     }
     if (intro.current === 'center') {
-      const acted = focus !== undefined || aim !== undefined || Math.abs(heading - openedAt.current) > 0.02
       const limit = reducedMotion && hold !== Infinity ? 0 : hold!
       if (acted || performance.now() - heldSince.current >= limit) intro.current = 'glide'
     }
-    const centered = intro.current === 'wait' || intro.current === 'center'
+    const centered = intro.current !== 'glide' && intro.current !== 'done'
     if (centered) Object.assign(goal, center)
 
     const dt = frameTime(delta)
-    swung.current = leaving ? swung.current + dt : 0
     if (leaving) {
-      goal.y = 1.75
-      // The lens keeps still while the door swings. Zooming would look like walking.
-      if (swung.current <= SWING_SECONDS) goal.lens = current.lens.value
-      const facing = Math.abs(heading - current.look.value) < FACING && Math.abs(heading - current.orbit.value) < FACING
-      if (facing && swung.current > SWING_SECONDS) goal.distance = -0.1
-      // A close view steps back first, so the camera turns clear of the walls.
-      else goal.distance = Math.max(current.distance.value, HALL.radius)
+      // The camera only turns to face the door, stepping back first from a close view to clear the walls.
+      goal.distance = Math.max(current.distance.value, HALL.radius)
+      goal.y = current.y.value
+      goal.lens = current.lens.value
     }
 
-    const zoom = leaving ? EASE.walk : intro.current !== 'done' ? EASE.glide : EASE.move
+    const zoom = intro.current !== 'done' ? EASE.glide : EASE.move
     const moves = [
       ['look', heading, EASE.look, 0.0005],
       ['orbit', heading, EASE.orbit, 0.0005],
@@ -205,11 +223,11 @@ function CameraRig(props: RigProps) {
       ['shiftY', goal.shiftY, EASE.move, 0.25],
     ] as const
     // Nothing is drawn before the view is on screen, or while a hold has no end, unless something moves.
-    let moving = leaving || (intro.current === 'center' && hold !== Infinity)
+    let moving = leaving || intro.current === 'carried' || (intro.current === 'center' && hold !== Infinity)
     for (const [key, to, ease, near] of moves) {
       if (reducedMotion) settle(current[key], to)
       // Until it is on screen the view waits at its start, so none of the way in is missed.
-      else if (intro.current === 'wait') continue
+      else if (intro.current === 'wait' || intro.current === 'carried') continue
       else if (key === 'look' || key === 'orbit') {
         if (stepCapped(current[key], to, dt, ease, near, TOP_TURN)) moving = true
       }
@@ -218,9 +236,72 @@ function CameraRig(props: RigProps) {
     if (!moving && intro.current === 'glide') intro.current = 'done'
     // For tests, which must not click on something still in motion.
     state.gl.domElement.dataset.camera = moving ? 'moving' : 'rest'
-    if (leaving && !crossed.current && current.distance.value < THRESHOLD) {
-      crossed.current = true
-      onThreshold()
+    /** Page pixels of the canvas, since the two views' stages are not the same size. */
+    const page = departure || intro.current === 'carried' ? state.gl.domElement.getBoundingClientRect() : undefined
+    const middle = page && { x: page.left + width / 2, y: page.top + height / 2 }
+    /** Puts the camera where the walk is, and keeps its speed for whatever comes next. */
+    const follow = (walk: PassagePose, doorway: number) => {
+      const at = {
+        distance: HALL.radius - (doorway - walk.ahead),
+        y: walk.y,
+        lens: height / 2 / walk.focal,
+        shiftX: middle!.x - walk.centerX,
+        shiftY: middle!.y - walk.centerY,
+      }
+      for (const key of ['distance', 'y', 'lens', 'shiftX', 'shiftY'] as const) {
+        current[key].speed = dt ? (at[key] - current[key].value) / dt : 0
+        current[key].value = at[key]
+      }
+    }
+    let near = NEAR
+
+    if (departure) {
+      const off = Math.max(Math.abs(heading - current.look.value), Math.abs(heading - current.orbit.value))
+      const back = Math.abs(goal.distance - current.distance.value)
+      const here = {
+        ahead: aim!.plane - (HALL.radius - current.distance.value),
+        y: current.y.value,
+        focal: height / 2 / current.lens.value,
+        centerX: middle!.x - current.shiftX.value,
+        centerY: middle!.y - current.shiftY.value,
+      }
+      const settled = off < SQUARE && back < 0.02 && Math.abs(current.shiftX.value) < 1 && Math.abs(current.shiftY.value) < 1
+      stepPassage(departure, dt, here, off < FACING && back < 0.3, settled)
+      const { phase, pose: walk } = departure
+      if (phase === 'walk' || phase === 'crossed') {
+        // The hole in this canvas reaches every edge by the crossing, so holding here a frame or two is not seen.
+        follow({ ...walk!, ahead: Math.max(walk!.ahead, CROSSING * 0.75) }, aim!.plane)
+        const gone = MathUtils.clamp(1 - (walk!.ahead - CROSSING) / HANDOVER, 0, 1)
+        state.gl.domElement.closest<HTMLElement>('.view')?.style.setProperty('--gone', String(gone))
+      }
+      if (!crossed.current && (phase === 'crossed' || phase === 'fade')) {
+        crossed.current = true
+        if (phase === 'crossed') onThreshold()
+        else onStall()
+      }
+      state.gl.domElement.dataset.passage = phase
+      state.gl.domElement.dataset.ahead = walk!.ahead.toFixed(3)
+    }
+
+    if (intro.current === 'carried') {
+      const walk = carrier!
+      walk.to = {
+        ahead: opening.back - ENTRANCE,
+        y: opening.y,
+        focal: height / 2 / center.lens,
+        centerX: middle!.x,
+        centerY: middle!.y,
+      }
+      // The old view moves the walk on for as long as it is there.
+      if (walk.phase === 'crossed' && !walk.stepped) stepWalk(walk, dt)
+      walk.stepped = false
+      if (walk.pose) {
+        follow(walk.pose, -ENTRANCE)
+        // Nothing on this side of the doorway is part of the view through it.
+        near = Math.max(NEAR, walk.pose.ahead)
+      }
+      state.gl.domElement.dataset.passage = walk.phase
+      state.gl.domElement.dataset.ahead = (walk.pose?.ahead ?? 0).toFixed(3)
     }
 
     // The camera stands on one heading and looks at the wall on another. At rest they are the same.
@@ -235,6 +316,7 @@ function CameraRig(props: RigProps) {
     camera.rotation.set(0, -Math.atan2(dx, -dz), 0)
     camera.fov = MathUtils.radToDeg(Math.atan(current.lens.value)) * 2
     camera.aspect = aspect
+    camera.near = near
     camera.setViewOffset(width, height, current.shiftX.value, current.shiftY.value, width, height)
     camera.updateMatrixWorld()
 
@@ -286,7 +368,11 @@ function CameraRig(props: RigProps) {
         if (plaque) {
           const off = Math.abs(nearestTurn(index, current.look.value, count) - current.look.value)
           plaque.style.transform = `translate(${middle}px, ${bottom + 14}px) translateX(-50%)`
-          plaque.style.opacity = String(leaving ? 0 : Math.min(1, Math.max(0, 1.05 - off * 5)) * Math.max(0, 1 - pace * 3))
+          // Fades in once the visitor has come to a stop in the room.
+          const shown = intro.current === 'center' ? Math.min(1, (performance.now() - heldSince.current) / LABEL_MS) : 1
+          plaque.style.opacity = String(
+            leaving || intro.current === 'carried' ? 0 : shown * Math.min(1, Math.max(0, 1.05 - off * 5)) * Math.max(0, 1 - pace * 3),
+          )
         }
       })
       doors?.forEach(({ rect, at }, index) => {
@@ -341,7 +427,7 @@ export function HallCanvas({
       flat
       frameloop="demand"
       dpr={[1, 2]}
-      camera={{ near: 0.1, far: 40 }}
+      camera={{ near: NEAR, far: 40 }}
       style={{ pointerEvents: clickable ? 'auto' : 'none' }}
     >
       <color attach="background" args={[COLORS.background]} />

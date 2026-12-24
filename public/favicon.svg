@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <!-- A door standing ajar on a 16 pixel grid, in the ink, wall and brass of styles.css. -->
+  <path fill="#12312d" d="M0 0h16v16H0z"/>
+  <path fill="#f3f5f4" d="M3 1h10v14H3z"/>
+  <path fill="#12312d" d="M4 2h2v1h3v12H4z"/>
+  <path fill="#e8c25a" d="M7 8h1v3H7z"/>
+</svg>

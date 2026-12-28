@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Storm Research: Do 3D Virtual Galleries Beat Ordinary Online Collection Pages?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --blue: #2563eb; --blue-dark: #1e3a8a; --ink: #16203a; --muted: #5b6677; --line: #e4e9f2;
+    --bg-soft: #f6f8fc; --green: #15803d; --green-bg: #e9f6ee; --amber: #b45309; --amber-bg: #fdf3e7;
+    --slate: #475569; --slate-bg: #eef1f6; --red: #b91c1c; --red-bg: #fdecec;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Roboto', system-ui, sans-serif; color: var(--ink); background: #eef1f6; line-height: 1.62; font-weight: 400; -webkit-font-smoothing: antialiased; }
+  .page { max-width: 900px; margin: 0 auto; background: #fff; padding: 64px 72px 80px; box-shadow: 0 1px 40px rgba(22,32,58,0.08); }
+  .eyebrow { font-family: 'Roboto Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--blue); margin-bottom: 14px; }
+  h1 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.12; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 18px; }
+  .lede { font-size: 17px; color: var(--muted); max-width: 640px; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 26px; padding-top: 22px; border-top: 2px solid var(--line); font-family: 'Roboto Mono', monospace; font-size: 12px; color: var(--muted); }
+  .meta-row b { color: var(--ink); font-weight: 600; }
+  .verify-banner { margin-top: 22px; background: var(--green-bg); border: 1px solid #bfe3cc; border-radius: 8px; padding: 13px 18px; font-size: 13px; color: #14532d; display: flex; gap: 10px; align-items: baseline; }
+  .verify-banner b { font-weight: 700; }
+  .verify-banner .tag { font-family: 'Roboto Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; background: var(--green); color: #fff; padding: 3px 8px; border-radius: 4px; flex-shrink: 0; }
+  .howto { margin-top: 18px; border: 1px solid var(--line); border-radius: 8px; padding: 18px 22px; background: var(--bg-soft); }
+  .howto h4 { font-family: 'Roboto Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .howto ul { list-style: none; }
+  .howto li { font-size: 13.5px; color: #2b3950; margin-bottom: 7px; padding-left: 16px; position: relative; }
+  .howto li::before { content: "›"; position: absolute; left: 0; color: var(--blue); font-weight: 700; }
+  .section { margin-top: 56px; }
+  .section-num { font-family: 'Roboto Mono', monospace; font-size: 13px; font-weight: 600; color: var(--blue); letter-spacing: 0.05em; }
+  h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 25px; letter-spacing: -0.01em; color: var(--ink); margin: 6px 0 18px; line-height: 1.2; }
+  h2 .bar { display: inline-block; width: 38px; height: 4px; background: var(--blue); border-radius: 2px; vertical-align: middle; margin-right: 14px; }
+  p { margin-bottom: 14px; }
+  p.body-lg { font-size: 16.5px; }
+  .ceo { background: var(--bg-soft); border-left: 5px solid var(--blue); padding: 26px 30px; border-radius: 4px; font-size: 16.5px; }
+  .ceo strong { font-weight: 700; color: var(--blue-dark); }
+  .finding { border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 18px; position: relative; }
+  .finding-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 12px; }
+  .finding-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.3; color: var(--ink); flex: 1; }
+  .finding-rank { font-family: 'Roboto Mono', monospace; font-weight: 600; font-size: 13px; color: #fff; background: var(--ink); width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .finding p { font-size: 15px; color: #283449; margin-bottom: 14px; }
+  .rel-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .rel { display: inline-flex; align-items: center; gap: 9px; font-family: 'Roboto Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 12px; border-radius: 20px; }
+  .rel.high { background: #e7f0fe; color: var(--blue); }
+  .rel.medhigh { background: var(--green-bg); color: var(--green); }
+  .rel.medium { background: var(--amber-bg); color: var(--amber); }
+  .rel.low { background: var(--red-bg); color: var(--red); }
+  .score { font-family: 'Roboto Mono', monospace; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .score b { font-size: 17px; }
+  .score span { color: var(--muted); font-weight: 400; }
+  .chips { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+  .chip-row { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; font-size: 13.5px; }
+  .chip-label { font-family: 'Roboto Mono', monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+  .chip-label.sup { background: var(--green-bg); color: var(--green); }
+  .chip-label.chal { background: var(--red-bg); color: var(--red); }
+  .chip-label.fix { background: var(--amber-bg); color: var(--amber); }
+  .chip-row span.who { color: #2b3950; }
+  .chip-row span.who b { font-weight: 600; }
+  .contested { border: 1px dashed var(--amber); background: #fffaf2; border-radius: 10px; padding: 22px 26px; margin-bottom: 18px; }
+  .contested .tag { font-family: 'Roboto Mono', monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+  .contested h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; color: var(--ink); margin: 6px 0 10px; }
+  .contested p { font-size: 14px; color: #4a3a22; margin-bottom: 0; }
+  .connection { background: linear-gradient(135deg, #16203a 0%, #1e3a8a 100%); color: #eaf0fb; border-radius: 12px; padding: 34px 38px; }
+  .connection h2 { color: #fff; }
+  .connection h2 .bar { background: #6ea8ff; }
+  .connection .section-num { color: #9ec1ff; }
+  .connection p { color: #d3def3; font-size: 16px; }
+  .connection .punch { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 18px; color: #fff; line-height: 1.4; margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.18); }
+  .assume { border: 1px solid var(--line); border-left: 5px solid var(--amber); border-radius: 6px; padding: 24px 28px; background: #fffdf9; }
+  .assume h3 { font-family: 'Montserrat', sans-serif; font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+  .assume p { font-size: 15px; color: #3a3320; }
+  .assume p:last-child { margin-bottom: 0; }
+  .action-item { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .action-item:last-child { border-bottom: none; }
+  .action-mark { font-family: 'Roboto Mono', monospace; font-weight: 600; font-size: 13px; color: var(--blue); flex-shrink: 0; width: 34px; }
+  .action-item .do { font-weight: 600; color: var(--ink); }
+  .action-item p { font-size: 14.5px; margin-bottom: 0; color: #2b3950; }
+  .frontier { border: 2px dashed var(--blue); border-radius: 12px; padding: 30px 34px; background: var(--bg-soft); }
+  .frontier .q { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.32; color: var(--blue-dark); margin-bottom: 16px; }
+  .frontier p { font-size: 15px; color: #2b3950; }
+  .oncam { margin-top: 18px; }
+  .oncam-col { border-radius: 10px; padding: 20px 24px; margin-bottom: 14px; }
+  .oncam-col.safe { background: var(--green-bg); border: 1px solid #bfe3cc; }
+  .oncam-col.caveat { background: var(--amber-bg); border: 1px solid #f0d9b5; }
+  .oncam-col.avoid { background: var(--red-bg); border: 1px solid #f3c9c9; }
+  .oncam-col h4 { font-family: 'Roboto Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+  .oncam-col.safe h4 { color: var(--green); }
+  .oncam-col.caveat h4 { color: var(--amber); }
+  .oncam-col.avoid h4 { color: var(--red); }
+  .oncam-col ul { list-style: none; }
+  .oncam-col li { font-size: 14px; color: #233; margin-bottom: 8px; padding-left: 16px; position: relative; line-height: 1.5; }
+  .oncam-col li::before { content: "•"; position: absolute; left: 0; font-weight: 700; }
+  .oncam-col.safe li::before { color: var(--green); }
+  .oncam-col.caveat li::before { color: var(--amber); }
+  .oncam-col.avoid li::before { color: var(--red); }
+  .refs { margin-top: 56px; padding-top: 26px; border-top: 2px solid var(--line); }
+  .refs h3 { font-family: 'Roboto Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .refs ul { list-style: none; }
+  .refs li { font-size: 12.5px; color: var(--muted); margin-bottom: 11px; padding-left: 16px; position: relative; line-height: 1.5; }
+  .refs li::before { content: "›"; position: absolute; left: 0; color: var(--blue); font-weight: 700; }
+  .refs a { color: #34507e; text-decoration: none; }
+  .refs a:hover { text-decoration: underline; }
+  .refs .vstat { font-family: 'Roboto Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; margin-right: 6px; }
+  .vstat.ok { background: var(--green-bg); color: var(--green); }
+  .vstat.part { background: var(--amber-bg); color: var(--amber); }
+  .vstat.weak { background: var(--red-bg); color: var(--red); }
+  .clash { width: 100%; border-collapse: collapse; margin-bottom: 22px; font-size: 14px; }
+  .clash th { font-family: 'Roboto Mono', monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0 14px 10px 0; border-bottom: 2px solid var(--line); }
+  .clash td { vertical-align: top; padding: 14px 14px 14px 0; border-bottom: 1px solid var(--line); color: #283449; }
+  .clash td b { color: var(--ink); }
+  .clash-wrap { overflow-x: auto; }
+  a.cite { font-family: 'Roboto Mono', monospace; font-size: 0.78em; color: var(--blue); text-decoration: none; }
+  a.cite:hover { text-decoration: underline; }
+  .connection a.cite { color: #9ec1ff; }
+  .refs li:target { background: #e7f0fe; }
+  .footer { margin-top: 40px; font-family: 'Roboto Mono', monospace; font-size: 11px; color: #9aa6b8; text-align: center; }
+  @media (max-width: 640px) { .page { padding: 40px 24px 56px; } h1 { font-size: 30px; } }
+  @media print { body { background: #fff; } .page { box-shadow: none; max-width: 100%; padding: 0; } .connection, .oncam-col { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="eyebrow">Storm Research &middot; Verified briefing</div>
+    <h1>Do 3D Virtual Galleries Beat Ordinary Online Collection Pages?</h1>
+    <p class="lede">A five-lens synthesis: practitioner, academic, skeptic, economist, and historian. Prepared for an independent developer deciding what to build next in a browser-based 3D gallery, and what to claim about it.</p>
+    <div class="meta-row">
+      <span><b>Date</b> &nbsp;27 December 2026</span>
+      <span><b>Method</b> &nbsp;5 AI-built expert lenses + contradiction map + source verification</span>
+      <span><b>Audience</b> &nbsp;Independent developer, personal project</span>
+    </div>
+    <div class="verify-banner">
+      <span class="tag">Verified</span>
+      <span>23 sources checked on 27 December 2026. <b>Result: 11 confirmed, 6 corrected, 6 demoted, 0 removed.</b> Of the demoted sources, four could be read only as abstracts and two are preprints. Reliability scores reflect the evidence after these checks.</span>
+    </div>
+    <div class="howto">
+      <h4>How to read this</h4>
+      <ul>
+        <li><b>The panel was AI-constructed.</b> One model played all five lenses with one framing, so where they agree, treat it as a strong hypothesis, not independent proof.</li>
+        <li><b>Reliability is scored 1-10</b> on evidence quality: 9-10 replicated research or direct official data, 7-8 one solid study or audited data, 5-6 a single survey or consistent cases, 1-4 analogy, preprint or contested.</li>
+        <li><b>Measured fact and interpretation are flagged separately.</b> A high score means the data is solid, not that the strategic reading is certain.</li>
+        <li><b>Source status:</b> Confirmed means the primary source supports the claim as worded. Corrected means a detail was wrong and is now fixed. Demoted means the source is weak, contested or could not be opened. Removed sources are counted but not listed.</li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-num">01</div>
+    <h2><span class="bar"></span>The 60-Second Summary</h2>
+    <div class="ceo"><p style="margin-bottom:0;">Nobody has shown that a browser 3D gallery teaches art better, or engages people more, than a good flat page. The largest art-specific experiment found no overall effect of 3D navigation on presence, attitude or intention to return <a class="cite" href="#ref-1">[1]</a>. What is contested is whether that reflects 3D itself or the clumsy interfaces of the time: a 2025 study found that people clearly preferred free movement in 3D to 360&deg; panoramas <a class="cite" href="#ref-13">[13]</a>, though it did not test flat pages. The recurring problems are practical ones: moving around, reading labels and seeing detail <a class="cite" href="#ref-14">[14]</a>. <strong>For you, that means the 3D walk is a good invitation, but the works themselves need plain, linkable pages, and the honest claim today is &ldquo;another way to browse,&rdquo; not &ldquo;a better way to learn.&rdquo;</strong></p></div>
+  </section>
+
+  <section class="section">
+    <div class="section-num">02</div>
+    <h2><span class="bar"></span>Five Key Findings, Ranked by Reliability</h2>
+
+    <div class="finding">
+      <div class="finding-head"><div class="finding-title">The largest art-specific test found no overall benefit from 3D navigation</div><div class="finding-rank">1</div></div>
+      <div class="rel-row"><div class="rel medhigh">Reliability: Medium-high</div><div class="score"><b>7</b><span>/10</span></div></div>
+      <p>In a 126-person lab experiment, people browsed MoMA online either by moving through 3D rooms or by picking from menus. 3D had no overall effect on how real the visit felt, sense of presence, opinion of the site or intention to return. It made the visit feel more real only when live chat was absent, and it lowered users&rsquo; sense of control when they could not build their own collection <a class="cite" href="#ref-1">[1]</a>. The 3D here was 2015-era Google Art Project, so newer interfaces could do better.</p>
+      <div class="chips"><div class="chip-row"><span class="chip-label sup">Supported by</span><span class="who">Skeptic, Academic. One peer-reviewed experiment, full text read <a class="cite" href="#ref-1">[1]</a></span></div><div class="chip-row"><span class="chip-label chal">Challenged by</span><span class="who">Practitioner and Historian both report that 3D attracts people or is liked</span></div><div class="chip-row"><span class="chip-label fix">Corrected</span><span class="who"><b>The lens brief said 3D was linked to &ldquo;perceived reality.&rdquo;</b> That follows the abstract. The results section shows no overall effect.</span></div></div>
+    </div>
+    <div class="finding">
+      <div class="finding-head"><div class="finding-title">Regular virtual gallery visits go with small gains over reading about art</div><div class="finding-rank">2</div></div>
+      <div class="rel-row"><div class="rel medhigh">Reliability: Medium-high</div><div class="score"><b>7</b><span>/10</span></div></div>
+      <p>In a four-week study of 890 people, those who visited an on-screen gallery of Philadelphia Museum of Art works scored slightly higher than those who read about art on immersion (&beta;=0.15), aesthetic emotion (&beta;=0.11) and well-being (&beta;=0.07) <a class="cite" href="#ref-10">[10]</a>. This is the closest match to your project. But nobody was shown the same art on a flat page, so it cannot say that 3D was the reason. The authors say it does not support causal claims.</p>
+      <div class="chips"><div class="chip-row"><span class="chip-label sup">Supported by</span><span class="who">Academic. One large peer-reviewed study, full text read <a class="cite" href="#ref-10">[10]</a></span></div><div class="chip-row"><span class="chip-label chal">Challenged by</span><span class="who">No lens disputes the numbers. The missing flat-image comparison limits what they mean</span></div></div>
+    </div>
+    <div class="finding">
+      <div class="finding-head"><div class="finding-title">No study we found shows that browser 3D teaches art better than a flat page</div><div class="finding-rank">3</div></div>
+      <div class="rel-row"><div class="rel medium">Reliability: Medium</div><div class="score"><b>6</b><span>/10</span></div></div>
+      <p>On a quiz task with 40 people, desktop 3D and a 2D web form did not differ significantly in score <a class="cite" href="#ref-6">[6]</a>. In a museum study of about 90 visitors, on-screen VR gave the lowest recall. It was significantly behind video, but not significantly behind a website <a class="cite" href="#ref-9">[9]</a>. In a preprint with 161 people, a narrated slideshow and desktop 3D did not differ significantly on overall learning <a class="cite" href="#ref-7">[7]</a>. These are small or flawed studies, and &ldquo;no significant difference&rdquo; does not prove the formats are equal.</p>
+      <div class="chips"><div class="chip-row"><span class="chip-label sup">Supported by</span><span class="who">All five lenses. Different tasks and sources point the same way <a class="cite" href="#ref-6">[6]</a> <a class="cite" href="#ref-7">[7]</a> <a class="cite" href="#ref-9">[9]</a></span></div><div class="chip-row"><span class="chip-label chal">Challenged by</span><span class="who">Academic: a meta-analysis found a positive effect of VR on STEM learning (g=0.33), larger on desktop than in headsets. It covers classrooms, not art, and only its abstract was read <a class="cite" href="#ref-11">[11]</a></span></div><div class="chip-row"><span class="chip-label fix">Corrected</span><span class="who">3D times in <a class="cite" href="#ref-6">[6]</a> left out walking. The slideshow&rsquo;s win on a map task in <a class="cite" href="#ref-7">[7]</a> is not used as evidence, because the same team said in an earlier paper that the slideshow&rsquo;s labeled map probably favored it <a class="cite" href="#ref-8">[8]</a>.</span></div></div>
+    </div>
+    <div class="finding">
+      <div class="finding-head"><div class="finding-title">The same things keep breaking: moving around, reading labels and seeing detail</div><div class="finding-rank">4</div></div>
+      <div class="rel-row"><div class="rel medium">Reliability: Medium</div><div class="score"><b>6</b><span>/10</span></div></div>
+      <p>The Detroit Institute of Arts&rsquo; 3D exhibition reached 53,400 unique users in six weeks. Even so, only 47% of 127 survey respondents rated navigation and finding information 9 or 10 out of 10, and users complained of limited zoom <a class="cite" href="#ref-14">[14]</a>. In logs from 171 visitors to a web museum, viewing time was concentrated in the three opening panoramas and fell sharply after that, though later ones were also harder to reach <a class="cite" href="#ref-16">[16]</a>. Builders of a 1999 virtual museum had already found its 3D space unsuited to large amounts of information or high-quality images <a class="cite" href="#ref-18">[18]</a>.</p>
+      <div class="chips"><div class="chip-row"><span class="chip-label sup">Supported by</span><span class="who">Practitioner, Economist, Historian. Consistent case evidence over 20 years <a class="cite" href="#ref-14">[14]</a> <a class="cite" href="#ref-16">[16]</a> <a class="cite" href="#ref-18">[18]</a></span></div><div class="chip-row"><span class="chip-label chal">Challenged by</span><span class="who">Most of these are photo-based tours or very old worlds. A purpose-built gallery with real text labels avoids some of the problems</span></div><div class="chip-row"><span class="chip-label fix">Corrected</span><span class="who">Detroit staff said high-resolution images or 3D scans of each altar &ldquo;may have served&rdquo; users better. That is a tentative view about one kind of exhibition, not about 3D in general.</span></div></div>
+    </div>
+    <div class="finding">
+      <div class="finding-head"><div class="finding-title">Liking 3D, or spending longer in it, is not proof that it works better</div><div class="finding-rank">5</div></div>
+      <div class="rel-row"><div class="rel medium">Reliability: Medium</div><div class="score"><b>5</b><span>/10</span></div></div>
+      <p>In a 28-person test of page thumbnails, people using the 3D version rated it more effective than others rated the 2D one (4.25 vs 3.50 out of 5), yet they found pages no faster <a class="cite" href="#ref-5">[5]</a>. In a 12-person gallery test, viewers spent longer in 3D, but the authors said navigation difficulty may be part of the reason. The same viewers rated the 3D version worse on visual quality and ease of interaction <a class="cite" href="#ref-2">[2]</a>.</p>
+      <div class="chips"><div class="chip-row"><span class="chip-label sup">Supported by</span><span class="who">Academic, Historian, Skeptic <a class="cite" href="#ref-2">[2]</a> <a class="cite" href="#ref-5">[5]</a></span></div><div class="chip-row"><span class="chip-label chal">Challenged by</span><span class="who">Both studies are small and old, and one is not about art</span></div><div class="chip-row"><span class="chip-label fix">Corrected</span><span class="who">Immersion in <a class="cite" href="#ref-2">[2]</a> was &ldquo;not significantly different,&rdquo; not &ldquo;equal.&rdquo; Twelve people cannot show equality.</span></div></div>
+    </div>
+    <div class="contested">
+      <div class="tag">Contested signal &middot; monitor, do not assert &middot; reliability 3/10</div>
+      <h4>&ldquo;Flat pages are better than 3D for online art&rdquo;</h4>
+      <p>Two studies lean this way. In one, 35 students found a 2D exhibition more immersive and enjoyable <a class="cite" href="#ref-3">[3]</a>. In the other, 2D was better for &ldquo;intuitive communication,&rdquo; while 3D visitors enjoyed exploring <a class="cite" href="#ref-4">[4]</a>. Only the abstracts could be read, and neither gives statistics. The evidence shows that 3D&rsquo;s advantage is unproven, not that 2D wins.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-num">03</div>
+    <h2><span class="bar"></span>Where the Lenses Clash</h2>
+    <div class="clash-wrap"><table class="clash">
+      <thead><tr><th scope="col">The question</th><th scope="col">One side</th><th scope="col">The other side</th><th scope="col">Stronger evidence</th></tr></thead>
+      <tbody><tr><td><b>Is 3D more engaging?</b></td><td><b>Practitioner, Historian:</b> it draws people in. Detroit had nearly 4,000 more online users than its 2019 on-site attendance <a class="cite" href="#ref-14">[14]</a>.</td><td><b>Skeptic, Academic:</b> the largest art experiment found no overall effect on presence, attitude or intention to return <a class="cite" href="#ref-1">[1]</a>.</td><td>The experiment. Detroit compared online users during the pandemic with physical visits in 2019, and had no 2D version.</td></tr><tr><td><b>Does desktop 3D help learning?</b></td><td><b>Academic:</b> VR helped in STEM teaching, more on desktop than in headsets <a class="cite" href="#ref-11">[11]</a>.</td><td><b>Academic, Skeptic:</b> on-screen VR gave the weakest recall in a heritage study <a class="cite" href="#ref-9">[9]</a>.</td><td>Unresolved. The subjects differ, one was read only as an abstract, and the other has reporting errors.</td></tr><tr><td><b>Should visitors move freely?</b></td><td><b>Found in verification:</b> free movement in 3D beat 360&deg; panoramas on satisfaction (4.43 vs 3.20) and presence <a class="cite" href="#ref-13">[13]</a>.</td><td><b>Historian, Practitioner:</b> visitors without a goal tend to &ldquo;hang around&rdquo; <a class="cite" href="#ref-18">[18]</a>, and moving about causes trouble <a class="cite" href="#ref-15">[15]</a>.</td><td>Unresolved. The first compares two kinds of 3D; the second is builder testimony and a 14-person preprint.</td></tr></tbody>
+    </table></div>
+    <p><b>Where all five agree:</b> none found solid evidence that a browser 3D gallery teaches better than a good flat page. The agreement is not fully independent. Two lenses relied on the Detroit study <a class="cite" href="#ref-14">[14]</a>, two on the thumbnail test <a class="cite" href="#ref-5">[5]</a> and two on the same 2D-versus-3D abstract <a class="cite" href="#ref-4">[4]</a>.</p>
+    <p><b>Strongest and weakest case:</b> the Academic lens was best supported, with the largest studies. The Historian was weakest as proof, because it rests on builders&rsquo; accounts and design opinion from about 2003 <a class="cite" href="#ref-18">[18]</a> <a class="cite" href="#ref-20">[20]</a>. The Economist showed what gets paid for, not what works.</p>
+    <p><b>Why the question is still open (Economist):</b> virtual tours were the new service museums reported most in 2020 (29%), yet almost 40% did not track, or did not know, their online visitor numbers <a class="cite" href="#ref-17">[17]</a>. Public money funds building: one university gallery received $100,000 for work that includes a 3D environment <a class="cite" href="#ref-23">[23]</a>. It is our interpretation that few people in this chain are rewarded for testing 3D against a flat page.</p>
+    <p><b>What would settle it:</b> a randomized test of the same works and labels in a modern browser gallery and on a flat page, measuring works opened and what people remember later.</p>
+  </section>
+
+  <section class="section">
+    <div class="connection">
+      <div class="section-num">04 &middot; Interpretation</div>
+      <h2><span class="bar"></span>The Hidden Connection</h2>
+      <p>The lenses seem to disagree: people enjoy exploring 3D and stay longer, yet they rate it harder to use and learn no more from it. Both may come from one source, the effort of moving. It is what makes a gallery feel like a visit, and it is also what competes with looking at the art.</p>
+      <p>The clues fit, though none proves it. 3D users felt less in control without a tool for building their own collection <a class="cite" href="#ref-1">[1]</a>. Extra time in 3D may partly be navigation trouble <a class="cite" href="#ref-2">[2]</a>. In one study, a 3D room that needed little walking went with smaller pupils, a rough sign of lower mental effort <a class="cite" href="#ref-6">[6]</a>.</p>
+      <p class="punch">So the best 3D gallery may be the one where moving costs almost nothing and the art is always one click away. Your guided scrolling already points that way. (This rests on small studies, and nobody has tested scroll-guided galleries directly.)</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-num">05</div>
+    <h2><span class="bar"></span>Assumptions and Blind Spots</h2>
+    <div class="assume">
+      <h3>What this briefing assumes, and the missing 6th lens</h3>
+      <p><b>About you and the scope:</b> the role, the personal nature of the project and the goal were inferred from the project itself. You did not confirm them. The research covers screens, not headsets, mostly from 2010 to 2026. If your real goal is a portfolio piece, visual ambition matters more than this briefing suggests.</p>
+      <p><b>About the evidence:</b> no study tested a modern, scroll-guided browser gallery like yours. Most used Google Art Project, Second Life, photo tours or older software, so applying them to your gallery is a judgment. Two of the art studies also share an author and a test site <a class="cite" href="#ref-1">[1]</a> <a class="cite" href="#ref-3">[3]</a>.</p>
+      <p><b>What could overturn it:</b> the missing lens is the actual visitor, especially people who use a keyboard, a screen reader or an older phone. The lenses found almost no tests of 3D galleries with disabled visitors. If some people cannot use the 3D view at all, plain pages stop being an improvement and become a requirement.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-num">06</div>
+    <h2><span class="bar"></span>What To Actually Do Differently</h2>
+    <p class="body-lg" style="color:var(--muted);">For a solo developer with a working 3D gallery. It already has a zoom loupe, text labels, a flat catalogue and previous/next buttons, so these moves start from what is missing. The gallery details come from reading the project&rsquo;s code.</p><div class="action-item"><div class="action-mark">01</div><div><span class="do">Give every work its own web address and a plain page.</span><p>Your gallery is currently one address, so nobody can link to, bookmark or search for a single work. A plain page with the image, label and facts also covers the reading and detail that 3D tends to handle badly (finding 4). One early project ended up using its 2D site as the way into the 3D one <a class="cite" href="#ref-18">[18]</a>. Plain pages also last: Adobe blocked Flash content in January 2021 <a class="cite" href="#ref-21">[21]</a>. WebGL is an open standard, so your risk is lower, but the lesson holds.</p></div></div><div class="action-item"><div class="action-mark">02</div><div><span class="do">Add one index of all 25 works, reachable from the lobby.</span><p>You already have an index and a catalogue inside each room. A visitor still has to choose a door before seeing what exists. A single list, with each work opening in its room or on its plain page, removes that cost (findings 1 and 4).</p></div></div><div class="action-item"><div class="action-mark">03</div><div><span class="do">Replace the four small images before improving zoom any further.</span><p>Four of your 25 images are only 240 pixels wide, so the loupe has nothing to reveal. Limited zoom was a specific complaint in Detroit <a class="cite" href="#ref-14">[14]</a>. Look for larger official images, and leave the work as it is if none exists.</p></div></div><div class="action-item"><div class="action-mark">04</div><div><span class="do">Count what people do, not how long they stay.</span><p>The gallery has no usage measurement now. Record works opened, loupe opens, rooms entered and the last room seen, without personal data. Time alone misleads, because slow navigation also adds minutes (finding 5).</p></div></div><div class="action-item"><div class="action-mark">05</div><div><span class="do">Then run the comparison nobody seems to have published.</span><p>Show some people the gallery and others the plain pages, with the same works and labels, assigned at random. Compare works opened, then ask what they remember a week later. Even 30 to 40 people would be useful as a pilot, though too few to prove a small difference.</p></div></div><div class="action-item"><div class="action-mark">06</div><div><span class="do">Hold off on more rooms, doors or effects.</span><p>Nothing here shows that more architecture helps. One author argued back in 2003 that literally copying physical space online had been &ldquo;less than successful&rdquo; <a class="cite" href="#ref-20">[20]</a>. That is opinion, but no later evidence we found overturns it.</p></div></div>
+  </section>
+
+  <section class="section">
+    <div class="section-num">07</div>
+    <h2><span class="bar"></span>What&rsquo;s Safe to Assert</h2>
+<div class="oncam"><div class="oncam-col safe"><h4>&check; Safe to say</h4><ul><li>&ldquo;Another way to browse the collection&rdquo; or &ldquo;a walk through the works in 3D.&rdquo; These describe the gallery and claim no benefit.</li><li>In a 126-person experiment on online art, 3D navigation had no overall effect on presence or intention to return <a class="cite" href="#ref-1">[1]</a>.</li><li>Virtual tours were the new online service museums in a 2020 European survey reported most often (29%) <a class="cite" href="#ref-17">[17]</a>.</li></ul></div><div class="oncam-col caveat"><h4>&#9888; Say with a caveat</h4><ul><li>&ldquo;Virtual gallery visits are linked to small well-being gains.&rdquo; Add: compared with reading about art, not with flat images, and not shown to be the cause <a class="cite" href="#ref-10">[10]</a>.</li><li>&ldquo;Detroit&rsquo;s 3D exhibition had more users than its in-person one.&rdquo; Add: during the pandemic, compared with 2019, by the museum&rsquo;s own count <a class="cite" href="#ref-14">[14]</a>.</li><li>&ldquo;People like freely explorable 3D.&rdquo; Add: more than 360&deg; panoramas, in one 30-person study <a class="cite" href="#ref-13">[13]</a>.</li><li>&ldquo;Google Art Project visitors spent about two minutes in museum interiors.&rdquo; Add: that includes viewing the paintings, and Google gave no method <a class="cite" href="#ref-19">[19]</a>.</li></ul></div><div class="oncam-col avoid"><h4>&times; Don&rsquo;t assert</h4><ul><li>&ldquo;3D galleries improve learning.&rdquo; The supporting meta-analysis covers STEM teaching, not art <a class="cite" href="#ref-11">[11]</a>. A 164-person survey of online museums questioned the benefit of complex 3D, though it measured only self-reported learning <a class="cite" href="#ref-12">[12]</a>.</li><li>&ldquo;More engaging than a normal collection page.&rdquo; Nobody has shown this for a gallery like yours, and you have no data yet.</li><li>&ldquo;2D is proven better.&rdquo; The studies behind it could only be read as abstracts <a class="cite" href="#ref-3">[3]</a> <a class="cite" href="#ref-4">[4]</a>.</li><li>&ldquo;All 14 users struggled to read labels in virtual tours.&rdquo; This comes from an unreviewed preprint about photo-based tours <a class="cite" href="#ref-15">[15]</a>.</li><li>&ldquo;The 3D tour industry is failing.&rdquo; Matterport lost $199.1M in 2023 on $157.7M revenue <a class="cite" href="#ref-22">[22]</a>, but that says nothing about whether tours help visitors.</li></ul></div></div>
+  </section>
+
+  <section class="section">
+    <div class="section-num">08</div>
+    <h2><span class="bar"></span>The Frontier Question</h2>
+    <div class="frontier">
+      <div class="q">If people see the same works with the same labels, does walking through a modern browser gallery make them open more works, and remember more a week later, than scrolling a flat page?</div>
+      <p>We found no published test of this. A clear yes would justify the 3D and give you a claim almost nobody else can make. A clear no would tell you to put your effort into the works and their pages. You have both the gallery and the images, and no grant or subscription to protect, so you are well placed to find out.</p>
+    </div>
+  </section>
+
+  <div class="refs">
+    <h3>Evidence base &middot; verification status</h3>
+    <ul>
+      <li id="ref-1"><span class="vstat part">Corrected</span> [1] Sundar, Go, Kim &amp; Zhang (2015). &ldquo;Communicating Art, Virtually! Psychological Effects of Technological Affordances in a Virtual Museum.&rdquo; <i>Int. J. Human&ndash;Computer Interaction</i> 31(6), 385&ndash;401. Lab experiment, N=126, about 15&ndash;18 people per condition. The abstract reads more favorably to 3D than the results section does. <a href="https://doi.org/10.1080/10447318.2015.1033912">doi.org</a></li>
+      <li id="ref-2"><span class="vstat part">Corrected</span> [2] Anderson, Schofield &amp; Dethridge (2015). &ldquo;New Ways of Seeing: Evaluating Interactive User Experiences in Virtual Art Galleries.&rdquo; In <i>Analyzing Art, Culture, and Design in the Digital Age</i>, IGI Global. N=12, crossover. Edited book chapter; peer review not established. &ldquo;Visual quality&rdquo; covered color and brightness only. <a href="https://www.cs.oswego.edu/hci/papers/art-01.pdf">cs.oswego.edu</a></li>
+      <li id="ref-3"><span class="vstat weak">Demoted</span> [3] Zhang, Marcinkowski &amp; Choi (2013). &ldquo;The impact of navigability on flow-like experiences and user enjoyment of online art exhibitions.&rdquo; AEJMC Annual Conference. n=35. Abstract only; no statistics are public. Shares an author and test site with <a class="cite" href="#ref-1">[1]</a>. <a href="https://researchspace.bathspa.ac.uk/8576">researchspace.bathspa.ac.uk</a></li>
+      <li id="ref-4"><span class="vstat weak">Demoted</span> [4] Kim &amp; Hong (2020). &ldquo;How Virtual Exhibition Presentation Affects Visitor Communication and Enjoyment: An Exploration of 2D versus 3D.&rdquo; <i>The Design Journal</i> 23(5), 677&ndash;696. Abstract only; sample size and statistics not seen. <a href="https://doi.org/10.1080/14606925.2020.1806580">doi.org</a></li>
+      <li id="ref-5"><span class="vstat ok">Confirmed</span> [5] Cockburn &amp; McKenzie (2001). &ldquo;3D or not 3D? Evaluating the effect of the third dimension in a document management system.&rdquo; CHI 2001, 434&ndash;441. 28 students, 14 per interface. Page thumbnails from a fixed viewpoint, not a gallery. <a href="https://doi.org/10.1145/365024.365309">doi.org</a></li>
+      <li id="ref-6"><span class="vstat part">Corrected</span> [6] Sud&aacute;r &amp; Csap&oacute; (2024). &ldquo;Comparing desktop 3D virtual reality with web 2.0 interfaces.&rdquo; <i>Heliyon</i> 10(11), e31717. n=40. Completion time excluded walking in 3D, which the original claim left out. <a href="https://doi.org/10.1016/j.heliyon.2024.e31717">doi.org</a></li>
+      <li id="ref-7"><span class="vstat weak">Demoted</span> [7] Boffi, Gallace &amp; Lanzi (2026). &ldquo;An Investigation of the Relation Between Immersion and Learning Across Three Domains.&rdquo; arXiv:2603.01644. Preprint. N=161 (Roman house) and 74 pupils (physics, randomized by class). <a href="https://arxiv.org/abs/2603.01644">arxiv.org</a></li>
+      <li id="ref-8"><span class="vstat ok">Confirmed</span> [8] Boffi, Clerici, Gallace &amp; Lanzi (2023). &ldquo;An educational experience in ancient Rome to evaluate the impact of virtual reality on human learning processes.&rdquo; <i>Computers &amp; Education: X Reality</i> 2, 100014. Used here only for the authors&rsquo; statement about the map. <a href="https://doi.org/10.1016/j.cexr.2023.100014">doi.org</a></li>
+      <li id="ref-9"><span class="vstat part">Corrected</span> [9] Abubakar, Jahnkassim &amp; Mahmud (2016). &ldquo;Effects of Interactive Digital Media on Architectural Heritage Learning.&rdquo; <i>Jurnal Teknologi</i> 78(2-2), 41&ndash;48. About 90 museum visitors, not randomly assigned; the reported group sizes do not add up. The VR&ndash;website result is in the full text, not the abstract. <a href="https://journals.utm.my/jurnalteknologi/article/view/6927">journals.utm.my</a></li>
+      <li id="ref-10"><span class="vstat ok">Confirmed</span> [10] Cotter, Alpys, Rosenberg, Rodriguez-Boerwinkle &amp; Pawelski (2024). &ldquo;The well-being benefits of virtual art galleries.&rdquo; <i>Int. J. of Wellbeing</i> 14(2), 3603. N=890 analyzed. The authors say it cannot support causal claims. <a href="https://internationaljournalofwellbeing.org/index.php/ijow/article/view/3603">internationaljournalofwellbeing.org</a></li>
+      <li id="ref-11"><span class="vstat weak">Demoted</span> [11] Cromley, Chen &amp; Lawrence (2023). &ldquo;Meta-Analysis of STEM Learning Using Virtual Reality: Benefits Across the Board.&rdquo; <i>J. of Science Education and Technology</i> 32(3), 355&ndash;364. 18 articles, 2,214 participants. Abstract only; formal STEM teaching, not art. <a href="https://doi.org/10.1007/s10956-023-10032-5">doi.org</a></li>
+      <li id="ref-12"><span class="vstat weak">Demoted</span> [12] Sylaiou et al. (2017). &ldquo;Exploring the educational impact of diverse technologies in online virtual museums.&rdquo; <i>Int. J. of Arts and Technology</i> 10(1), 58&ndash;84. 164 participants, five different sites, self-reported learning. Abstract only. <a href="https://www.inderscience.com/info/inarticle.php?artid=83907">inderscience.com</a></li>
+      <li id="ref-13"><span class="vstat ok">Confirmed</span> [13] Kwon &amp; Yu (2025). &ldquo;Realistic and Interactive Virtual Museum Representation Using 3D Gaussian Splatting.&rdquo; <i>ISPRS Annals</i> X-M-2-2025, 185. 30 participants, mostly in their 20s. Compared with 360&deg; panoramas, not flat pages. Found during verification. <a href="https://isprs-annals.copernicus.org/articles/X-M-2-2025/185/2025/">isprs-annals.copernicus.org</a></li>
+      <li id="ref-14"><span class="vstat part">Corrected</span> [14] Bowyer, Lewis, Morris, Parker &amp; Wilcox (2021). &ldquo;Making Virtual Space: A 3D Exhibition Case Study from the Detroit Institute of Arts.&rdquo; <i>Exhibition</i> (AAM), Fall, 76&ndash;85. The museum&rsquo;s own evaluation, with 127 self-selected public survey responses. Several details were narrowed after checking. <a href="https://www.aam-us.org/wp-content/uploads/2024/03/13_Exhibition_21FA_MakingVirtualSpace.pdf">aam-us.org</a></li>
+      <li id="ref-15"><span class="vstat weak">Demoted</span> [15] Shikhri, Poretski &amp; Lanir (2023). &ldquo;Analyzing Behavior and User Experience in Online Museum Virtual Tours.&rdquo; arXiv:2310.11176. Preprint. 14 participants, average age 53.7. <a href="https://arxiv.org/abs/2310.11176">arxiv.org</a></li>
+      <li id="ref-16"><span class="vstat ok">Confirmed</span> [16] Vasic, Quattrini, Pierdicca, Mancini &amp; Vasic (2024). &ldquo;3VR: Vice Versa Virtual Reality Algorithm to Track and Map User Experience.&rdquo; <i>ACM J. on Computing and Cultural Heritage</i> 17(3), 43. 171 visitors. The authors call the sample insufficient. <a href="https://doi.org/10.1145/3656346">doi.org</a></li>
+      <li id="ref-17"><span class="vstat ok">Confirmed</span> [17] Network of European Museum Organisations (2021). <i>Follow-up survey on the impact of the COVID-19 pandemic on museums in Europe.</i> 600 museums, 48 countries. Voluntary and self-reported; not guaranteed representative. <a href="https://www.icom-musees.fr/sites/default/files/2021-01/NEMO_COVID19_FollowUpReport_11.1.2021.pdf">icom-musees.fr</a></li>
+      <li id="ref-18"><span class="vstat ok">Confirmed</span> [18] Di Blas, Paolini &amp; Hazan (2003). &ldquo;The SEE Experience: Edutainment in 3D Virtual Worlds.&rdquo; Museums and the Web 2003. Builders&rsquo; own lessons from multi-user worlds of about 2000. <a href="https://www.archimuse.com/mw2003/papers/diblas/diblas.html">archimuse.com</a></li>
+      <li id="ref-19"><span class="vstat part">Corrected</span> [19] Sood, A. (2013). &ldquo;Taking a minute to enjoy some art on World Art Day.&rdquo; Google blog. Company data with no method given. The two-minute figure includes viewing the paintings. <a href="https://blog.google/topics/arts-culture/taking-minute-to-enjoy-some-art-on/">blog.google</a></li>
+      <li id="ref-20"><span class="vstat ok">Confirmed</span> [20] Guynup, S. (2003). &ldquo;From GUI to Gallery: A Study of Online Virtual Environments.&rdquo; Museums and the Web 2003. One author&rsquo;s design argument, not a user test. <a href="https://www.archimuse.com/mw2003/papers/guynup/guynup.html">archimuse.com</a></li>
+      <li id="ref-21"><span class="vstat ok">Confirmed</span> [21] Adobe (2021). Flash Player End of Life information page. <a href="https://www.adobe.com/products/flashplayer/end-of-life.html">adobe.com</a></li>
+      <li id="ref-22"><span class="vstat ok">Confirmed</span> [22] Matterport, Inc. (2024). Form 10-K for fiscal 2023. The loss includes $118.8M of non-cash stock compensation. An amended filing left the figures unchanged. <a href="https://www.sec.gov/Archives/edgar/data/1819394/000181939424000006/mttr-20231231.htm">sec.gov</a></li>
+      <li id="ref-23"><span class="vstat ok">Confirmed</span> [23] Institute of Museum and Library Services (FY2026). Award MH-260653-OMS-26, University Galleries at North Carolina A&amp;T. Describes planned work, not results. <a href="https://www.imls.gov/grants/awarded/mh-260653-oms-26">imls.gov</a></li>
+    </ul>
+  </div>
+
+  <div class="footer">Storm Research &middot; 23 sources checked, 27 December 2026 &middot; 11 confirmed, 6 corrected, 6 demoted, 0 removed &middot; Reliability = evidence quality, not author confidence</div>
+
+</div>
+</body>
+</html>

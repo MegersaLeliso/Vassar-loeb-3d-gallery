@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Storm Research: The Updated 3D Gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --blue: #2563eb; --blue-dark: #1e3a8a; --ink: #16203a; --muted: #5b6677; --line: #e4e9f2;
+    --bg-soft: #f6f8fc; --green: #15803d; --green-bg: #e9f6ee; --amber: #b45309; --amber-bg: #fdf3e7;
+    --slate: #475569; --slate-bg: #eef1f6; --red: #b91c1c; --red-bg: #fdecec;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Roboto', system-ui, sans-serif; color: var(--ink); background: #eef1f6; line-height: 1.62; font-weight: 400; -webkit-font-smoothing: antialiased; }
+  .page { max-width: 900px; margin: 0 auto; background: #fff; padding: 64px 72px 80px; box-shadow: 0 1px 40px rgba(22,32,58,0.08); }
+  .eyebrow { font-family: 'Roboto Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--blue); margin-bottom: 14px; }
+  h1 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.12; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 18px; }
+  .lede { font-size: 17px; color: var(--muted); max-width: 640px; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 26px; padding-top: 22px; border-top: 2px solid var(--line); font-family: 'Roboto Mono', monospace; font-size: 12px; color: var(--muted); }
+  .meta-row b { color: var(--ink); font-weight: 600; }
+  .verify-banner { margin-top: 22px; background: var(--green-bg); border: 1px solid #bfe3cc; border-radius: 8px; padding: 13px 18px; font-size: 13px; color: #14532d; display: flex; gap: 10px; align-items: baseline; }
+  .verify-banner b { font-weight: 700; }
+  .verify-banner .tag { font-family: 'Roboto Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; background: var(--green); color: #fff; padding: 3px 8px; border-radius: 4px; flex-shrink: 0; }
+  .howto { margin-top: 18px; border: 1px solid var(--line); border-radius: 8px; padding: 18px 22px; background: var(--bg-soft); }
+  .howto h4 { font-family: 'Roboto Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .howto ul { list-style: none; }
+  .howto li { font-size: 13.5px; color: #2b3950; margin-bottom: 7px; padding-left: 16px; position: relative; }
+  .howto li::before { content: "›"; position: absolute; left: 0; color: var(--blue); font-weight: 700; }
+  .section { margin-top: 56px; }
+  .section-num { font-family: 'Roboto Mono', monospace; font-size: 13px; font-weight: 600; color: var(--blue); letter-spacing: 0.05em; }
+  h2 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 25px; letter-spacing: -0.01em; color: var(--ink); margin: 6px 0 18px; line-height: 1.2; }
+  h2 .bar { display: inline-block; width: 38px; height: 4px; background: var(--blue); border-radius: 2px; vertical-align: middle; margin-right: 14px; }
+  p { margin-bottom: 14px; }
+  p.body-lg { font-size: 16.5px; }
+  .ceo { background: var(--bg-soft); border-left: 5px solid var(--blue); padding: 26px 30px; border-radius: 4px; font-size: 16.5px; }
+  .ceo strong { font-weight: 700; color: var(--blue-dark); }
+  .finding { border: 1px solid var(--line); border-radius: 10px; padding: 24px 26px; margin-bottom: 18px; position: relative; }
+  .finding-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 12px; }
+  .finding-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.3; color: var(--ink); flex: 1; }
+  .finding-rank { font-family: 'Roboto Mono', monospace; font-weight: 600; font-size: 13px; color: #fff; background: var(--ink); width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .finding p { font-size: 15px; color: #283449; margin-bottom: 14px; }
+  .rel-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .rel { display: inline-flex; align-items: center; gap: 9px; font-family: 'Roboto Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 12px; border-radius: 20px; }
+  .rel.high { background: #e7f0fe; color: var(--blue); }
+  .rel.medhigh { background: var(--green-bg); color: var(--green); }
+  .rel.medium { background: var(--amber-bg); color: var(--amber); }
+  .rel.low { background: var(--red-bg); color: var(--red); }
+  .score { font-family: 'Roboto Mono', monospace; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .score b { font-size: 17px; }
+  .score span { color: var(--muted); font-weight: 400; }
+  .chips { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+  .chip-row { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; font-size: 13.5px; }
+  .chip-label { font-family: 'Roboto Mono', monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; white-space: nowrap; }
+  .chip-label.sup { background: var(--green-bg); color: var(--green); }
+  .chip-label.chal { background: var(--red-bg); color: var(--red); }
+  .chip-label.fix { background: var(--amber-bg); color: var(--amber); }
+  .chip-row span.who { color: #2b3950; }
+  .chip-row span.who b { font-weight: 600; }
+  .contested { border: 1px dashed var(--amber); background: #fffaf2; border-radius: 10px; padding: 22px 26px; margin-bottom: 18px; }
+  .contested .tag { font-family: 'Roboto Mono', monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+  .contested h4 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; color: var(--ink); margin: 6px 0 10px; }
+  .contested p { font-size: 14px; color: #4a3a22; margin-bottom: 0; }
+  .connection { background: linear-gradient(135deg, #16203a 0%, #1e3a8a 100%); color: #eaf0fb; border-radius: 12px; padding: 34px 38px; }
+  .connection h2 { color: #fff; }
+  .connection h2 .bar { background: #6ea8ff; }
+  .connection .section-num { color: #9ec1ff; }
+  .connection p { color: #d3def3; font-size: 16px; }
+  .connection .punch { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 18px; color: #fff; line-height: 1.4; margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.18); }
+  .assume { border: 1px solid var(--line); border-left: 5px solid var(--amber); border-radius: 6px; padding: 24px 28px; background: #fffdf9; }
+  .assume h3 { font-family: 'Montserrat', sans-serif; font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+  .assume p { font-size: 15px; color: #3a3320; }
+  .assume p:last-child { margin-bottom: 0; }
+  .action-item { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .action-item:last-child { border-bottom: none; }
+  .action-mark { font-family: 'Roboto Mono', monospace; font-weight: 600; font-size: 13px; color: var(--blue); flex-shrink: 0; width: 34px; }
+  .action-item .do { font-weight: 600; color: var(--ink); }
+  .action-item p { font-size: 14.5px; margin-bottom: 0; color: #2b3950; }
+  .frontier { border: 2px dashed var(--blue); border-radius: 12px; padding: 30px 34px; background: var(--bg-soft); }
+  .frontier .q { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.32; color: var(--blue-dark); margin-bottom: 16px; }
+  .frontier p { font-size: 15px; color: #2b3950; }
+  .oncam { margin-top: 18px; }
+  .oncam-col { border-radius: 10px; padding: 20px 24px; margin-bottom: 14px; }
+  .oncam-col.safe { background: var(--green-bg); border: 1px solid #bfe3cc; }
+  .oncam-col.caveat { background: var(--amber-bg); border: 1px solid #f0d9b5; }
+  .oncam-col.avoid { background: var(--red-bg); border: 1px solid #f3c9c9; }
+  .oncam-col h4 { font-family: 'Roboto Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+  .oncam-col.safe h4 { color: var(--green); }
+  .oncam-col.caveat h4 { color: var(--amber); }
+  .oncam-col.avoid h4 { color: var(--red); }
+  .oncam-col ul { list-style: none; }
+  .oncam-col li { font-size: 14px; color: #233; margin-bottom: 8px; padding-left: 16px; position: relative; line-height: 1.5; }
+  .oncam-col li::before { content: "•"; position: absolute; left: 0; font-weight: 700; }
+  .oncam-col.safe li::before { color: var(--green); }
+  .oncam-col.caveat li::before { color: var(--amber); }
+  .oncam-col.avoid li::before { color: var(--red); }
+  .refs { margin-top: 56px; padding-top: 26px; border-top: 2px solid var(--line); }
+  .refs h3 { font-family: 'Roboto Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .refs ul { list-style: none; }
+  .refs li { font-size: 12.5px; color: var(--muted); margin-bottom: 11px; padding-left: 16px; position: relative; line-height: 1.5; }
+  .refs li::before { content: "›"; position: absolute; left: 0; color: var(--blue); font-weight: 700; }
+  .refs a { color: #34507e; text-decoration: none; }
+  .refs a:hover { text-decoration: underline; }
+  .refs .vstat { font-family: 'Roboto Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; margin-right: 6px; }
+  .vstat.ok { background: var(--green-bg); color: var(--green); }
+  .vstat.part { background: var(--amber-bg); color: var(--amber); }
+  .vstat.weak { background: var(--red-bg); color: var(--red); }
+  .clash { width: 100%; border-collapse: collapse; margin-bottom: 22px; font-size: 14px; }
+  .clash th { font-family: 'Roboto Mono', monospace; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 0 14px 10px 0; border-bottom: 2px solid var(--line); }
+  .clash td { vertical-align: top; padding: 14px 14px 14px 0; border-bottom: 1px solid var(--line); color: #283449; }
+  .clash td b { color: var(--ink); }
+  .clash-wrap { overflow-x: auto; }
+  a.cite { font-family: 'Roboto Mono', monospace; font-size: 0.78em; color: var(--blue); text-decoration: none; }
+  a.cite:hover { text-decoration: underline; }
+  .connection a.cite { color: #9ec1ff; }
+  .refs li:target { background: #e7f0fe; }
+  .footer { margin-top: 40px; font-family: 'Roboto Mono', monospace; font-size: 11px; color: #9aa6b8; text-align: center; }
+  @media (max-width: 640px) { .page { padding: 40px 24px 56px; } h1 { font-size: 30px; } }
+  @media print { body { background: #fff; } .page { box-shadow: none; max-width: 100%; padding: 0; } .connection, .oncam-col { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="eyebrow">Storm Research &middot; Verified briefing</div>
+    <h1>The Updated 3D Gallery: What Three New Reviewers Found</h1>
+    <p class="lede">A daily user, a software engineer with 20 years&rsquo; experience and a senior designer, all played by AI, used the gallery with its new work pages and All works list. Their findings are combined with the five expert lenses from the earlier briefing. Prepared for an independent developer deciding what to build next, and what to claim.</p>
+    <div class="meta-row">
+      <span><b>Date</b> &nbsp;27 December 2026</span>
+      <span><b>Method</b> &nbsp;3 new AI reviewers + 5 lenses carried over + contradiction map + independent checks</span>
+      <span><b>Audience</b> &nbsp;Independent developer, personal project</span>
+    </div>
+    <div class="verify-banner">
+      <span class="tag">Verified</span>
+      <span>26 sources checked on 27 December 2026. <b>Result: 15 confirmed, 10 corrected, 1 demoted, 0 removed.</b> Five were checked in the earlier briefing. Three were found during verification and read once. Separately, 25 claims about the gallery were retested: 21 confirmed, 4 corrected. The gallery was tested on a local copy, not on the live site.</span>
+    </div>
+    <div class="howto">
+      <h4>How to read this</h4>
+      <ul>
+        <li><b>No real visitor took part.</b> One AI model played every reviewer. Where they agree, treat it as a strong hypothesis, not independent proof. Phone results come from an emulated phone.</li>
+        <li><b>The five standard lenses were not run again.</b> Practitioner, academic, skeptic, economist and historian come from the earlier briefing, <i>Do 3D Virtual Galleries Beat Ordinary Online Collection Pages?</i></li>
+        <li><b>Reliability is scored 1-10</b> on evidence quality: 9-10 replicated research or direct official data, 7-8 one solid study or audited data, 5-6 a single survey or consistent cases, 1-4 analogy, preprint or contested. For the gallery itself, a repeated measurement scores high, and an unmeasured effect on visitors lowers it.</li>
+        <li><b>Citations:</b> numbers are published sources. T numbers are tests of your gallery, listed at the end.</li>
+        <li><b>Source status:</b> Confirmed means the primary source supports the claim as worded. Corrected means a detail was wrong and is now fixed. Demoted means the source is weak, contested or could not be fully opened.</li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-num">01</div>
+    <h2><span class="bar"></span>The 60-Second Summary</h2>
+    <div class="ceo"><p style="margin-bottom:0;">The new pages work: each work now has a light page that needs no JavaScript or 3D <a class="cite" href="#test-5">[T5]</a> <a class="cite" href="#test-9">[T9]</a>. That matters, because museum visitors often arrive at a single object rather than the front door <a class="cite" href="#ref-1">[1]</a>. The weak spot is now the 3D gallery itself. Its rooms have no address, so Back can throw people out, reloading loses their place, and a work page cannot link to its own wall <a class="cite" href="#test-1">[T1]</a> <a class="cite" href="#test-2">[T2]</a>. What remains open is how much more to invest in the 3D: the designer would refine it, the engineer would stop adding to it, and we found no evidence that it brings people back. <strong>For you, the next step is to give every room and work an address inside the 3D gallery, then shrink the list&rsquo;s thumbnails.</strong></p></div>
+  </section>
+
+  <section class="section">
+    <div class="section-num">02</div>
+    <h2><span class="bar"></span>Five Key Findings, Ranked by Reliability</h2>
+
+    <div class="finding">
+      <div class="finding-head"><div class="finding-title">The 3D rooms have no address, so Back, reload and sharing all break</div><div class="finding-rank">1</div></div>
+      <div class="rel-row"><div class="rel medhigh">Reliability: Medium-high</div><div class="score"><b>8</b><span>/10</span></div></div>
+      <p>Inside a room the address never changes. Someone who arrives from the All works page, enters a room and opens a drawer is thrown out of the gallery when they press Back. Reloading sends them to the lobby <a class="cite" href="#test-1">[T1]</a>. A work page can only link to the lobby, never to the wall where the work hangs <a class="cite" href="#test-2">[T2]</a>. The behavior is certain; its cost to your visitors is not measured. In research on online shops, 37% did not let Back close an overlay, and the researchers saw broken Back buttons in general cause people to give up <a class="cite" href="#ref-2">[2]</a>.</p>
+      <div class="chips"><div class="chip-row"><span class="chip-label sup">Supported by</span><span class="who">All three new reviewers, and a separate retest on desktop and phone <a class="cite" href="#test-1">[T1]</a> <a class="cite" href="#test-2">[T2]</a></span></div><div class="chip-row"><span class="chip-label chal">Challenged by</span><span class="who">No one. The shop research may not carry over to a gallery</span></div><div class="chip-row"><span class="chip-label fix">Corrected</span><span class="who">The 37% covers overlays only. The abandonment remark is about Back problems in general.</span></div></div>
+    </div>
+    <div class="finding">
+      <div class="finding-head"><div class="finding-title">The All works page sends full-size images as thumbnails</div><div class="finding-rank">2</div></div>
+      <div class="rel-row"><div class="rel medhigh">Reliability: Medium-high</div><div class="score"><b>8</b><span>/10</span></div></div>
+      <p>On a desktop the page downloads about 3.8 MB and loads all 24 images before anyone scrolls. On a phone at 4G speed it is about 1.8 MB <a class="cite" href="#test-4">[T4]</a>. The typical inner page on a phone carries 354 KB of images, and the heaviest tenth carry more than 3,147 KB <a class="cite" href="#ref-3">[3]</a>. Smaller copies would cut the images to about 1.2 MB <a class="cite" href="#test-4">[T4]</a>. By contrast, a single work page is already lean at 391 KB <a class="cite" href="#test-5">[T5]</a>.</p>
+      <div class="chips"><div class="chip-row"><span class="chip-label sup">Supported by</span><span class="who">Engineer and daily user, with a separate retest <a class="cite" href="#test-4">[T4]</a>. Official web data <a class="cite" href="#ref-3">[3]</a></span></div><div class="chip-row"><span class="chip-label chal">Challenged by</span><span class="who">No one. &ldquo;Lazy loading&rdquo; is switched on, but it does not help on a desktop</span></div><div class="chip-row"><span class="chip-label fix">Corrected</span><span class="who">Two reviewers gave different phone figures. Both were right: the browser loads fewer images early on a known 4G connection.</span></div></div>
+    </div>
+    <div class="finding">
+      <div class="finding-head"><div class="finding-title">Museum websites are mostly visited once, and often entered at a single object</div><div class="finding-rank">3</div></div>
+      <div class="rel-row"><div class="rel medhigh">Reliability: Medium-high</div><div class="score"><b>7</b><span>/10</span></div></div>
+      <p>Object pages are the first stop for about 70% of visitors to the Met&rsquo;s online collection <a class="cite" href="#ref-1">[1]</a>. In Liverpool, over half of general visitors were there for the first time, and only 12&ndash;13% came more than once a year <a class="cite" href="#ref-4">[4]</a>. At Europeana, 3.8% of 240 respondents came daily <a class="cite" href="#ref-5">[5]</a>. This supports the work pages you just built. It also suggests that a daily habit is the wrong target. These are large institutions, not a 25-work personal site.</p>
+      <div class="chips"><div class="chip-row"><span class="chip-label sup">Supported by</span><span class="who">Daily user reviewer, arguing against their own wishes <a class="cite" href="#ref-1">[1]</a> <a class="cite" href="#ref-4">[4]</a> <a class="cite" href="#ref-5">[5]</a></span></div><div class="chip-row"><span class="chip-label chal">Challenged by</span><span class="who">The daily user still wants reasons to return. No study tested whether they work</span></div><div class="chip-row"><span class="chip-label fix">Corrected</span><span class="who">The Liverpool figures now come from the newer 2020 paper. The Europeana weekly figure (20%) does not include daily visitors.</span></div></div>
+    </div>
+    <div class="finding">
+      <div class="finding-head"><div class="finding-title">None of the 25 works has a description, and descriptions help people understand</div><div class="finding-rank">4</div></div>
+      <div class="rel-row"><div class="rel medium">Reliability: Medium</div><div class="score"><b>6</b><span>/10</span></div></div>
+      <p>Every description field is empty <a class="cite" href="#test-10">[T10]</a>. In the closest study to a web gallery, 60 students looked at contemporary paintings on a screen. Fuller labels made the paintings easier to understand, but did not significantly change viewing time or liking <a class="cite" href="#ref-6">[6]</a>. A review of 34 experiments points the same way on liking: 56% found no support for the idea that context raises it. Of the 11 that also measured understanding, six found a gain <a class="cite" href="#ref-7">[7]</a>.</p>
+      <div class="chips"><div class="chip-row"><span class="chip-label sup">Supported by</span><span class="who">Daily user reviewer. One close study and one systematic review <a class="cite" href="#ref-6">[6]</a> <a class="cite" href="#ref-7">[7]</a></span></div><div class="chip-row"><span class="chip-label chal">Challenged by</span><span class="who">The study&rsquo;s fuller labels were also longer, so the content may not be the only cause</span></div></div>
+    </div>
+    <div class="finding">
+      <div class="finding-head"><div class="finding-title">At rest, the art fills less of the screen than the doors beside it</div><div class="finding-rank">5</div></div>
+      <div class="rel-row"><div class="rel medium">Reliability: Medium</div><div class="score"><b>5</b><span>/10</span></div></div>
+      <p>On a laptop-size screen, Irises fills 6.7% of the view when you stand in front of it, while the two door photographs together fill 11.5%. Opening its details raises it to 22.3%, its plain page gives it 33.2%, and the zoom view 72.6% <a class="cite" href="#test-6">[T6]</a>. The measurements are solid. Whether visitors mind is a design opinion that nobody has tested here.</p>
+      <div class="chips"><div class="chip-row"><span class="chip-label sup">Supported by</span><span class="who">Designer, with a separate pixel count <a class="cite" href="#test-6">[T6]</a></span></div><div class="chip-row"><span class="chip-label chal">Challenged by</span><span class="who">A closer camera could weaken the sense of being in a room, as the designer admits</span></div><div class="chip-row"><span class="chip-label fix">Corrected</span><span class="who">The first figures mixed framed and unframed sizes. These all measure the image alone.</span></div></div>
+    </div>
+    <div class="contested">
+      <div class="tag">Contested signal &middot; monitor, do not assert &middot; reliability 3/10</div>
+      <h4>&ldquo;Showing the art larger will make people look longer&rdquo;</h4>
+      <p>The one on-screen test we found with paintings leaned this way: 13.4 seconds at near full-screen size against 7.4 seconds when smaller. The groups were small and the difference was not statistically significant <a class="cite" href="#ref-8">[8]</a>. Treat a closer camera as something to try, not a known improvement.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-num">03</div>
+    <h2><span class="bar"></span>Where the Reviewers Clash</h2>
+    <div class="clash-wrap"><table class="clash">
+      <thead><tr><th scope="col">The question</th><th scope="col">One side</th><th scope="col">The other side</th><th scope="col">Stronger evidence</th></tr></thead>
+      <tbody><tr><td><b>What should happen to the 3D hall?</b></td><td><b>Designer:</b> improve it. Move the camera closer and quiet the doors <a class="cite" href="#test-6">[T6]</a>.</td><td><b>Engineer:</b> stop adding to it. The plain pages will probably outlive it.</td><td>Leans to the engineer on new effects: the largest art experiment found no overall effect of 3D navigation on presence or intention to return <a class="cite" href="#ref-9">[9]</a>. The camera question is open.</td></tr><tr><td><b>Should the gallery aim for repeat visits?</b></td><td><b>Daily user:</b> yes. Offer &ldquo;Continue where you left off&rdquo; and a work of the day.</td><td><b>The daily user&rsquo;s own evidence:</b> frequent visits are rare, even for large museums <a class="cite" href="#ref-4">[4]</a> <a class="cite" href="#ref-5">[5]</a>.</td><td>The evidence against a daily goal. Remembering someone&rsquo;s place is still a courtesy worth having.</td></tr><tr><td><b>Is it slow to reach a work in 3D?</b></td><td><b>Daily user:</b> yes, five actions to reach Irises.</td><td><b>Verification:</b> two actions with the &ldquo;4&rdquo; key, or three with arrows <a class="cite" href="#test-3">[T3]</a>.</td><td>Verification. But the welcome screen never mentions number keys, and phones do not have them <a class="cite" href="#test-3">[T3]</a>.</td></tr><tr><td><b>Does the site need a sitemap?</b></td><td><b>Engineer:</b> probably not, at this size.</td><td><b>Verification:</b> Google&rsquo;s exemption leaves out sites with many images they want found <a class="cite" href="#ref-10">[10]</a>.</td><td>Verification. A sitemap is worth adding, though its effect on your traffic is unknown.</td></tr></tbody>
+    </table></div>
+    <p><b>Where all three new reviewers agree:</b> each put the same change in their top three: give every room and work an address inside the 3D gallery. They saw the same behavior in the same build, so this is one well-checked fact, not three separate proofs.</p>
+    <p><b>Where the earlier five lenses fit:</b> none found solid evidence that a browser 3D gallery teaches better than a flat page <a class="cite" href="#ref-11">[11]</a> <a class="cite" href="#ref-12">[12]</a>. Nothing in this review changes that.</p>
+    <p><b>Strongest and weakest case:</b> the engineer was strongest, because almost everything could be measured. The designer&rsquo;s measurements held up, but the remedies are partly taste. The daily user&rsquo;s wish for reasons to return had the least support.</p>
+    <p><b>What would settle it:</b> watching a handful of real visitors use the gallery from a link to a single work.</p>
+  </section>
+
+  <section class="section">
+    <div class="connection">
+      <div class="section-num">04 &middot; Interpretation</div>
+      <h2><span class="bar"></span>The Hidden Connection</h2>
+      <p>The three reviewers seemed to want different things. The daily user wanted Back to work and a place to return to. The engineer wanted dependable addresses. The designer wanted the pages and the rooms to feel like one gallery.</p>
+      <p>These are one problem. The pages have addresses but cannot lead into the rooms. The rooms hold the experience but have no addresses. Connecting the two answers all three requests.</p>
+      <p class="punch">It also makes the unanswered question from the earlier briefing testable: once a work has both a page and a place in 3D, you can send people to either one and compare. (This is our reading, not a tested result.)</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-num">05</div>
+    <h2><span class="bar"></span>Assumptions and Blind Spots</h2>
+    <div class="assume">
+      <h3>What this briefing assumes, and the missing lens</h3>
+      <p><b>About you and the scope:</b> we took &ldquo;the updated gallery&rdquo; to mean the current version with work pages and the All works list. Your role and goal were inferred from the project, and you have not confirmed them. If this is mainly a portfolio piece, the designer&rsquo;s list deserves more weight.</p>
+      <p><b>About the evidence:</b> the visitor studies cover large institutions, mostly between 2011 and 2019, and none looked at a 3D gallery. Behavior on Vercel was worked out from its documentation and was not tested. The nearest real case, Detroit&rsquo;s 3D exhibition, had navigation trouble of its own: only 47% of 127 respondents rated it 9 or 10 out of 10 <a class="cite" href="#ref-13">[13]</a>.</p>
+      <p><b>What could overturn it:</b> the missing lens is a visitor who uses a screen reader, a keyboard or an older phone. No reviewer tested those. If the 3D rooms shut some people out, that would come before everything here except the plain pages.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-num">06</div>
+    <h2><span class="bar"></span>What To Actually Do Differently</h2>
+    <p class="body-lg" style="color:var(--muted);">For a solo developer whose gallery now has a page for each work and a list of all of them. The moves are in suggested order. Three from the earlier briefing are still open: replacing the four 240-pixel images, counting what visitors do, and comparing 3D with flat pages.</p><div class="action-item"><div class="action-mark">01</div><div><span class="do">Give every room and work an address in the 3D gallery.</span><p>For example, <code>/?room=cross-cultural&amp;work=01-irises</code>. Update it as people move, and make reloading open the same spot. The browser&rsquo;s History API supports this, but the app must also respond when Back or Forward is pressed <a class="cite" href="#ref-14">[14]</a>. Back should close the zoom view, then the drawer, then leave the room. The door animation makes this the riskiest change, so test it carefully (finding 1).</p></div></div><div class="action-item"><div class="action-mark">02</div><div><span class="do">Link each work page to its place on the wall.</span><p>Turn &ldquo;Shown in Cross cultural&rdquo; into &ldquo;See it on the wall in Cross cultural&rdquo;. For <i>Time &ndash; (B)</i>, link both rooms. Make new links at least 24 by 24 pixels, or space them well apart <a class="cite" href="#ref-15">[15]</a>. This depends on move 01 (finding 1).</p></div></div><div class="action-item"><div class="action-mark">03</div><div><span class="do">Make small copies of the images for the All works page.</span><p>Copies about 480 pixels wide cut the images from about 3.8 MB to 1.2 MB <a class="cite" href="#test-4">[T4]</a>. Google&rsquo;s developer guide says desktop-size images can cost phones two to four times the data they need <a class="cite" href="#ref-16">[16]</a>. This is the safest quick win (finding 2).</p></div></div><div class="action-item"><div class="action-mark">04</div><div><span class="do">Make failures small and honest.</span><p>Load rooms separately, so one bad file does not stop all five. Add a link to All works for visitors without JavaScript <a class="cite" href="#test-9">[T9]</a>. Return a real &ldquo;not found&rdquo; page for unknown addresses, which now show the gallery instead <a class="cite" href="#test-11">[T11]</a>. Vercel only does this for addresses your rewrite rule does not catch, so the rule must be narrowed too <a class="cite" href="#ref-17">[17]</a>. Choose one form of each address, with or without the final slash <a class="cite" href="#ref-18">[18]</a>, and add a sitemap <a class="cite" href="#ref-10">[10]</a>. Then check it on a preview deployment.</p></div></div><div class="action-item"><div class="action-mark">05</div><div><span class="do">Write two or three sourced sentences for a few works.</span><p>Start with five, using only facts you can point to. Expect them to help people understand, not to make them stay longer (finding 4).</p></div></div><div class="action-item"><div class="action-mark">06</div><div><span class="do">Tidy the lobby and the list, and test the camera before moving it.</span><p>Keep one button that truly enters a room <a class="cite" href="#test-3">[T3]</a>. Let the five works in each row fill a wide screen <a class="cite" href="#test-7">[T7]</a>, and hide the wall label while the phone drawer is open <a class="cite" href="#test-8">[T8]</a>. Then show five people the current camera and a closer one before changing it (finding 5).</p></div></div>
+  </section>
+
+  <section class="section">
+    <div class="section-num">07</div>
+    <h2><span class="bar"></span>What&rsquo;s Safe to Assert</h2>
+<div class="oncam"><div class="oncam-col safe"><h4>&check; Safe to say</h4><ul><li>&ldquo;Every work has its own page, which needs no JavaScript or 3D&rdquo; <a class="cite" href="#test-9">[T9]</a>.</li><li>&ldquo;If the 3D code does not load, the lobby still works&rdquo; <a class="cite" href="#test-9">[T9]</a>.</li><li>&ldquo;Text on the gallery wall meets the 4.5:1 contrast minimum.&rdquo; True of the two colors measured <a class="cite" href="#test-12">[T12]</a> <a class="cite" href="#ref-19">[19]</a>.</li></ul></div><div class="oncam-col caveat"><h4>&#9888; Say with a caveat</h4><ul><li>&ldquo;A quick, shareable look at 25 works.&rdquo; Add: the pages can be shared, the 3D rooms cannot yet <a class="cite" href="#test-1">[T1]</a>.</li><li>&ldquo;Most online collection visitors start at an object page.&rdquo; Add: at the Met, by its own analytics <a class="cite" href="#ref-1">[1]</a>.</li><li>&ldquo;Pre-built pages are good for search.&rdquo; Google recommends them <a class="cite" href="#ref-20">[20]</a>, but yours have not been tested in search.</li><li>&ldquo;Museum visitors spend under 30 seconds on a work.&rdquo; Add: on average, in person, at one museum. We read only the abstract <a class="cite" href="#ref-21">[21]</a>.</li><li>&ldquo;Virtual gallery visits are linked to small well-being gains.&rdquo; Add: compared with reading about art, and not shown to be the cause <a class="cite" href="#ref-22">[22]</a>.</li></ul></div><div class="oncam-col avoid"><h4>&times; Don&rsquo;t assert</h4><ul><li>&ldquo;3D brings people back&rdquo; or &ldquo;a daily destination.&rdquo; We found no evidence for either.</li><li>&ldquo;Accessible&rdquo; or &ldquo;WCAG compliant.&rdquo; Two colors were measured. A full audit was not done.</li><li>&ldquo;Few people browse online collections.&rdquo; The V&amp;A found 4% &ldquo;just browsing&rdquo; <a class="cite" href="#ref-23">[23]</a> and Indianapolis 10% <a class="cite" href="#ref-24">[24]</a>, but they asked differently, and 40% of V&amp;A users came for personal interest.</li><li>&ldquo;Guided scrolling confuses visitors.&rdquo; Most people in one study were at least mildly disoriented by it, but on ordinary websites, with no participant count <a class="cite" href="#ref-25">[25]</a>. Yours is untested.</li><li>&ldquo;Lists of everything are proven to work better.&rdquo; The best-known case for them is a design argument, not a user test <a class="cite" href="#ref-26">[26]</a>.</li></ul></div></div>
+  </section>
+
+  <section class="section">
+    <div class="section-num">08</div>
+    <h2><span class="bar"></span>The Frontier Question</h2>
+    <div class="frontier">
+      <div class="q">When someone opens a link to a single work, do they go on to the 3D gallery at all, and if they do, do they see more art?</div>
+      <p>Everything here assumes the pages and the rooms help each other. If hardly anyone crosses from a page into the 3D, the pages are the real product and the hall is a showpiece. If many do, the 3D has a job no flat page can do. You cannot tell yet, because the rooms cannot be linked to and visits are not counted.</p>
+    </div>
+  </section>
+
+  <div class="refs">
+    <h3>Evidence base &middot; verification status</h3>
+    <ul>
+      <li id="ref-1"><span class="vstat ok">Confirmed</span> [1] Villaespesa, Tankha &amp; Shehu (2019). &ldquo;The Met&rsquo;s Object Page: Towards a New Synthesis of Scholarship and Storytelling.&rdquo; Museums and the Web 2019. The museum&rsquo;s own web analytics, for users of its online collection. <a href="https://mw19.mwconf.org/paper/the-mets-object-page-towards-a-new-synthesis-of-scholarship-and-storytelling/">mw19.mwconf.org</a></li>
+      <li id="ref-2"><span class="vstat part">Corrected</span> [2] Holst, C. (2020). &ldquo;4 Design Patterns That Violate &lsquo;Back&rsquo; Button UX Expectations.&rdquo; Baymard Institute. Industry research on shops. The 37% covers overlays and lightboxes only. <a href="https://baymard.com/blog/back-button-expectations">baymard.com</a></li>
+      <li id="ref-3"><span class="vstat ok">Confirmed</span> [3] Barret &amp; Indigo (2026). &ldquo;Page Weight.&rdquo; <i>2025 Web Almanac</i>, HTTP Archive. July 2025 crawl. Compare with inner pages only; home pages are much heavier. <a href="https://almanac.httparchive.org/en/2025/page-weight">almanac.httparchive.org</a></li>
+      <li id="ref-4"><span class="vstat part">Corrected</span> [4] Walsh, Hall, Clough &amp; Foster (2020). &ldquo;Characterising online museum users: a study of the National Museums Liverpool museum website.&rdquo; <i>Int. J. on Digital Libraries</i> 21(1), 75&ndash;87. Survey of 564, plus logs. Replaces the 2017 conference version first cited, which gave a lower share. <a href="https://doi.org/10.1007/s00799-018-0248-8">doi.org</a></li>
+      <li id="ref-5"><span class="vstat part">Corrected</span> [5] Clough, Hill, Paramita &amp; Goodale (2017). &ldquo;Europeana: What Users Search For and Why.&rdquo; TPDL 2017, 207&ndash;219. 240 respondents, English only, no phones. The 20% weekly figure excludes daily visitors. <a href="https://eprints.whiterose.ac.uk/id/eprint/120085/">eprints.whiterose.ac.uk</a></li>
+      <li id="ref-6"><span class="vstat ok">Confirmed</span> [6] Castellotti, D&rsquo;Agostino &amp; Del Viva (2024). &ldquo;Effectiveness of labels in digital art experience.&rdquo; <i>Frontiers in Psychology</i> 15, 1342667. 60 students. The descriptive labels were also longer, so content may not be the only cause. <i>Found and read by a reviewer during verification; not checked a second time.</i> <a href="https://www.frontiersin.org/articles/10.3389/fpsyg.2024.1342667/full">frontiersin.org</a></li>
+      <li id="ref-7"><span class="vstat ok">Confirmed</span> [7] Chmiel &amp; Schubert (2019). Systematic review of 34 experiments on context and appreciation in music and visual art. <i>Frontiers in Psychology</i> 10, 182. <i>Found and read by a reviewer during verification; not checked a second time.</i> <a href="https://www.frontiersin.org/articles/10.3389/fpsyg.2019.00182/full">frontiersin.org</a></li>
+      <li id="ref-8"><span class="vstat ok">Confirmed</span> [8] Estrada-Gonzalez, East, Garbutt &amp; Spehar (2020). &ldquo;Viewing Art in Different Contexts.&rdquo; <i>Frontiers in Psychology</i> 11, 569. Screen groups of 22 and 17 students. <i>Found and read by a reviewer during verification; not checked a second time.</i> <a href="https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2020.00569/full">frontiersin.org</a></li>
+      <li id="ref-9"><span class="vstat part">Corrected</span> [9] Sundar, Go, Kim &amp; Zhang (2015). &ldquo;Communicating Art, Virtually!&rdquo; <i>Int. J. Human&ndash;Computer Interaction</i> 31(6), 385&ndash;401. Lab experiment, N=126. <i>Carried over from the earlier briefing, where it was checked.</i> <a href="https://doi.org/10.1080/10447318.2015.1033912">doi.org</a></li>
+      <li id="ref-10"><span class="vstat part">Corrected</span> [10] Google Search Central (2026). Sitemaps overview. The exemption for small sites does not cover sites with many images they want shown in search. <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview">developers.google.com</a></li>
+      <li id="ref-11"><span class="vstat part">Corrected</span> [11] Sud&aacute;r &amp; Csap&oacute; (2024). &ldquo;Comparing desktop 3D virtual reality with web 2.0 interfaces.&rdquo; <i>Heliyon</i> 10(11), e31717. n=40. <i>Carried over from the earlier briefing, where it was checked.</i> <a href="https://doi.org/10.1016/j.heliyon.2024.e31717">doi.org</a></li>
+      <li id="ref-12"><span class="vstat part">Corrected</span> [12] Abubakar, Jahnkassim &amp; Mahmud (2016). &ldquo;Effects of Interactive Digital Media on Architectural Heritage Learning.&rdquo; <i>Jurnal Teknologi</i> 78(2-2), 41&ndash;48. About 90 visitors, not randomly assigned. <i>Carried over from the earlier briefing, where it was checked.</i> <a href="https://journals.utm.my/jurnalteknologi/article/view/6927">journals.utm.my</a></li>
+      <li id="ref-13"><span class="vstat part">Corrected</span> [13] Bowyer et al. (2021). &ldquo;Making Virtual Space: A 3D Exhibition Case Study from the Detroit Institute of Arts.&rdquo; <i>Exhibition</i>, Fall, 76&ndash;85. 127 self-selected survey responses. <i>Carried over from the earlier briefing, where it was checked.</i> <a href="https://www.aam-us.org/wp-content/uploads/2024/03/13_Exhibition_21FA_MakingVirtualSpace.pdf">aam-us.org</a></li>
+      <li id="ref-14"><span class="vstat part">Corrected</span> [14] MDN (2025). &ldquo;Working with the History API.&rdquo; Better page than the one first cited. Changing the address is not enough; the app must also respond to Back and Forward. <a href="https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API">developer.mozilla.org</a></li>
+      <li id="ref-15"><span class="vstat ok">Confirmed</span> [15] W3C (2024). WCAG 2.2, Success Criterion 2.5.8, Target Size (Minimum), Level AA. <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">w3.org</a></li>
+      <li id="ref-16"><span class="vstat ok">Confirmed</span> [16] Hempenius, K. (2018). &ldquo;Serve responsive images.&rdquo; web.dev. A rule of thumb; the page gives no data for it. <a href="https://web.dev/articles/serve-responsive-images">web.dev</a></li>
+      <li id="ref-17"><span class="vstat part">Corrected</span> [17] Vercel (2026). &ldquo;Custom 404 Pages.&rdquo; Address updated, and exceptions added: the file must be in the output folder, and is never used for addresses caught by a rewrite. <a href="https://vercel.com/docs/routing/custom-404-pages">vercel.com</a></li>
+      <li id="ref-18"><span class="vstat ok">Confirmed</span> [18] Vercel (2026). &ldquo;Static Configuration with vercel.json.&rdquo; <a href="https://vercel.com/docs/project-configuration/vercel-json">vercel.com</a></li>
+      <li id="ref-19"><span class="vstat ok">Confirmed</span> [19] W3C (2024). WCAG 2.2, Success Criterion 1.4.3, Contrast (Minimum), Level AA. <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">w3.org</a></li>
+      <li id="ref-20"><span class="vstat ok">Confirmed</span> [20] Google Search Central (2026). &ldquo;JavaScript SEO basics.&rdquo; Google also says it does render JavaScript. <a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics">developers.google.com</a></li>
+      <li id="ref-21"><span class="vstat weak">Demoted</span> [21] Smith, Smith &amp; Tinio (2017). &ldquo;Time spent viewing art and reading labels.&rdquo; <i>Psychology of Aesthetics, Creativity, and the Arts</i> 11(1), 77&ndash;85. Abstract only; sample size not seen. <a href="https://digitalcommons.montclair.edu/educ-fdns-facpubs/106">digitalcommons.montclair.edu</a></li>
+      <li id="ref-22"><span class="vstat ok">Confirmed</span> [22] Cotter et al. (2024). &ldquo;The well-being benefits of virtual art galleries.&rdquo; <i>Int. J. of Wellbeing</i> 14(2), 3603. N=890. Not causal, by the authors&rsquo; own account. <i>Carried over from the earlier briefing, where it was checked.</i> <a href="https://internationaljournalofwellbeing.org/index.php/ijow/article/view/3603">internationaljournalofwellbeing.org</a></li>
+      <li id="ref-23"><span class="vstat ok">Confirmed</span> [23] Craig, J. (2019). &ldquo;How are the V&amp;A&rsquo;s online collections used?&rdquo; V&amp;A Blog. 7,700 respondents across three sites; no sampling method given. <a href="https://www.vam.ac.uk/blog/digital/how-are-the-vas-online-collections-used">vam.ac.uk</a></li>
+      <li id="ref-24"><span class="vstat ok">Confirmed</span> [24] Filippini Fantoni, Stein &amp; Bowman (2012). &ldquo;Exploring the Relationship between Visitor Motivation and Engagement in Online Museum Audiences.&rdquo; Museums and the Web 2012. 4,074 respondents over one holiday period; covers the whole museum website. <a href="https://www.museumsandtheweb.com/mw2012/papers/exploring_the_relationship_between_visitor_mot">museumsandtheweb.com</a></li>
+      <li id="ref-25"><span class="vstat ok">Confirmed</span> [25] Paul, S. (2023). &ldquo;Scrolljacking 101.&rdquo; Nielsen Norman Group. Industry study of ordinary websites, with no participant count. <a href="https://www.nngroup.com/articles/scrolljacking-101/">nngroup.com</a></li>
+      <li id="ref-26"><span class="vstat ok">Confirmed</span> [26] Whitelaw, M. (2015). &ldquo;Generous Interfaces for Digital Cultural Collections.&rdquo; <i>Digital Humanities Quarterly</i> 9(1). A design argument; it presents no user evaluation of its own interfaces. <a href="https://dhq.digitalhumanities.org/vol/9/1/000205/000205.html">dhq.digitalhumanities.org</a></li>
+    </ul>
+    <h3 style="margin-top:2.5rem;">Tests of the gallery &middot; repeated by a second reviewer</h3>
+    <ul>
+      <li id="test-1"><span class="vstat ok">Confirmed</span> [T1] <b>Address, Back and reload.</b> Inside a room the address stays &ldquo;/&rdquo;. After arriving from the All works page, Back leaves the gallery even with the drawer or zoom view open. Reloading returns to the lobby. Nothing is stored. Desktop and phone.</li>
+      <li id="test-2"><span class="vstat ok">Confirmed</span> [T2] <b>From a work page into 3D.</b> &ldquo;Enter the 3D gallery&rdquo; opens the lobby facing Landscape, whichever work you came from. &ldquo;Shown in Cross cultural&rdquo; is plain text.</li>
+      <li id="test-3"><span class="vstat part">Corrected</span> [T3] <b>Steps.</b> &ldquo;Enter Gallery&rdquo; only dismisses the greeting. A zoomed view takes 3 actions, not 4. Irises in 3D takes 2 actions with the &ldquo;4&rdquo; key or 3 with arrows, not 5.</li>
+      <li id="test-4"><span class="vstat ok">Confirmed</span> [T4] <b>All works page weight.</b> 3,845 KB on desktop, with all 24 images loaded before scrolling. On a phone, 1,800 KB at 4G speed and 3,314 KB unthrottled. The most oversized image is 2400&times;1947, shown at 177&times;144. Copies 480px wide total about 1.2 MB at JPEG quality 70&ndash;75.</li>
+      <li id="test-5"><span class="vstat part">Corrected</span> [T5] <b>Other weights.</b> The Irises page is 391 KB, of which 380 KB is the artwork. The lobby is 1,649 KB. Entering Cross cultural adds 1,050 KB and Landscape 560 KB; one figure had been given for every room.</li>
+      <li id="test-6"><span class="vstat ok">Confirmed</span> [T6] <b>Art on screen at 1280&times;800, image only.</b> Irises: 6.7% in the room, 22.3% with the drawer open, 33.2% on its page, 72.6% in the zoom view. The two door photographs together: 11.5%. A 240px work: 2.4% in the room.</li>
+      <li id="test-7"><span class="vstat ok">Confirmed</span> [T7] <b>All works layout.</b> At 1920px wide, rows end at 948px and 51% of the width is empty. On the phone the page is 4,406px tall and each room ends with one work alone.</li>
+      <li id="test-8"><span class="vstat part">Corrected</span> [T8] <b>Phone drawer.</b> It cuts off long, three-line wall labels (3 of the 10 checked), not all labels. The drawer repeats the hidden details.</li>
+      <li id="test-9"><span class="vstat ok">Confirmed</span> [T9] <b>When things fail.</b> One missing room file stops the works loading in all five rooms. Without the 3D code, the lobby and its buttons still work. Without JavaScript the home page is blank, while the work pages and the list show everything.</li>
+      <li id="test-10"><span class="vstat ok">Confirmed</span> [T10] <b>Text.</b> The description is empty for all 25 works and all five rooms.</li>
+      <li id="test-11"><span class="vstat ok">Confirmed</span> [T11] <b>Unknown addresses.</b> /robots.txt, /sitemap.xml and invented addresses return the gallery page with a success code, locally.</li>
+      <li id="test-12"><span class="vstat ok">Confirmed</span> [T12] <b>Contrast and tests.</b> Main text on the wall color is 12.8:1 and fact labels 6.2:1. The tests use 18 fixed waits, and there is no automated test run on GitHub.</li>
+    </ul>
+  </div>
+
+  <div class="footer">Storm Research &middot; 26 sources checked, 27 December 2026 &middot; 15 confirmed, 10 corrected, 1 demoted, 0 removed &middot; Reliability = evidence quality, not author confidence</div>
+
+</div>
+</body>
+</html>

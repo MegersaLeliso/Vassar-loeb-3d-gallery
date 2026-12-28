@@ -385,7 +385,8 @@ function CameraRig(props: RigProps) {
         const plaque = index === labelled ? label?.current : null
         if (plaque) {
           const off = Math.abs(nearestTurn(index, current.look.value, count) - current.look.value)
-          plaque.style.transform = `translate(${middle}px, ${bottom + 14}px) translateX(-50%)`
+          // Under the work, or as low as it can hang and still be read whole.
+          plaque.style.transform = `translate(${middle}px, min(${bottom + 14}px, ${height - 4}px - 100%)) translateX(-50%)`
           // Fades in once the visitor has come to a stop in the room.
           const shown = intro.current === 'center' ? Math.min(1, (performance.now() - heldSince.current) / LABEL_MS) : 1
           plaque.style.opacity = String(

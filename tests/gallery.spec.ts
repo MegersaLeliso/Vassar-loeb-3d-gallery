@@ -173,6 +173,8 @@ test('no room asks for a museum record or shows a retired work', async ({ page }
     await page.getByRole('button', { name: 'Return to Rotunda' }).click()
     await expect(page.locator('.hud-title')).toHaveText(name)
     await expect(page.locator('.hud')).not.toContainText('needed')
+    // The room and the lobby are both on the page until the walk ends.
+    await expect(page.locator('.portal')).toHaveCount(0)
     await expect(webgl(page)).toBeAttached()
   }
 })
@@ -278,11 +280,11 @@ test('catalogue and booklet turn their spreads', async ({ page }) => {
   await openRoom(page, 3)
   await page.getByRole('button', { name: 'Catalogue', exact: true }).click()
   const catalogue = page.getByRole('dialog', { name: 'Cross cultural catalogue' })
-  await expect(catalogue.getByRole('status')).toHaveText('Work 1 of 5')
+  await expect(catalogue.getByRole('status')).toHaveText('Work 1 of 5: Irises')
   await expect(catalogue.getByRole('img', { name: /^Print of irises/ })).toBeVisible()
   await catalogue.getByRole('button', { name: 'Next page' }).click()
   await expect(catalogue.locator('.leaf')).toBeAttached()
-  await expect(catalogue.getByRole('status')).toHaveText('Work 2 of 5')
+  await expect(catalogue.getByRole('status')).toHaveText(/^Work 2 of 5: Rice Inflation Satire/)
   await expect(catalogue.locator('.leaf')).toHaveCount(0)
   await page.keyboard.press('Escape')
   await expect(page.getByRole('button', { name: 'Catalogue', exact: true })).toBeFocused()
@@ -291,7 +293,7 @@ test('catalogue and booklet turn their spreads', async ({ page }) => {
   await page.getByRole('button', { name: 'Open booklet' }).click()
   const booklet = page.getByRole('dialog', { name: /booklet/ })
   await page.keyboard.press('End')
-  await expect(booklet.getByRole('status')).toHaveText('Spread 5 of 5')
+  await expect(booklet.getByRole('status')).toHaveText('Spread 5 of 5: Records')
   await expect(booklet).toContainText('No conservation or archival notes are on file')
   // Escape closes one layer at a time.
   await page.keyboard.press('Escape')
@@ -323,7 +325,7 @@ test('reduced motion turns pages and bays at once', async ({ page }) => {
   await page.getByRole('button', { name: 'Catalogue', exact: true }).click()
   await page.getByRole('button', { name: 'Next page' }).click()
   await expect(page.locator('.leaf')).toHaveCount(0)
-  await expect(page.getByRole('dialog').getByRole('status')).toHaveText('Work 3 of 5')
+  await expect(page.getByRole('dialog').getByRole('status')).toContainText('Work 3 of 5')
 })
 
 test('a lost context falls back at once, then recovers', async ({ page }) => {
@@ -467,3 +469,161 @@ test('the lobby bar shows only the room and the way in, and the keys still reach
   await page.keyboard.press('ArrowLeft')
   await expect(page.getByRole('button', { name: 'Enter Scale & Space, room 5 of 5' })).toBeFocused()
 })
+
+test('See close-ups opens the booklet of the work in front in one step', async ({ page }) => {
+  await openRoom(page, 3)
+  const button = page.getByRole('button', { name: 'See close-ups' })
+  const booklet = page.getByRole('dialog', { name: /booklet/ })
+  await button.click()
+  await expect(booklet).toHaveAccessibleName(/Irises/)
+  await page.keyboard.press('Escape')
+  await expect(booklet).toHaveCount(0)
+  // Nothing else was opened on the way, so the visitor is back in the room.
+  await expect(drawer(page)).toHaveCount(0)
+  await expect(button).toBeFocused()
+
+  await page.getByRole('button', { name: 'Next', exact: true }).click()
+  await expect(roomStatus(page)).toContainText('work 2 of 5')
+  await button.click()
+  await expect(booklet).toHaveAccessibleName(/Rice Inflation/)
+  await page.goBack()
+  await expect(booklet).toHaveCount(0)
+  await expect(roomStatus(page)).toContainText('work 2 of 5')
+})
+
+test('the title of the open page is a heading in the booklet and the catalogue', async ({ page }) => {
+  await openRoom(page, 3)
+  await page.getByRole('button', { name: 'See close-ups' }).click()
+  const heading = page.getByRole('dialog').getByRole('heading', { level: 2 })
+  await expect(heading).toHaveText('The whole print')
+  await page.keyboard.press('End')
+  // One heading at rest: the leaf in the air is hidden from screen readers, and gone once it lands.
+  await expect(heading).toHaveText('Records')
+  await page.keyboard.press('Escape')
+  await page.getByRole('button', { name: 'Catalogue', exact: true }).click()
+  await expect(heading).toHaveText('Irises')
+})
+
+test("a repeat opens its original's booklet from the room", async ({ page }) => {
+  await openRoom(page, 4)
+  await page.keyboard.press('3')
+  await expect(roomStatus(page)).toContainText('Time – (B), work 3 of 5')
+  await page.getByRole('button', { name: 'See close-ups' }).click()
+  await expect(page.getByRole('dialog', { name: /booklet/ }).getByRole('status')).toHaveText(/^Spread 1 of 5: The whole/)
+})
+
+test('the buttons under the hall share one line', async ({ page, isMobile }) => {
+  await openRoom(page, 0)
+  for (const width of isMobile ? [320, 360, 412, 576] : [577, 600, 704, 705, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 })
+    const tops = await page.locator('.room-strip button').evaluateAll((all) => all.map((el) => el.getBoundingClientRect().top))
+    expect(tops, `at ${width}`).toHaveLength(4)
+    expect(new Set(tops).size, `at ${width}`).toBe(1)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+  }
+})
+
+test('the small picture says where the close-up sits, and only close-ups have one', async ({ page }) => {
+  await openRoom(page, 3)
+  await page.getByRole('button', { name: 'See close-ups' }).click()
+  const booklet = page.getByRole('dialog', { name: /booklet/ })
+  const small = booklet.getByRole('img', { name: /^The whole picture\. The close-up is/ })
+  await expect(booklet.getByRole('status')).toHaveText(/The whole print$/)
+  await expect(small).toHaveCount(0)
+  for (const place of ['lower left', 'lower right', 'lower right']) {
+    await page.keyboard.press('ArrowRight')
+    await expect(small).toHaveAccessibleName(`The whole picture. The close-up is at the ${place}.`)
+  }
+  await page.keyboard.press('ArrowRight')
+  await expect(booklet.getByRole('status')).toHaveText(/Records$/)
+  await expect(small).toHaveCount(0)
+})
+
+test('keys still turn the pages after a page long enough to scroll', async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 839 })
+  await openRoom(page, 3)
+  await page.keyboard.press('5')
+  await expect(roomStatus(page)).toContainText('Time – (B), work 5 of 5')
+  await page.getByRole('button', { name: 'See close-ups' }).click()
+  const booklet = page.getByRole('dialog', { name: /booklet/ })
+  const first = booklet.locator('.book > .page').first()
+  expect(await first.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true)
+  await first.focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(booklet.locator('.leaf')).toHaveCount(0)
+  await expect(booklet.getByRole('button', { name: 'Next page' })).toBeFocused()
+  await page.keyboard.press('ArrowRight')
+  await expect(booklet.getByRole('status')).toHaveText(/^Spread 3 of 5/)
+  await page.keyboard.press('Escape')
+  await expect(booklet).toHaveCount(0)
+})
+
+for (const [index, room] of ROOMS.entries()) {
+  test(`every close-up in ${room} is marked in its place on a page that fits`, async ({ page, isMobile }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await openRoom(page, index)
+    const sizes = isMobile ? [[320, 640], [375, 700], [812, 375]] : [[1280, 800], [1024, 640], [768, 480]]
+    const booklet = page.getByRole('dialog', { name: /booklet/ })
+    for (let work = 1; work <= 5; work++) {
+      await page.keyboard.press(String(work))
+      await expect(roomStatus(page)).toContainText(`work ${work} of 5`)
+      await page.getByRole('button', { name: 'See close-ups' }).click()
+      const status = booklet.getByRole('status')
+      const count = Number((await status.textContent())!.match(/of (\d)/)![1])
+      let marked = 0
+      for (let spread = 2; spread < count; spread++) {
+        await page.keyboard.press('ArrowRight')
+        await expect(status).toHaveText(new RegExp(`^Spread ${spread} of`))
+        const name = `${room}, work ${work}, ${await status.textContent()}`
+        // The first page and the last have no close-up. Every page between them has.
+        const found = await booklet.locator('.book > .page .locator svg').evaluate(async (svg: SVGSVGElement) => {
+          const href = svg.querySelector('image')!.getAttribute('href')!
+          const image = Object.assign(new Image(), { src: href })
+          await image.decode()
+          const box = svg.querySelector('.locator-box')!
+          const plate = document.querySelector('.book .plate')!
+          return {
+            box: ['x', 'y', 'width', 'height'].map((side) => box.getAttribute(side)).join(' '),
+            shown: plate.querySelector('svg')!.getAttribute('viewBox'),
+            samePicture: href === plate.querySelector('image')!.getAttribute('href'),
+            loaded: image.naturalWidth === svg.viewBox.baseVal.width && image.naturalHeight === svg.viewBox.baseVal.height,
+          }
+        })
+        expect(found, name).toEqual({ box: found.shown, shown: found.shown, samePicture: true, loaded: true })
+        for (const [width, height] of sizes) {
+          await page.setViewportSize({ width: width!, height: height! })
+          const over = await booklet
+            .locator('.book > .page')
+            .first()
+            .evaluate((el) => [el.scrollWidth - el.clientWidth, el.scrollHeight - el.clientHeight])
+          expect(Math.max(...over), `${name}, at ${width} by ${height}`).toBeLessThanOrEqual(1)
+        }
+        marked++
+      }
+      expect(marked).toBeGreaterThan(0)
+      await page.keyboard.press('Escape')
+      await expect(booklet).toHaveCount(0)
+    }
+  })
+}
+
+for (const [index, room] of ROOMS.entries()) {
+  test(`every work in ${room} has a booklet that opens and turns to its last page`, async ({ page }) => {
+    await openRoom(page, index)
+    for (let work = 1; work <= 5; work++) {
+      await page.keyboard.press(String(work))
+      await expect(roomStatus(page)).toContainText(`work ${work} of 5`)
+      await page.getByRole('button', { name: 'Provenance', exact: true }).click()
+      await page.getByRole('button', { name: 'Open booklet' }).click()
+      const booklet = page.getByRole('dialog', { name: /booklet/ })
+      await expect(booklet.getByRole('status')).toHaveText(/^Spread 1 of \d: ./)
+      await page.keyboard.press('End')
+      await expect(booklet.getByRole('status')).toHaveText(/^Spread (\d) of \1: Records$/)
+      await expect(booklet).toContainText('No conservation or archival notes are on file')
+      await page.keyboard.press('Escape')
+      await expect(booklet).toHaveCount(0)
+      await page.keyboard.press('Escape')
+      await expect(drawer(page)).toHaveCount(0)
+    }
+  })
+}

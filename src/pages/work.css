@@ -1,0 +1,121 @@
+/* The plain pages: one for each work, and one that lists them all. */
+@import '@fontsource/silkscreen/latin-400.css';
+@import '../base.css';
+
+a {
+  color: inherit;
+}
+
+.page-bar,
+.page-bar nav,
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+}
+
+.page-bar,
+.page-nav {
+  padding: 0.6rem var(--gutter-right) 0.6rem var(--gutter-left);
+}
+
+.page-bar a,
+.page-nav a {
+  padding: 0.7rem 0;
+}
+
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(16rem, 2fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+  padding: 1rem var(--gutter-right) 2rem var(--gutter-left);
+}
+
+/* Never larger than the file, so a small copy is not blown up. */
+.work-image {
+  justify-self: center;
+}
+
+.work-image img {
+  display: block;
+  max-width: 100%;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+}
+
+.work-text > * + * {
+  margin-top: 0.9rem;
+}
+
+/* Tall enough to tap. */
+.wall-link {
+  display: inline-block;
+  padding: 0.35rem 0;
+}
+
+.work-text h1 {
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.work-text h2 {
+  margin: 1.75rem 0 0;
+  font-size: 1.2rem;
+}
+
+.page-nav {
+  margin-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--wall-shade);
+}
+
+.works {
+  padding: 1rem var(--gutter-right) 3rem var(--gutter-left);
+}
+
+.works h1 {
+  --dots: 2rem;
+}
+
+.works h2 {
+  --dots: 1.5rem;
+  margin: 2.5rem 0 1rem;
+}
+
+.works ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr));
+  gap: 1.75rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.works li {
+  overflow-wrap: anywhere;
+}
+
+.works li a {
+  display: block;
+}
+
+/* Whole works at one height, standing on one line, whatever their shape. */
+.works img {
+  display: block;
+  width: 100%;
+  height: 10rem;
+  margin-bottom: 0.6rem;
+  object-fit: contain;
+  object-position: left bottom;
+}
+
+@media (max-width: 48rem) {
+  .work {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

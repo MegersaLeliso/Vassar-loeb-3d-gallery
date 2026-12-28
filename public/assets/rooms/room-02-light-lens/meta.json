@@ -31,6 +31,66 @@
       "sourceUrl": "https://www.vassar.edu/sites/default/files/2026-05/catala.jpeg",
       "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/photo-design-persuasion-critique-fantasy",
       "captionCredit": "Purchase, Advisory Council for Photography and James Kloppenburg, class of 1977",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole photomontage",
+          "notes": [
+            "A large head in profile covers the middle of a view over a village and fields. Biplane wings take the place of the shoulders."
+          ]
+        },
+        {
+          "title": "Head",
+          "notes": [
+            "Visible here: a face tilted upward, with a dark band across hair that streams back."
+          ],
+          "region": {
+            "x": 240,
+            "y": 90,
+            "width": 480,
+            "height": 320
+          }
+        },
+        {
+          "title": "Biplane",
+          "notes": [
+            "Visible here: two wings joined by upright struts and thin wires, with the plane’s tail behind."
+          ],
+          "region": {
+            "x": 320,
+            "y": 390,
+            "width": 560,
+            "height": 276
+          }
+        },
+        {
+          "title": "Village",
+          "notes": [
+            "Visible here: pale houses with sloping roofs at the left edge."
+          ],
+          "region": {
+            "x": 0,
+            "y": 170,
+            "width": 280,
+            "height": 180
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
       "todo": [
         "Look up in the museum record (not confirmed by the source page): dimensions."
       ]
@@ -56,6 +116,66 @@
       "sourceUrl": "https://www.vassar.edu/sites/default/files/styles/editor_l/public/2026-07/Ooops-1-Roe-Ethridge.jpg?itok=LGj8qeXb",
       "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/end-photography",
       "captionCredit": "Gift of John Tevis, class of 1991",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole photograph",
+          "notes": [
+            "A potted plant lies on its side. Its leaves spread to the left, over dark soil on a pale carpet."
+          ]
+        },
+        {
+          "title": "Flower",
+          "notes": [
+            "Visible here: a red flower with narrow, pointed petals, lying on the carpet."
+          ],
+          "region": {
+            "x": 0,
+            "y": 1060,
+            "width": 760,
+            "height": 560
+          }
+        },
+        {
+          "title": "Pot",
+          "notes": [
+            "Visible here: a clay pot on its side, still partly full of soil, with its saucer behind it."
+          ],
+          "region": {
+            "x": 1260,
+            "y": 360,
+            "width": 660,
+            "height": 620
+          }
+        },
+        {
+          "title": "Wall",
+          "notes": [
+            "Visible here: the corner of a wall, with small flowers on the wallpaper and a white baseboard."
+          ],
+          "region": {
+            "x": 1500,
+            "y": 0,
+            "width": 900,
+            "height": 1500
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
       "todo": [
         "Look up in the museum record (not confirmed by the source page): dimensions."
       ]
@@ -81,6 +201,66 @@
       "sourceUrl": "https://www.vassar.edu/sites/default/files/2026-04/katz-pegasus.jpg",
       "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/atelier-17-myths-motion",
       "captionCredit": "Arthur Jones Collection",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole print",
+          "notes": [
+            "A winged horse curls in on itself near the middle. Dark curving bands and straight beams cross around it."
+          ]
+        },
+        {
+          "title": "Head",
+          "notes": [
+            "Visible here: the horse’s head turned back beneath its body, with bent legs and a hoof below."
+          ],
+          "region": {
+            "x": 320,
+            "y": 440,
+            "width": 360,
+            "height": 303
+          }
+        },
+        {
+          "title": "Wing",
+          "notes": [
+            "Visible here: a pale wing with short feathers along its upper edge and long, narrow ones below. A thin spiral line crosses it."
+          ],
+          "region": {
+            "x": 590,
+            "y": 100,
+            "width": 270,
+            "height": 330
+          }
+        },
+        {
+          "title": "Bursts",
+          "notes": [
+            "Visible here: spiky bursts of light between dark bands and beams."
+          ],
+          "region": {
+            "x": 290,
+            "y": 0,
+            "width": 320,
+            "height": 150
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
       "todo": [
         "Look up in the museum record (not confirmed by the source page): dimensions, accession number."
       ]
@@ -106,6 +286,55 @@
       "sourceUrl": "https://www.vassar.edu/sites/default/files/styles/editor_s_scale_240px/public/2022-06/Athena-Tacha-exhibit.jpg?itok=jMYbef_Z",
       "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/grid-ways-seeing-print",
       "captionCredit": "Purchase, Louise Woodruff Johnston, class of 1922, Fund",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole grid",
+          "notes": [
+            "Forty close-up photographs of ears are set in five rows of eight. All of them face the same way.",
+            "This is a small copy, so the close-ups look soft."
+          ]
+        },
+        {
+          "title": "Top row",
+          "notes": [
+            "Visible here: eight ears of different shapes, each in its own photograph."
+          ],
+          "region": {
+            "x": 0,
+            "y": 0,
+            "width": 240,
+            "height": 45
+          }
+        },
+        {
+          "title": "Color",
+          "notes": [
+            "Visible here: photographs whose color shifts from purple to yellow to brown."
+          ],
+          "region": {
+            "x": 60,
+            "y": 90,
+            "width": 120,
+            "height": 90
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
       "todo": [
         "Get a larger original: this copy is 240x224.",
         "Look up in the museum record (not confirmed by the source page): dimensions."
@@ -132,6 +361,66 @@
       "sourceUrl": "https://www.vassar.edu/sites/default/files/2024-03/2022_42_12.jpg",
       "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/photography-data-augmentation-extraction-objectification",
       "captionCredit": "Anonymous gift in memory of Kenji Nakahashi",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole photograph",
+          "notes": [
+            "An open hand fits among pale wooden blocks. One ruler runs down over the palm, and another crosses the fingers."
+          ]
+        },
+        {
+          "title": "Fingertips",
+          "notes": [
+            "Four blocks end just above the four fingertips. Thin lines at the same heights cross the longer blocks at left."
+          ],
+          "region": {
+            "x": 75,
+            "y": 150,
+            "width": 535,
+            "height": 310
+          }
+        },
+        {
+          "title": "Thumb",
+          "notes": [
+            "The thumb appears twice: once stretched to the left, and once upright and fainter."
+          ],
+          "region": {
+            "x": 110,
+            "y": 390,
+            "width": 300,
+            "height": 330
+          }
+        },
+        {
+          "title": "Ruler",
+          "notes": [
+            "Visible here: a ruler with inches on one side and centimeters on the other, and the words “Made in Japan.”"
+          ],
+          "region": {
+            "x": 20,
+            "y": 130,
+            "width": 200,
+            "height": 260
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
       "todo": [
         "Look up in the museum record (not confirmed by the source page): dimensions."
       ]

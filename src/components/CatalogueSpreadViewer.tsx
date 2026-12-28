@@ -1,10 +1,11 @@
-import { useState, type KeyboardEvent, type ReactNode } from 'react'
+import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { ModalDialog } from './ModalDialog.tsx'
 
 export interface Spread {
   key: string
-  /** Read out and shown between the page buttons. */
+  /** Shown between the page buttons, and read out with the title when the page turns. */
   status: string
+  title: string
   first: ReactNode
   second: ReactNode
   /** The second page holds only an image, which is centered. */
@@ -25,10 +26,13 @@ export function CatalogueSpreadViewer({ label, closeLabel, spreads, start = 0, r
   const [at, setAt] = useState(start)
   /** The spread being turned away from, while a leaf is in the air. */
   const [from, setFrom] = useState<number>()
+  const next = useRef<HTMLButtonElement>(null)
   const last = spreads.length - 1
 
   const go = (to: number) => {
     if (to < 0 || to > last || to === at) return
+    // Browsers focus a page that scrolls, and drop that focus, keys and all, if the new page is too short to.
+    if (document.activeElement?.matches('.page')) next.current!.focus()
     // Turning again mid-flip settles the leaf in the air first.
     setFrom(reducedMotion ? undefined : at)
     setAt(to)
@@ -71,8 +75,11 @@ export function CatalogueSpreadViewer({ label, closeLabel, spreads, start = 0, r
         <button type="button" className="quiet" aria-disabled={at === 0} onClick={() => go(at - 1)}>
           Previous page
         </button>
-        <p role="status">{spreads[at]!.status}</p>
-        <button type="button" className="quiet" aria-disabled={at === last} onClick={() => go(at + 1)}>
+        <p role="status">
+          {spreads[at]!.status}
+          <span className="visually-hidden">: {spreads[at]!.title}</span>
+        </p>
+        <button ref={next} type="button" className="quiet" aria-disabled={at === last} onClick={() => go(at + 1)}>
           Next page
         </button>
         <button type="button" className="quiet" onClick={onClose}>

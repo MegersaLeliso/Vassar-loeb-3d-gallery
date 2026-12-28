@@ -32,6 +32,78 @@
       "sourceUrl": "https://www.vassar.edu/sites/default/files/2022-01/Fig-14-Klett-Snow-Tunnel.jpg",
       "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/cryosphere",
       "captionCredit": "Museum purchase",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole photograph",
+          "notes": [
+            "The camera looks out from under a ceiling of ice. The bright opening sits near the middle, with broken snow below it."
+          ]
+        },
+        {
+          "title": "Ceiling",
+          "notes": [
+            "Visible here: ripples in the ice, with thin bright edges where they catch the light."
+          ],
+          "region": {
+            "x": 100,
+            "y": 60,
+            "width": 1000,
+            "height": 300
+          }
+        },
+        {
+          "title": "Person and dog",
+          "notes": [
+            "Visible here: a person standing at left, a dark dog, and a lone evergreen on the slope."
+          ],
+          "region": {
+            "x": 470,
+            "y": 370,
+            "width": 330,
+            "height": 220
+          }
+        },
+        {
+          "title": "Handwriting, left",
+          "notes": [
+            "White handwriting runs along the bottom edge. It begins “Looking north,” which the title recorded here does not."
+          ],
+          "region": {
+            "x": 50,
+            "y": 840,
+            "width": 420,
+            "height": 116
+          }
+        },
+        {
+          "title": "Handwriting, right",
+          "notes": [
+            "The handwriting ends with the word Idaho and the date 8/9/81."
+          ],
+          "region": {
+            "x": 790,
+            "y": 840,
+            "width": 410,
+            "height": 116
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
       "todo": [
         "Confirm the title. The exhibition page says “Looking through the Snow Tunnel…”, but the handwriting on the print and search results for the museum’s online collection say “Looking North Through Snow Tunnel…” (https://emuseum.vassar.edu/objects/5951/looking-north-through-snow-tunnel-above-goat-lake-sawtooth)."
       ]
@@ -57,6 +129,78 @@
       "sourceUrl": "https://www.vassar.edu/sites/default/files/2026-01/1864_1_18.jpg",
       "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/splitting-horizon-frederic-church-between-border-and-bridge",
       "captionCredit": "Gift of Matthew Vassar",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole painting",
+          "notes": [
+            "Dark trees fill the right side. Water, a pale mountain and a yellow sky open up at left."
+          ]
+        },
+        {
+          "title": "Mountain and palms",
+          "notes": [
+            "Visible here: a pale pink mountain, with small palms standing along the ridge in front of it."
+          ],
+          "region": {
+            "x": 100,
+            "y": 270,
+            "width": 300,
+            "height": 140
+          }
+        },
+        {
+          "title": "Sailboat",
+          "notes": [
+            "Visible here: a small boat with a pale sail, and its reflection in the water."
+          ],
+          "region": {
+            "x": 60,
+            "y": 370,
+            "width": 150,
+            "height": 100
+          }
+        },
+        {
+          "title": "Animals",
+          "notes": [
+            "Visible here: two animals at the water’s edge, one dark and one paler."
+          ],
+          "region": {
+            "x": 200,
+            "y": 430,
+            "width": 180,
+            "height": 94
+          }
+        },
+        {
+          "title": "Hanging vines",
+          "notes": [
+            "Visible here: a bare forked branch, long vines hanging from it, and a palm at right."
+          ],
+          "region": {
+            "x": 370,
+            "y": 140,
+            "width": 240,
+            "height": 310
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
       "todo": [
         "Look up in the museum record (not confirmed by the source page): dimensions."
       ]
@@ -82,6 +226,66 @@
       "sourceUrl": "https://www.vassar.edu/sites/default/files/2026-07/View-of-Poughkeepsie-Thomas-Weeks-Barrett-Jr.jpg",
       "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/common-ground-art-and-infrastructure-poughkeepsie",
       "captionCredit": "Purchase, Dexter M. Ferry Collection Fund",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole drawing",
+          "notes": [
+            "Buildings, bridges and machinery fill a long, narrow frame drawn in black. Red chimneys stand across its whole width."
+          ]
+        },
+        {
+          "title": "Gear wheel",
+          "notes": [
+            "Visible here: a large toothed wheel, with thin red posts in front of it."
+          ],
+          "region": {
+            "x": 240,
+            "y": 330,
+            "width": 400,
+            "height": 270
+          }
+        },
+        {
+          "title": "Suspension bridge",
+          "notes": [
+            "Visible here: a bridge tower with crossed braces, and cables curving down on both sides."
+          ],
+          "region": {
+            "x": 1680,
+            "y": 60,
+            "width": 680,
+            "height": 620
+          }
+        },
+        {
+          "title": "Margin",
+          "notes": [
+            "Marks in the lower right margin include the number 15."
+          ],
+          "region": {
+            "x": 2100,
+            "y": 650,
+            "width": 300,
+            "height": 89
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
       "todo": [
         "Look up in the museum record (not confirmed by the source page): dimensions."
       ]
@@ -107,6 +311,67 @@
       "sourceUrl": "https://www.vassar.edu/sites/default/files/styles/editor_s_scale_240px/public/2022-01/Kenna-Chapel-Cross-Power-Station.jpg?itok=X1ruYtWM",
       "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/urban-sublime",
       "captionCredit": "Anonymous gift",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole photograph",
+          "notes": [
+            "Four cooling towers stand in a row, and each looks larger than the one to its left.",
+            "This is a small copy, so the close-ups look soft."
+          ]
+        },
+        {
+          "title": "Towers",
+          "notes": [
+            "Visible here: the four towers, each dark on its left side and pale on its right."
+          ],
+          "region": {
+            "x": 18,
+            "y": 60,
+            "width": 135,
+            "height": 102
+          }
+        },
+        {
+          "title": "Steam",
+          "notes": [
+            "Visible here: pale steam that widens as it spreads to the right."
+          ],
+          "region": {
+            "x": 110,
+            "y": 8,
+            "width": 130,
+            "height": 110
+          }
+        },
+        {
+          "title": "Buildings",
+          "notes": [
+            "Visible here: a low line of pale buildings, with thin dark chimneys behind."
+          ],
+          "region": {
+            "x": 145,
+            "y": 108,
+            "width": 95,
+            "height": 54
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
       "todo": [
         "Get a larger original: this copy is 240x162.",
         "Look up in the museum record (not confirmed by the source page): dimensions."
@@ -128,12 +393,84 @@
       "accessionNumber": "2023.17",
       "exhibition": "Great Green Hope for the Urban Blues: Art and Myths of the Hudson Valley",
       "description": "",
-      "altText": "Loosely brushed painting of a waterfall dropping between bright pink cliffs into winding pools where small figures bathe. Dark green trees frame the scene, and two people in the foreground hold up phones.",
+      "altText": "Loosely brushed painting of a waterfall dropping between bright pink cliffs into winding pools where small figures bathe. Dark green trees frame the scene, and two people in the foreground each raise a hand that holds a small object.",
       "altTextStatus": "reviewed",
       "sourceUrl": "https://www.vassar.edu/sites/default/files/2024-10/2023-17_01-resized.jpg",
       "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/great-green-hope-urban-blues",
       "captionCredit": "Purchase, gift of Mrs. Frederick Ferris Thompson, by exchange",
       "captionCopyright": "© Lisa Sanditz",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole painting",
+          "notes": [
+            "A waterfall drops at the center, and the water winds down through pools toward the front."
+          ]
+        },
+        {
+          "title": "Waterfall",
+          "notes": [
+            "Visible here: blue and white strokes of falling water between red and bright pink cliffs."
+          ],
+          "region": {
+            "x": 210,
+            "y": 180,
+            "width": 350,
+            "height": 420
+          }
+        },
+        {
+          "title": "Bathers",
+          "notes": [
+            "Visible here: small figures in and beside a pool, painted with a few quick strokes."
+          ],
+          "region": {
+            "x": 340,
+            "y": 680,
+            "width": 400,
+            "height": 180
+          }
+        },
+        {
+          "title": "Two people",
+          "notes": [
+            "Visible here: two people in the foreground, each raising a hand that holds a small object."
+          ],
+          "region": {
+            "x": 540,
+            "y": 860,
+            "width": 290,
+            "height": 290
+          }
+        },
+        {
+          "title": "Steps",
+          "notes": [
+            "Visible here: pale pink steps running down between dark green trees."
+          ],
+          "region": {
+            "x": 640,
+            "y": 190,
+            "width": 260,
+            "height": 480
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
       "todo": []
     }
   ]

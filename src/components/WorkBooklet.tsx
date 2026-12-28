@@ -2,6 +2,7 @@ import { FIELD_LABELS, getFact } from '../data/inspection.ts'
 import type { CatalogueSpread, RoomItem } from '../data/roomSchema.ts'
 import { CatalogueSpreadViewer, type Spread } from './CatalogueSpreadViewer.tsx'
 import { FactList } from './FactList.tsx'
+import { Locator } from './Locator.tsx'
 
 interface Props {
   title: string
@@ -29,16 +30,20 @@ export function WorkBooklet({ title, image, item, spreads, reducedMotion, onClos
   const pages = spreads.map((spread, index): Spread => ({
     key: String(index),
     status: `Spread ${index + 1} of ${spreads.length}`,
+    title: spread.title,
     plate: true,
     first: (
       <>
-        <p className="page-title">{spread.title}</p>
-        {spread.notes.map((note) => (
-          <p key={note}>{note}</p>
-        ))}
+        <div className="page-notes">
+          <h2 className="page-title">{spread.title}</h2>
+          {spread.notes.map((note) => (
+            <p key={note}>{note}</p>
+          ))}
+        </div>
         {spread.fields && (
           <FactList facts={spread.fields.map((field) => [FIELD_LABELS[field], getFact(item, field), !item[field]])} />
         )}
+        {spread.region && <Locator image={image} item={item} region={spread.region} />}
       </>
     ),
     second: <Plate image={image} item={item} spread={spread} label={`${title}: ${spread.title}`} />,

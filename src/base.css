@@ -1,0 +1,95 @@
+/* Shared by the gallery and the plain pages of its works. */
+
+/* Arial at the width of Silkscreen, so little moves when the font arrives. */
+@font-face {
+  font-family: 'Silkscreen fallback';
+  src: local('Arial');
+  size-adjust: 145%;
+}
+
+/* White walls and one green-black ink, so only the artworks carry color. */
+:root {
+  --ink: #12312d;
+  --wall: #f3f5f4;
+  --wall-shade: #d5dbd9;
+  --glass: #d3e4dc;
+  --brass: #e8c25a;
+  font-family: Optima, Candara, 'Gill Sans', 'Noto Sans', sans-serif;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --gutter-left: max(var(--gutter), env(safe-area-inset-left));
+  --gutter-right: max(var(--gutter), env(safe-area-inset-right));
+  color: var(--ink);
+  background: var(--wall);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*
+ * The gallery's own voice: its name, its rooms and the way in. Everything about the works stays in the text face.
+ * Silkscreen is drawn on a grid of 8 pixels, so it is only ever set at 1, 1.5 or 2rem, where each dot is whole.
+ */
+.pixel {
+  --dots: 1rem;
+  font-family: Silkscreen, 'Silkscreen fallback', ui-monospace, monospace;
+  font-size: var(--dots);
+  font-weight: 400;
+  font-synthesis: none;
+  /* A set height, whichever font is showing. */
+  line-height: calc(var(--dots) * 1.25);
+  letter-spacing: 0;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+.facts {
+  margin-bottom: 0;
+}
+
+.facts > div {
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--wall-shade);
+}
+
+.facts dt {
+  color: #47605b;
+  font-size: 0.9rem;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.facts dd[data-missing] {
+  color: #47605b;
+  font-style: italic;
+}

@@ -1,3 +1,4 @@
+import { getRoomSlug } from './address.ts'
 import { parseRoomMeta, type RoomItem, type RoomMeta } from './roomSchema.ts'
 
 export const ROOM_IDS = [
@@ -84,9 +85,20 @@ export function getOriginal(item: RoomItem, rooms: Partial<Record<RoomId, RoomMe
   return rooms[getReusedRoom(item)!]?.items.find((other) => other.file === file)
 }
 
+/** Path of a work's image, relative to public/. A repeat uses the original file. */
+export const getWorkImagePath = (roomId: RoomId, item: RoomItem) => `assets/rooms/${item.reuseOf ?? `${roomId}/${item.file}`}`
+
 /** A work's image. A repeat loads the original file, so the browser fetches and caches it once. */
-export const getWorkImageUrl = (roomId: RoomId, item: RoomItem) =>
-  item.reuseOf ? getAssetUrl(`assets/rooms/${item.reuseOf}`) : getRoomAssetUrl(roomId, item.file)
+export const getWorkImageUrl = (roomId: RoomId, item: RoomItem) => getAssetUrl(getWorkImagePath(roomId, item))
+
+/** Path of the page that lists every work. */
+export const WORKS_PATH = 'works/'
+
+/**
+ * Path of a work's plain page. It is made from ids, not titles, so correcting a fact never breaks a link.
+ * A repeat has no page of its own: ask for its original's.
+ */
+export const getWorkPagePath = (roomId: RoomId, item: RoomItem) => `${WORKS_PATH}${getRoomSlug(roomId)}/${item.id}/`
 
 /** The confirmed room title, or the door's working name until one is confirmed. */
 export function getRoomLabel(roomId: RoomId, room?: RoomMeta): string {

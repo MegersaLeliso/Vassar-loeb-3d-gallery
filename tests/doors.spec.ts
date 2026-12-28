@@ -283,7 +283,10 @@ test('the room bar keeps its four buttons on one line on a phone', async ({ page
   await openRoom(page, 0)
   for (const width of [360, 375, 412]) {
     await page.setViewportSize({ width, height: 800 })
-    const tops = await page.locator('.room .site-bar > .quiet').evaluateAll((all) => all.map((el) => el.getBoundingClientRect().top))
+    // Menu is there too, but only shows in short windows. See zoom.spec.ts.
+    const buttons = page.locator('.room .site-bar > .quiet:visible')
+    await expect(buttons).toHaveCount(4)
+    const tops = await buttons.evaluateAll((all) => all.map((el) => el.getBoundingClientRect().top))
     expect(new Set(tops).size, `${width} px`).toBe(1)
   }
 })

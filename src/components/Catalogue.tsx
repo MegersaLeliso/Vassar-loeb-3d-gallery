@@ -20,9 +20,10 @@ export function Catalogue({ roomId, title, note, items, describe, start, reduced
   const contents: Spread = {
     key: 'contents',
     status: 'Contents',
+    title,
     first: (
       <>
-        <p className="page-title">{title}</p>
+        <h2 className="page-title">{title}</h2>
         {note && <p>{note}</p>}
       </>
     ),
@@ -39,10 +40,11 @@ export function Catalogue({ roomId, title, note, items, describe, start, reduced
     return {
       key: item.id,
       status: `Work ${index + 1} of ${items.length}`,
+      title: work.title,
       plate: true,
       first: (
         <>
-          <p className="page-title">{work.title}</p>
+          <h2 className="page-title">{work.title}</h2>
           <p>{work.details}</p>
           {item.medium && <p>{item.medium}</p>}
           {item.dimensions && <p>{item.dimensions}</p>}

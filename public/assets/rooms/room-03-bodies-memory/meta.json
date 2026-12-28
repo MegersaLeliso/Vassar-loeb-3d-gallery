@@ -32,6 +32,78 @@
       "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/threads-transformation-dine-weaving-across-genders",
       "captionCredit": "Collection of the Frances Lehman Loeb Art Center, Vassar College, Purchase, gift of Mrs. Frederick Ferris Thompson, by exchange",
       "captionCopyright": "© Ephraim Anderson",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole weaving",
+          "notes": [
+            "A pale figure stands on a dark ground with arms stretched to both sides. Wide bands of color cross at right."
+          ]
+        },
+        {
+          "title": "Face",
+          "notes": [
+            "Visible here: a blue face with two dark marks for eyes, and hair in pink and orange."
+          ],
+          "region": {
+            "x": 290,
+            "y": 310,
+            "width": 220,
+            "height": 170
+          }
+        },
+        {
+          "title": "Reaching hand",
+          "notes": [
+            "Visible here: a hand at the edge of a cream shape, with red, pink and orange inside it."
+          ],
+          "region": {
+            "x": 480,
+            "y": 480,
+            "width": 230,
+            "height": 210
+          }
+        },
+        {
+          "title": "Bands",
+          "notes": [
+            "Visible here: blue, cream and yellow bands with stepped edges, crossing on black."
+          ],
+          "region": {
+            "x": 400,
+            "y": 480,
+            "width": 440,
+            "height": 580
+          }
+        },
+        {
+          "title": "Tassel",
+          "notes": [
+            "Visible here: a twisted dark tassel at the upper left corner."
+          ],
+          "region": {
+            "x": 20,
+            "y": 0,
+            "width": 160,
+            "height": 170
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
       "todo": [
         "Look up in the museum record (not confirmed by the source page): dimensions."
       ]
@@ -57,6 +129,66 @@
       "sourceUrl": "https://www.vassar.edu/sites/default/files/2023-08/2019_24_4_resized.jpg",
       "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/interwoven-histories-prints-gees-bend-quilting-collective",
       "captionCredit": "Purchase, Betsy Mudge Wilson, class of 1956, Memorial Fund in honor of the 50th anniversary of the Africana Studies Program",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole print",
+          "notes": [
+            "Uneven strips and wedges fit together inside a wide maroon border. Its four corners are teal."
+          ]
+        },
+        {
+          "title": "Top row",
+          "notes": [
+            "Visible here: tall strips that widen or narrow from top to bottom, in cream, brown, navy, pale blue, gray and red."
+          ],
+          "region": {
+            "x": 60,
+            "y": 95,
+            "width": 650,
+            "height": 290
+          }
+        },
+        {
+          "title": "Left block",
+          "notes": [
+            "Visible here: a cream strip bent around bands of gray and purple, with two thin red wedges."
+          ],
+          "region": {
+            "x": 95,
+            "y": 585,
+            "width": 230,
+            "height": 290
+          }
+        },
+        {
+          "title": "Right side",
+          "notes": [
+            "Visible here: tall brown strips on either side of cream and gold wedges."
+          ],
+          "region": {
+            "x": 495,
+            "y": 640,
+            "width": 210,
+            "height": 335
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
       "todo": [
         "Look up in the museum record (not confirmed by the source page): dimensions."
       ]
@@ -83,6 +215,66 @@
       "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/maria-rose-b-simpson-and-pueblo-pottery",
       "captionCredit": "Purchase, Suzette Morton Davidson, class of 1934, Fund",
       "captionCopyright": "© Rose B. Simpson",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole diptych",
+          "notes": [
+            "Two prints show the two sides of the same kind of car. The patterns on each side are different."
+          ]
+        },
+        {
+          "title": "Upper print",
+          "notes": [
+            "Visible here: diamonds and fan shapes along the side, between dark bands."
+          ],
+          "region": {
+            "x": 70,
+            "y": 85,
+            "width": 810,
+            "height": 245
+          }
+        },
+        {
+          "title": "Lower print",
+          "notes": [
+            "Visible here: long pointed shapes and upright bars, under thin horizontal stripes."
+          ],
+          "region": {
+            "x": 60,
+            "y": 480,
+            "width": 820,
+            "height": 250
+          }
+        },
+        {
+          "title": "Diamond",
+          "notes": [
+            "Visible here: one diamond set inside another, beside a fan of upright bars."
+          ],
+          "region": {
+            "x": 250,
+            "y": 155,
+            "width": 210,
+            "height": 85
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
       "todo": [
         "Confirm this is the intended work: the file name says vessel, but the image is a two-part lithograph of a car.",
         "Look up in the museum record (not confirmed by the source page): dimensions."
@@ -109,6 +301,67 @@
       "sourceUrl": "https://www.vassar.edu/sites/default/files/styles/editor_l_scale_480px/public/2023-02/1997_7_164.jpg?itok=IirronjX",
       "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/between-lines-innovation-and-expression-womens-sewing-samplers",
       "captionCredit": "Transfer from Vassar College Libraries, Special Collections, Martha Clawson Reed Collection",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole sampler",
+          "notes": [
+            "A verse sits at the center, with a red house below it. Flowers, birds and initials surround them, inside a flowered border.",
+            "This is a small copy, so the close-ups look soft."
+          ]
+        },
+        {
+          "title": "Verse",
+          "notes": [
+            "Visible here: eight stitched lines, then the name Eliza Fisher and a date in September 1824."
+          ],
+          "region": {
+            "x": 125,
+            "y": 165,
+            "width": 205,
+            "height": 170
+          }
+        },
+        {
+          "title": "Birds",
+          "notes": [
+            "Visible here: two dark blue birds facing each other below a branching plant."
+          ],
+          "region": {
+            "x": 195,
+            "y": 45,
+            "width": 95,
+            "height": 115
+          }
+        },
+        {
+          "title": "House",
+          "notes": [
+            "Visible here: a red house with green windows, between two wide trees and two lengths of fence."
+          ],
+          "region": {
+            "x": 95,
+            "y": 335,
+            "width": 285,
+            "height": 110
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
       "todo": [
         "Get a larger original: this copy is 480x481.",
         "Look up in the museum record (not confirmed by the source page): dimensions."
@@ -135,6 +388,55 @@
       "sourceUrl": "https://www.vassar.edu/sites/default/files/styles/editor_s_scale_240px/public/2021-06/women-1932_1_5-a.jpg?itok=wzZHXSB1",
       "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/women-picturing-women",
       "captionCredit": "Bequest of Mary S. Bedell, class of 1873",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole portrait",
+          "notes": [
+            "The sitter leans to one side in a wooden armchair against a plain wall. The wide checkered skirt spreads almost to the floor.",
+            "This is a small copy, so the close-ups look soft."
+          ]
+        },
+        {
+          "title": "Face and hand",
+          "notes": [
+            "Visible here: dark hair, a glance to one side, and a hand raised to the chest."
+          ],
+          "region": {
+            "x": 70,
+            "y": 35,
+            "width": 100,
+            "height": 110
+          }
+        },
+        {
+          "title": "Cushion and rug",
+          "notes": [
+            "Visible here: a blue-green cushion at the hem of the skirt, on a round rug."
+          ],
+          "region": {
+            "x": 0,
+            "y": 235,
+            "width": 190,
+            "height": 75
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
       "todo": [
         "Get a larger original: this copy is 240x335.",
         "Look up in the museum record (not confirmed by the source page): dimensions."

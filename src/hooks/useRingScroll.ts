@@ -32,6 +32,7 @@ const wrap = (value: number, count: number) => ((value % count) + count) % count
 interface Options {
   /** Bays in the ring. 0 while they are still loading. */
   count: number
+  /** The bay to open on, read when the bays arrive. */
   initial?: number
   reducedMotion: boolean
   /** Leaves the ring where it stops, because the view is about to unmount. */
@@ -64,6 +65,7 @@ export function useRingScroll({ count, initial = 0, reducedMotion, paused = fals
   const target = useRef<number>(undefined)
   /** The last bay the ring stopped at, used to tell which way the visitor scrolled. */
   const rest = useRef(initial)
+  const begun = useRef(false)
   /** Where the camera is, a little behind `shown`. Undefined without a 3D hall. */
   const seen = useRef<Spring>(undefined)
   /** Something other than the visitor's hand chose where the camera is going. */
@@ -119,11 +121,15 @@ export function useRingScroll({ count, initial = 0, reducedMotion, paused = fals
   useLayoutEffect(() => {
     const el = scroller.current
     if (!el || !count) return
+    if (!begun.current) {
+      begun.current = true
+      position.current = rest.current = initial
+    }
     hold()
     const observer = new ResizeObserver(hold)
     observer.observe(el)
     return () => observer.disconnect()
-  }, [count, hold])
+  }, [count, hold, initial])
 
   // Roving tabindex: if a bay has focus, focus follows the active bay.
   useEffect(() => {

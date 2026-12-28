@@ -260,6 +260,6 @@ function isPhone(width: number) {
 async function enterRoomNow(page: Page) {
   await page.getByRole('button', { name: 'Enter room' }).click()
   await expect(page.locator('main.room')).toBeVisible()
-  await expect(webgl(page)).toBeAttached()
-  await expect(page.locator('.portal')).toHaveCount(0)
+  // Watched every frame, because the glide that follows is short.
+  await page.waitForFunction(() => !document.querySelector('.portal') && document.querySelector('.room .webgl[data-ready]'))
 }

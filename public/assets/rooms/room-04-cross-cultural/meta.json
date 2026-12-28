@@ -37,7 +37,7 @@
         {
           "title": "The whole print",
           "notes": [
-            "Irises stand in the lower half of the sheet. The space above them is plain yellow."
+            "Irises rise from the bottom of the print, the tallest to about two-thirds of its height. The space above them is yellow."
           ]
         },
         {
@@ -118,6 +118,78 @@
       "sourceUrl": "https://www.vassar.edu/sites/default/files/2025-10/riceinflationsatire_2025-22-4_001_1.jpg",
       "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/bunmei-kaika",
       "captionCredit": "Purchase, Betsy Mudge Wilson, class of 1956, Memorial Fund",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole print",
+          "notes": [
+            "Ropes run from a large figure near the center to people pulling above and below. Writing fills much of the pink sky."
+          ]
+        },
+        {
+          "title": "Central figure",
+          "notes": [
+            "Visible here: a straw bale above a patterned red garment and patterned green trousers, with a person’s face just behind it."
+          ],
+          "region": {
+            "x": 670,
+            "y": 260,
+            "width": 460,
+            "height": 510
+          }
+        },
+        {
+          "title": "Horn blowers",
+          "notes": [
+            "Visible here: two figures in red caps, holding yellow horns and riding on pale clouds."
+          ],
+          "region": {
+            "x": 330,
+            "y": 30,
+            "width": 500,
+            "height": 210
+          }
+        },
+        {
+          "title": "Lower crowd",
+          "notes": [
+            "Visible here: people in patterned robes, pulling on the ropes from below."
+          ],
+          "region": {
+            "x": 620,
+            "y": 730,
+            "width": 740,
+            "height": 256
+          }
+        },
+        {
+          "title": "Onlookers",
+          "notes": [
+            "Visible here: a small group standing apart on the far shore, with a blue umbrella above them."
+          ],
+          "region": {
+            "x": 1640,
+            "y": 360,
+            "width": 360,
+            "height": 350
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
       "todo": [
         "Look up in the museum record (not confirmed by the source page): dimensions."
       ]
@@ -143,6 +215,55 @@
       "sourceUrl": "https://www.vassar.edu/sites/default/files/styles/editor_s_scale_240px/public/2022-03/Tibetan_47_PR_MA01%20copy.jpg?itok=uzpcnK3Z",
       "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/mastery-and-merit-tibetan-art-jack-shear-collection",
       "captionCredit": "The Jack Shear Collection of Tibetan Art",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole painting",
+          "notes": [
+            "Squares sit inside a large circle, and a seated figure appears in each corner. The ground is blue above and green below.",
+            "This is a small copy, so the close-ups look soft."
+          ]
+        },
+        {
+          "title": "Center",
+          "notes": [
+            "Visible here: squares set one inside another, with a gate on each side."
+          ],
+          "region": {
+            "x": 45,
+            "y": 65,
+            "width": 150,
+            "height": 160
+          }
+        },
+        {
+          "title": "Corner figure",
+          "notes": [
+            "Visible here: a seated figure in red at the upper left, with a pale ring behind the head."
+          ],
+          "region": {
+            "x": 20,
+            "y": 16,
+            "width": 52,
+            "height": 50
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
       "todo": [
         "Get a larger original: this copy is 240x293.",
         "Confirm the exact title and place of origin: the caption runs them together as \"Mandala of the Luminous One, Nampar Nagdzé, Central Tibet\".",
@@ -171,6 +292,54 @@
       "sourceUrl": "https://www.vassar.edu/sites/default/files/2024-12/2017_30_1-cropped.jpg",
       "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/unfamiliar-place-modern-landscape-east-asian-and-asian-american-works-paper",
       "captionCredit": "Gift of Alison de Lima Greene, class of 1978, in honor of Susan Donahue Kuretsky",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole photograph",
+          "notes": [
+            "The sheet is divided across the middle. Color fills the upper half, and the lower half is pale gray."
+          ]
+        },
+        {
+          "title": "Pale band",
+          "notes": [
+            "Visible here: a soft, pale band with blue fading away above and below it."
+          ],
+          "region": {
+            "x": 0,
+            "y": 80,
+            "width": 779,
+            "height": 260
+          }
+        },
+        {
+          "title": "Dividing line",
+          "notes": [
+            "Visible here: a sharp, nearly level edge where the dark blue meets the gray."
+          ],
+          "region": {
+            "x": 0,
+            "y": 430,
+            "width": 779,
+            "height": 150
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
       "todo": [
         "Look up in the museum record (not confirmed by the source page): dimensions."
       ]

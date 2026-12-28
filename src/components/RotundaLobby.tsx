@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
-import { getRoomLabel, LOBBY_MANIFEST, type RoomId } from '../data/manifest.ts'
+import { getAssetUrl, getRoomLabel, LOBBY_MANIFEST, WORKS_PATH, type RoomId } from '../data/manifest.ts'
 import type { RoomMeta } from '../data/roomSchema.ts'
 import type { Passage } from '../scene/passage.ts'
 import { useDoorFallback } from '../hooks/useDoorFallback.ts'
@@ -119,6 +119,9 @@ export function RotundaLobby(props: Props) {
         <div className="lobby-stage">
           <header className="site-bar">
             <h1 className="site-name pixel">Loeb 3D Gallery</h1>
+            <a className="quiet" href={getAssetUrl(WORKS_PATH)}>
+              All works
+            </a>
           </header>
           <div className="rotunda">
             {!ready && <LobbyHallCss waiting={waiting} rooms={rooms} active={active} leaving={leaving} doors={targets} onSelect={select} />}

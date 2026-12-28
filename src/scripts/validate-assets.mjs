@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path'
 import { imageSize } from 'image-size'
 import { getLobbyDoor, LOBBY_IMAGES, LOBBY_MANIFEST, ROOM_IDS } from '../data/manifest.ts'
 import { parseRoomMeta } from '../data/roomSchema.ts'
+import { getThumbnail, THUMB_FOLDER } from '../data/thumbnails.ts'
 
 const PUBLIC = resolve(import.meta.dirname, '../../public')
 const ROOMS = join(PUBLIC, 'assets/rooms')
@@ -86,6 +87,29 @@ for (const roomId of new Set([...ROOM_IDS, ...folders])) {
   }
 }
 
+// Small copies for the list of works. They are made by `npm run thumbnails`, never by hand.
+const thumbs = new Set()
+for (const [label, item] of items) {
+  const { path, width, height, copy } = getThumbnail(label.split('/')[0], item)
+  if (!copy || thumbs.has(path)) continue
+  thumbs.add(path)
+  const file = join(PUBLIC, path)
+  if (!existsSync(file)) {
+    errors.push(`${label}: has no small copy; run npm run thumbnails`)
+    continue
+  }
+  const size = imageSize(readFileSync(file))
+  if (size.type !== 'webp' || size.width !== width || size.height !== height) {
+    errors.push(`${path}: is ${size.type} ${size.width}x${size.height}, expected webp ${width}x${height}; run npm run thumbnails`)
+  }
+}
+for (const roomId of folders) {
+  for (const name of listImages(join(ROOMS, roomId, THUMB_FOLDER))) {
+    const path = `assets/rooms/${roomId}/${THUMB_FOLDER}/${name}`
+    if (!thumbs.has(path)) errors.push(`${path}: is a small copy of no work`)
+  }
+}
+
 // A repeat must point at a work that is itself listed, and is not a repeat too.
 for (const [label, item] of items) {
   const { reuseOf } = item
@@ -112,7 +136,7 @@ for (const path of lobbyFiles) {
 
 if (errors.length) console.log(`Mismatches (${errors.length}):\n${errors.map((e) => `  x ${e}`).join('\n')}\n`)
 console.log(
-  `${folders.length} rooms, ${roomFiles.length} room images, ${lobbyFiles.length} lobby images: ` +
+  `${folders.length} rooms, ${roomFiles.length} room images, ${thumbs.size} small copies, ${lobbyFiles.length} lobby images: ` +
     `${errors.length} mismatches`,
 )
 process.exitCode = errors.length ? 1 : 0

@@ -32,6 +32,66 @@
       "sourceUrl": "https://www.vassar.edu/sites/default/files/2025-11/2024-48-e_001DEATIL2.jpg",
       "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/vito-acconci-scenes-side-camp",
       "captionCredit": "Gift of Peggy and David Ross, parents of Lindsay, class of 2000, and Emily, class of 2005, in honor of Molly Nesbit",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole photograph",
+          "notes": [
+            "Two pale panels glow in a dark space. Most of the picture is almost black."
+          ]
+        },
+        {
+          "title": "Hand",
+          "notes": [
+            "Visible here: the shadow of a forearm and an open hand with its fingers spread."
+          ],
+          "region": {
+            "x": 345,
+            "y": 160,
+            "width": 250,
+            "height": 310
+          }
+        },
+        {
+          "title": "Figure",
+          "notes": [
+            "Visible here: a dark figure with long hair, leaning forward with both hands held low."
+          ],
+          "region": {
+            "x": 780,
+            "y": 120,
+            "width": 270,
+            "height": 310
+          }
+        },
+        {
+          "title": "Lower left",
+          "notes": [
+            "Visible here: a small bright spot, with faint lines beside it."
+          ],
+          "region": {
+            "x": 280,
+            "y": 500,
+            "width": 220,
+            "height": 140
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
       "todo": [
         "Confirm the accession number: the caption says 2024.48.a, but the source file name says 2024-48-e.",
         "Lead for the accession number: search results for the museum’s online collection give 2024.48.a–c. That page could not be opened to check.",
@@ -61,6 +121,78 @@
       "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/between-rock-and-hard-place",
       "captionCredit": "Gift of the artist, class of 2017, in memory of Andrew Tallon and the class of 2017",
       "captionCopyright": "© Caleb Stein",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole photograph",
+          "notes": [
+            "A person sits in dark water and looks straight at the camera. The roots of a large tree spread behind on both sides."
+          ]
+        },
+        {
+          "title": "Face",
+          "notes": [
+            "Visible here: short dark hair, a mustache, and eyes turned straight to the camera."
+          ],
+          "region": {
+            "x": 550,
+            "y": 75,
+            "width": 210,
+            "height": 230
+          }
+        },
+        {
+          "title": "Leaves",
+          "notes": [
+            "Visible here: pale leaves hanging in front of the dark spaces between the roots."
+          ],
+          "region": {
+            "x": 260,
+            "y": 190,
+            "width": 190,
+            "height": 240
+          }
+        },
+        {
+          "title": "Roots",
+          "notes": [
+            "Visible here: thick roots dividing into thinner ones as they reach the water."
+          ],
+          "region": {
+            "x": 850,
+            "y": 270,
+            "width": 330,
+            "height": 300
+          }
+        },
+        {
+          "title": "Reflection",
+          "notes": [
+            "Visible here: both arms entering the water, with their reflections below."
+          ],
+          "region": {
+            "x": 430,
+            "y": 480,
+            "width": 420,
+            "height": 305
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
       "todo": [
         "Look up in the museum record (not confirmed by the source page): dimensions."
       ]
@@ -111,11 +243,83 @@
       "accessionNumber": null,
       "exhibition": "Water/Bodies: Sa’dia Rehman",
       "description": "",
-      "altText": "Overhead view of a worktable. Seven cast hands with raised index fingers lie at left, beside small model towers and broken pieces on a green cutting mat, with a box of stones, a coiled white cord and an architectural drawing.",
+      "altText": "Overhead view of a worktable. Seven pale model hands with raised index fingers lie at left, beside small model towers and broken pieces on a green cutting mat, with a box of stones, a coiled white cord and an architectural drawing.",
       "altTextStatus": "reviewed",
       "sourceUrl": "https://www.vassar.edu/sites/default/files/2024-12/Rehman_Hemorrhage.jpg",
       "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/waterbodies",
       "captionCopyright": "© Sa’dia Rehman",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole photograph",
+          "notes": [
+            "Objects are laid out on a wooden table and a green cutting mat, seen from directly above."
+          ]
+        },
+        {
+          "title": "Hands",
+          "notes": [
+            "Visible here: pale, slightly see-through model hands, each with one finger pointing up."
+          ],
+          "region": {
+            "x": 10,
+            "y": 370,
+            "width": 390,
+            "height": 824
+          }
+        },
+        {
+          "title": "Stones",
+          "notes": [
+            "Visible here: a shallow box of loose stones in gray, red and tan."
+          ],
+          "region": {
+            "x": 645,
+            "y": 0,
+            "width": 440,
+            "height": 330
+          }
+        },
+        {
+          "title": "Small models",
+          "notes": [
+            "Visible here: small towers, broken pieces, and flat building fronts printed with doors and windows."
+          ],
+          "region": {
+            "x": 385,
+            "y": 620,
+            "width": 340,
+            "height": 480
+          }
+        },
+        {
+          "title": "Drawing",
+          "notes": [
+            "Visible here: thin sheets layered together, with a line drawing of a domed structure on top."
+          ],
+          "region": {
+            "x": 915,
+            "y": 365,
+            "width": 281,
+            "height": 430
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
       "todo": [
         "Confirm who took this photo: the caption gives only \"© Sa’dia Rehman\". It shows the artist's desk, not a finished artwork.",
         "Look up in the museum record (not confirmed by the source page): artist, medium, dimensions, accession number."
@@ -142,6 +346,66 @@
       "sourceUrl": "https://www.vassar.edu/sites/default/files/2026-12/screenshot.jpeg",
       "sourcePageUrl": "https://www.vassar.edu/theloeb/exhibitions/towards-abolitionist-future",
       "captionCredit": "Purchase, Advisory Council for Photography",
+      "inspectionMode": "booklet",
+      "catalogueSpreads": [
+        {
+          "title": "The whole work",
+          "notes": [
+            "Two scenes meet a little above the middle. The outer edges are uneven, and white paper shows around them."
+          ]
+        },
+        {
+          "title": "Metal sheets",
+          "notes": [
+            "Visible here: bent sheets of corrugated metal, with bare branches in front."
+          ],
+          "region": {
+            "x": 200,
+            "y": 55,
+            "width": 580,
+            "height": 460
+          }
+        },
+        {
+          "title": "Hand and brick",
+          "notes": [
+            "Visible here: a hand resting on a brick with worn letters pressed into it."
+          ],
+          "region": {
+            "x": 30,
+            "y": 560,
+            "width": 630,
+            "height": 340
+          }
+        },
+        {
+          "title": "Torn edge",
+          "notes": [
+            "Visible here: the ragged lower edge, with a large leaf just above it."
+          ],
+          "region": {
+            "x": 200,
+            "y": 930,
+            "width": 440,
+            "height": 220
+          }
+        },
+        {
+          "title": "Records",
+          "notes": [
+            "No conservation or archival notes are on file in this project."
+          ],
+          "fields": [
+            "title",
+            "artist",
+            "date",
+            "medium",
+            "dimensions",
+            "accessionNumber",
+            "exhibition"
+          ]
+        }
+      ],
       "todo": [
         "Look up in the museum record (not confirmed by the source page): dimensions."
       ]

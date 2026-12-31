@@ -8,7 +8,7 @@ A personal project: a 3D gallery for the browser. A round lobby leads to five ro
 - **Addresses:** every room and work can be linked to, for example `/?room=cross-cultural&work=01-irises`.
 
 It is built with Vite, React, React Three Fiber and Zod.
-
+LIVE DEMO @ https://vassar-loeb-3d-gallery.vercel.app/
 ## Running it
 
 You need Node 22.18 or later.
